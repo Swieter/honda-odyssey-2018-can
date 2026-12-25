@@ -1,0 +1,96 @@
+id,signal,value,meaning
+0x18F,STEER_STATUS,0,normal
+0x18F,STEER_STATUS,1,driver_steering
+0x18F,STEER_STATUS,2,no_torque_alert_1
+0x18F,STEER_STATUS,3,low_speed_lockout
+0x18F,STEER_STATUS,4,no_torque_alert_2
+0x18F,STEER_STATUS,5,fault_1
+0x18F,STEER_STATUS,6,tmp_fault
+0x18F,STEER_STATUS,7,permanent_fault
+0x1A3,GEAR_SHIFTER,1,P
+0x1A3,GEAR_SHIFTER,2,R
+0x1A3,GEAR_SHIFTER,3,N
+0x1A3,GEAR_SHIFTER,4,D
+0x1A3,TRANS_TARGET_GEAR,0,Park or none
+0x1A3,TRANS_TARGET_GEAR,1,1
+0x1A3,TRANS_TARGET_GEAR,2,2
+0x1A3,TRANS_TARGET_GEAR,3,3
+0x1A3,TRANS_TARGET_GEAR,4,4
+0x1A3,TRANS_TARGET_GEAR,5,5
+0x1A3,TRANS_TARGET_GEAR,6,6
+0x1A3,TRANS_TARGET_GEAR,7,7
+0x1A3,TRANS_TARGET_GEAR,8,8
+0x1A3,TRANS_TARGET_GEAR,9,9
+0x1A3,TRANS_TARGET_GEAR,10,Reverse
+0x1C2,EPB_STATE,0,disengaged
+0x1C2,EPB_STATE,1,engaging
+0x1C2,EPB_STATE,2,disengaging
+0x1C2,EPB_STATE,3,engaged
+0x1FA,AEB_STATUS,0,no_aeb
+0x1FA,AEB_STATUS,1,aeb_braking
+0x1FA,AEB_STATUS,2,aeb_ready
+0x1FA,AEB_STATUS,3,aeb_prepare
+0x1FA,CHIME,0,no_chime
+0x1FA,CHIME,1,repeating_chime
+0x1FA,CHIME,2,continuous_chime
+0x1FA,CHIME,3,single_chime
+0x1FA,CHIME,4,double_chime
+0x1FA,FCW,0,no_fcw
+0x1FA,FCW,1,fcw
+0x1FA,FCW,2,fcw
+0x1FA,FCW,3,fcw
+0x296,CRUISE_BUTTONS,0,none
+0x296,CRUISE_BUTTONS,1,main
+0x296,CRUISE_BUTTONS,2,cancel
+0x296,CRUISE_BUTTONS,3,decel_set
+0x296,CRUISE_BUTTONS,4,accel_res
+0x296,CRUISE_BUTTONS,5,tbd
+0x296,CRUISE_BUTTONS,6,tbd
+0x296,CRUISE_BUTTONS,7,tbd
+0x296,CRUISE_SETTING,0,none
+0x296,CRUISE_SETTING,1,lkas_button
+0x296,CRUISE_SETTING,2,tbd
+0x296,CRUISE_SETTING,3,distance_adj
+0x30C,CRUISE_SPEED,252,stopped
+0x30C,CRUISE_SPEED,255,no_speed
+0x30C,HUD_DISTANCE,0,4 bars
+0x30C,HUD_DISTANCE,1,1 bar
+0x30C,HUD_DISTANCE,2,2 bars (not confirmed)
+0x30C,HUD_DISTANCE,3,3 bars (not confirmed)
+0x30C,HUD_LEAD,0,cruise not on
+0x30C,HUD_LEAD,1,no car ahead
+0x30C,HUD_LEAD,2,car ahead
+0x326,CMBS_BUTTON,0,released
+0x326,CMBS_BUTTON,3,pressed
+0x33D,BEEP,0,no_beep
+0x33D,BEEP,1,repeated_beep
+0x33D,BEEP,2,triple_beep
+0x33D,BEEP,3,single_beep
+0x33D,BEEP,4,double_beep
+0x33D,BEEP,5,solid_beep
+0x374,DASHBOARD_ALERT,0,none
+0x374,DASHBOARD_ALERT,51,acc_problem
+0x374,DASHBOARD_ALERT,55,cmbs_problem
+0x374,DASHBOARD_ALERT,75,key_not_detected
+0x374,DASHBOARD_ALERT,79,fasten_seatbelt
+0x374,DASHBOARD_ALERT,111,lkas_problem
+0x374,DASHBOARD_ALERT,131,brake_system_problem
+0x374,DASHBOARD_ALERT,132,brake_hold_problem
+0x374,DASHBOARD_ALERT,139,tbd
+0x374,DASHBOARD_ALERT,161,door_open
+0x374,DASHBOARD_ALERT,189,lane_departure
+0x37B,WIPERS,0,off
+0x37B,WIPERS,1,sweeping
+0x39F,ACC_ALERTS,1,no_vehicle_ahead
+0x39F,ACC_ALERTS,2,too_close
+0x39F,ACC_ALERTS,3,too_steep_uphill
+0x39F,ACC_ALERTS,4,too_steep_downhill
+0x39F,ACC_ALERTS,5,seatbelt
+0x39F,ACC_ALERTS,6,gear_no_d
+0x39F,ACC_ALERTS,7,p_brake_applied
+0x39F,ACC_ALERTS,8,speed_too_high
+0x39F,ACC_ALERTS,9,speed_too_low
+0x39F,ACC_ALERTS,10,b_pedal_applied
+0x39F,ACC_ALERTS,29,esp_active_acc_canceled
+0x39F,LEAD_DISTANCE,254,no lead
+0x39F,LEAD_SPEED,510,no lead

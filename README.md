@@ -1,0 +1,117 @@
+# 2018 Honda Odyssey CAN map
+
+CAN bus decode for the 2018 Honda Odyssey: DBC files and signal tables for speed, rpm, gear, fuel, doors, tire pressure, cruise control and more.
+
+I recorded 18 drives (about 13 hours) in my own van, a US 2018 Odyssey EX-L with the 3.5 L V6 and 9-speed automatic, using a comma four. Each signal is marked proven, best guess or not tested, so you know what to trust.
+
+The 2019 and 2020 US vans are probably very close, since openpilot treats 2018 to 2020 as one car. The 2021 refresh uses different electronics, so don't expect this to fit it.
+
+Made by [Swieter](https://github.com/Swieter) and [Claude](https://claude.com), Anthropic's AI. Swieter owns the van, recorded the drives, ran the in-van tests and maintains this repo. Claude did most of the log analysis and wrote the files. Not connected to Honda or comma.ai.
+
+## What is here
+
+| File | What it is |
+|---|---|
+| [`dbc/honda_odyssey_2018_powertrain.dbc`](dbc/honda_odyssey_2018_powertrain.dbc) | The map for the main bus. Opens in cantools, SavvyCAN, Cabana and similar tools. Each signal's comment starts with its status. |
+| [`dbc/honda_odyssey_2018_radar.dbc`](dbc/honda_odyssey_2018_radar.dbc) | The 16 objects the front radar tracks, on its own bus. |
+| [`docs/messages.md`](docs/messages.md) | The same map to read: every message, every signal, and how we know. |
+| [`docs/how-it-was-checked.md`](docs/how-it-was-checked.md) | The tests behind the "proven" labels, and what is still open. |
+| [`data/`](data) | The source tables (CSV). The DBC files and `docs/messages.md` are built from these. |
+| [`tools/decode.py`](tools/decode.py) | Decodes a `candump` log. Plain Python, nothing to install. |
+
+## What the labels mean
+
+| Label | Meaning | Signals |
+|---|---|---|
+| Proven | Checked on this van against something independent: GPS, a gyro, the fuel pump, a known order of button presses, the dash display. Also used where openpilot relies on the signal to drive this van every day. | 78 |
+| Best guess | It fits what we saw, but nobody has checked it properly. Includes signals from opendbc that change on this van and that we did not test ourselves. | 55 |
+| Not tested | Copied from opendbc. It never changed in our drives, so we cannot say whether it works on this van. | 46 |
+
+Of the 78 message ids on the main bus, 43 have at least one signal here and 35 are still unknown. 18 ids never changed at all apart from their counter and checksum.
+
+## The useful ones
+
+| You want | Message | Where | Notes |
+|---|---|---|---|
+| Speed | 0x158 | bytes 0-1, x 0.01 km/h | GPS reads 0.7% higher |
+| Engine rpm | 0x17C | bytes 2-3 | Not 0x158, see below |
+| Gear | 0x1A3 | byte 1, low 4 bits | 1 to 9, 10 is Reverse |
+| Shifter position | 0x1A3 | byte 4, low 4 bits | 1 P, 2 R, 3 N, 4 D |
+| Gas pedal | 0x17C | byte 0 | Your foot |
+| Throttle applied | 0x13C | byte 4 | Foot or cruise |
+| Engine torque | 0x13C | bytes 0-1, signed | Best guess, roughly 0.2 N m per count |
+| Brake pedal | 0x1A4 | bytes 0-1, x 0.015625 - 1.61 | |
+| Steering angle | 0x156 | bytes 0-1, signed, x -0.1 deg | Left is positive |
+| Turn rate, sideways and forward g | 0x094 | three 10-bit values | Real sensors, see below |
+| Doors and tailgate | 0x405 | bytes 4-5 | |
+| Fuel level | 0x326 | byte 1 | Higher means emptier |
+| Fuel used | 0x324 | bytes 2-3, x 0.1 mL | Wraps, so add up the steps |
+| Tire pressures | 0x335 | bytes 0-3, x 2 kPa | Which wheel is which is not known |
+| Outside temperature | 0x374 | byte 0, minus 40 C | |
+| Oil life | 0x454 | byte 0, percent | |
+| Set speed | 0x324 | byte 4, km/h | |
+| Following distance, car ahead | 0x30C | byte 5, top 4 bits | |
+
+## Where this van differs from opendbc
+
+The starting point was the Honda files in [opendbc](https://github.com/commaai/opendbc). These entries did not hold up on this van. They may still be right on other Hondas.
+
+| Message | opendbc says | On this van |
+|---|---|---|
+| 0x094, first 10 bits | LAT_ACCEL | Turn rate (yaw rate), 0.2437 degrees per second per count. Sideways acceleration is a separate value in bytes 2-3 that opendbc does not list. |
+| 0x094 LONG_ACCEL | 0.02 m/s² per count | 0.0488 m/s² per count |
+| 0x158, bytes 2-3 | ENGINE_RPM | Transmission input speed. It reads 0 when stopped in Drive with the engine running. |
+| 0x1EA LAT_ACCEL | Sideways acceleration | Does not follow sideways acceleration at all |
+| 0x324, bytes 0-1 | Speed on the dash, km/h and mph | Coolant and intake air temperature (best guess). They do not follow speed. |
+| 0x1A3 gear, Reverse | 13 | 10 |
+
+## Not found on this bus
+
+Hazard flashers, horn, power windows, seat memory, trip meters, average mpg and range. We looked for each one. Many body functions on a Honda live on a separate, slower body bus that we did not have a connection to.
+
+Not tested yet: ECON, Sport mode and paddles, parking brake, brake hold, stability control off, rear seat belts. A short parked test of any of these would be a welcome contribution.
+
+## Try it
+
+```
+python3 tools/decode.py my_drive.log
+python3 tools/decode.py my_drive.log --only ENGINE_RPM
+```
+
+The log is what `candump -L can0` writes. With [cantools](https://github.com/cantools/cantools):
+
+```python
+import cantools
+db = cantools.database.load_file("dbc/honda_odyssey_2018_powertrain.dbc")
+print(db.decode_message(0x17C, bytes.fromhex("000002CC00000000")))
+```
+
+## Before you share a log: it contains your VIN
+
+Message 0x40C repeats the van's VIN as plain text every 20 seconds or so. 0x516 is your odometer. Remove 0x40C, or overwrite it, before you post a raw log anywhere.
+
+## Listening only
+
+This map is for reading. Several of these messages steer, brake or control engine power. Sending them on a real car can hurt people. Nothing in this repository sends anything.
+
+## How the bus works
+
+- Messages end with a 4-bit checksum in the low half of the last byte and a 2-bit counter just above it. The two exceptions are 0x255, which has neither, and 0x1D0, which has the checksum but no counter. `honda_checksum` in [`tools/decode.py`](tools/decode.py) shows the sum.
+- Values are big-endian (high byte first). Battery voltage in 0x367 is the one exception.
+- We tapped the bus at the front camera with comma's harness. We did not check what is visible at the OBD port.
+- The camera unit sends 0x0E4, 0x1FA, 0x30C, 0x33D, 0x35E, 0x39F, 0x640 and 0x641. We know this because they disappear from the car side when comma's relay disconnects the camera. The other senders in the tables are guesses.
+
+## Changing the map
+
+Edit the CSV files in `data/`, then:
+
+```
+python3 tools/build.py
+python3 -m unittest discover tests
+```
+
+A change from best guess to proven should say in the `evidence` column what it was compared with.
+
+## License
+
+MIT, see [LICENSE](LICENSE). Many names, positions and scales come from [opendbc](https://github.com/commaai/opendbc) (MIT, Copyright (c) 2020 Comma.ai, Inc.), compared against commit `8dfad63`. The `source` column in `data/signals.csv` says which. The lead that 0x40C carries the VIN came from the [Honda Odyssey CAN findings](https://carloop.github.io/community/t/honda-odyssey-can-findings/410.html) thread about a 2014 van.

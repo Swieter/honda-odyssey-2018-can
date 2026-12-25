@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+# raw logs contain the VIN
+*.log
+*.zst
