@@ -44,7 +44,7 @@ The unknown messages with something to go on:
 | 0x339 | Byte 1 climbs when the A/C starts. Possibly refrigerant pressure. |
 | 0x331 | One byte that changes slowly, probably from the gauge cluster. |
 | 0x440, 0x64F | Several values sent in turn. |
-| 0x641 | From the camera unit. |
+| 0x641 | From the camera unit. The same 40 pages in turn on every drive, so probably fixed identification data. |
 | 0x358 | One bit was set in Neutral, once. |
 | 0x3D7 | Three bits toggle together, on half the time. |
 
@@ -92,7 +92,7 @@ The starting point was the Honda files in [opendbc](https://github.com/commaai/o
 
 ## Not found on this bus
 
-Hazard flashers, horn, power windows, seat memory, seat heaters, cabin temperature and fan settings, fog lights, rear wiper and washer, trip meters, average mpg and range. We looked for each one. Many body functions on a Honda live on a separate, slower body bus that we did not have a connection to.
+Hazard flashers, horn, power windows, seat memory, seat heaters, cabin temperature and fan settings, fog lights, rear wiper and washer, trip meters, average mpg and range. We looked for each one. Speed limit and stop signs are not there either: the camera message that carries them on some other Hondas (0x35E) was all zeros for 17 hours of driving. Many body functions on a Honda live on a separate, slower body bus that we did not have a connection to.
 
 The van does offer more when asked, such as tire temperatures, transmission fluid temperature and range. See [`docs/obd.md`](docs/obd.md).
 

@@ -68,7 +68,7 @@ bus,id,message,bytes,hz,likely_sender,sender_status,counter,checksum,best_status
 0,0x510,REAR_DEFROST_STATUS,8,2,,,yes,yes,proven,yes,0000800000ff003f,8,Byte 5 counts up with distance.
 0,0x516,ODOMETER,8,2,,,yes,yes,proven,yes,01ffffc02200003f,3,
 0,0x640,UNKNOWN_640,5,1,camera unit,proven,yes,yes,unknown,no,000000003f,0,Sent by the camera unit.
-0,0x641,UNKNOWN_641,8,1,camera unit,proven,yes,yes,unknown,yes,3f2517000a22003f,17,Sent by the camera unit.
+0,0x641,UNKNOWN_641,8,1,camera unit,proven,yes,yes,unknown,yes,3f2517000a22003f,17,Sent by the camera unit. 40 pages that repeat in turn and never changed on any drive, so it looks like fixed identification data, not live data.
 0,0x64C,UNKNOWN_64C,5,1,,,yes,yes,unknown,no,0000000037,0,
 0,0x64D,UNKNOWN_64D,5,1,,,yes,yes,unknown,no,0000000037,0,
 0,0x64E,UNKNOWN_64E,5,1,,,yes,yes,unknown,no,000000003f,0,

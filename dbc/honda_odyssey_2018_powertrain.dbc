@@ -653,8 +653,8 @@ CM_ SG_ 837 SHIFT_BUTTON_P "PROVEN. Park button, on for about 0.1 to 0.2 s per p
 CM_ SG_ 837 SHIFT_BUTTON_R "PROVEN. Reverse button, same timing. Known order of presses, repeated over 4 drives.";
 CM_ SG_ 837 SHIFT_BUTTON_N "PROVEN. Neutral button, same timing. Known order of presses, repeated.";
 CM_ SG_ 837 SHIFT_BUTTON_D "PROVEN. Drive button, same timing. Pressing it again switches between D and S; there is no separate S bit. Known order of presses, repeated over 5 drives.";
-CM_ SG_ 862 SPEED_LIMIT_SIGN "NOT TESTED. Never changed in our drives. Name and scale from opendbc.";
-CM_ SG_ 862 ROAD_SIGN "NOT TESTED. Never changed in our drives. Name and scale from opendbc.";
+CM_ SG_ 862 SPEED_LIMIT_SIGN "NOT TESTED. Always 0 in 17 hours of messages read straight from the camera. Other Hondas put speed limit and stop signs here.";
+CM_ SG_ 862 ROAD_SIGN "NOT TESTED. Always 0 in 17 hours of messages read straight from the camera. Other Hondas put speed limit and stop signs here.";
 CM_ SG_ 862 AUTO_HIGHBEAMS_ACTIVE "NOT TESTED. Never changed in our drives. Name and scale from opendbc.";
 CM_ SG_ 862 HIGHBEAMS_ON "NOT TESTED. Never changed in our drives. Name and scale from opendbc.";
 CM_ SG_ 871 BATTERY_VOLTAGE "BEST GUESS. Battery voltage. The only little-endian signal in this map. Reads 0.29 V above the comma device supply voltage and moves with it, r 0.87; dips to 10.7 V. A scan tool read 0.03 V lower (engine) and 0.12 V lower (transmission).";
