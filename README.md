@@ -19,7 +19,7 @@ Made by [Swieter](https://github.com/Swieter) and [Claude](https://claude.com), 
 | [`docs/how-it-was-checked.md`](docs/how-it-was-checked.md) | The tests behind the "proven" labels, and what is still open. |
 | [`docs/references.md`](docs/references.md) | Other public sources, what we copied from them, and their licenses. |
 | [`data/`](data) | The source tables (CSV). The DBC files, `docs/messages.md` and `docs/obd.md` are built from these. |
-| [`data/example_broadcast.log.gz`](data/example_broadcast.log.gz) | One minute of everything on the main bus (can0) and radar bus (can1), parked and idling. Six ids are left out: the VIN, the two odometer messages, and three we can't fully read. |
+| [`data/example_broadcast.log.gz`](data/example_broadcast.log.gz) | One minute of everything on the main bus (can0) and radar bus (can1), parked and idling. Seven ids are left out: the VIN, the two odometer messages, three we can't fully read, and one from the radar that looks like a unit code. |
 | [`data/obd/example_session.log`](data/obd/example_session.log) | Every scan tool question and answer from the parked test. |
 | [`tools/decode.py`](tools/decode.py) | Decodes a `candump` log. Plain Python, nothing to install. |
 | [`tools/obd.py`](tools/obd.py) | Decodes scan tool questions and answers in a log, and looks up trouble codes. |
