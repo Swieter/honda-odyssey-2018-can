@@ -26,13 +26,13 @@ bus,id,message,signal,start_bit,length,byte_order,signed,scale,offset,unit,statu
 0,0x18F,STEER_STATUS,STEER_CONFIG_INDEX,43,4,big,0,1,0,,untested,opendbc,,Never changed in our drives. Name and scale from opendbc
 0,0x1A3,GEARBOX_AUTO,TRANS_TARGET_GEAR,11,4,big,0,1,0,,proven,opendbc,"Gear: 0 is Park or none, 1 to 9 are forward gears, 10 is Reverse on this van (opendbc lists 13).",Shaft speed divided by road speed matches the 9-speed gear ratios in every forward gear; 10 seen only in Reverse
 0,0x1A3,GEARBOX_AUTO,FORWARD_DRIVING_MODE,20,1,big,0,1,0,,guess,opendbc,,"Changes on this van. Name and scale from opendbc, not checked by us"
-0,0x1A3,GEARBOX_AUTO,GEAR_SHIFTER,35,4,big,0,1,0,,proven,opendbc,"Selected position: 1 P, 2 R, 3 N, 4 D. S (Sport) not tested.",Compared with a known order of shifter presses
+0,0x1A3,GEARBOX_AUTO,GEAR_SHIFTER,35,4,big,0,1,0,,proven,opendbc,"Selected position: 1 P, 2 R, 3 N, 4 D, 10 S (Sport).","Parked test at noted times: P R N D S D N R P, two full passes"
 0,0x1A4,VSA_STATUS,USER_BRAKE,7,16,big,0,0.015625,-1.609375,,proven,opendbc,How hard the driver is braking. Runs from about 0 to 5 in normal driving.,"Tracks measured deceleration, r 0.94"
 0,0x1A4,VSA_STATUS,COMPUTER_BRAKING,23,1,big,0,1,0,,proven,opendbc,1 while the van is braking for cruise or collision avoidance.,openpilot reads or sends this on the van every day and the van behaves as expected
 0,0x1A4,VSA_STATUS,ESP_DISABLED,28,1,big,0,1,0,,guess,opendbc,,"Changes on this van. Name and scale from opendbc, not checked by us"
 0,0x1A4,VSA_STATUS,BRAKE_HOLD_ACTIVE,46,1,big,0,1,0,,guess,opendbc,,"Changes on this van. Name and scale from opendbc, not checked by us"
-0,0x1A4,VSA_STATUS,BRAKE_HOLD_ENABLED,45,1,big,0,1,0,,guess,opendbc,,"Changes on this van. Name and scale from opendbc, not checked by us"
-0,0x1A4,VSA_STATUS,BRAKE_HOLD_RELATED,52,1,big,0,1,0,,untested,opendbc,,Never changed in our drives. Name and scale from opendbc
+0,0x1A4,VSA_STATUS,BRAKE_HOLD_ENABLED,45,1,big,0,1,0,,proven,opendbc,Brake hold is switched on with its button.,Parked test at noted times: 6 of 6 changes
+0,0x1A4,VSA_STATUS,BRAKE_HOLD_RELATED,52,1,big,0,1,0,,untested,opendbc,,"Never changed, including in a brake hold test. Name and scale from opendbc"
 0,0x1AB,STEER_MOTOR_TORQUE,CONFIG_VALID,7,1,big,0,1,0,,untested,opendbc,,Never changed in our drives. Name and scale from opendbc
 0,0x1AB,STEER_MOTOR_TORQUE,MOTOR_TORQUE,1,10,big,0,1,0,,guess,opendbc,,"Changes on this van. Name and scale from opendbc, not checked by us"
 0,0x1AB,STEER_MOTOR_TORQUE,OUTPUT_DISABLED,22,1,big,0,1,0,,guess,opendbc,,"Changes on this van. Name and scale from opendbc, not checked by us"
@@ -40,10 +40,10 @@ bus,id,message,signal,start_bit,length,byte_order,signed,scale,offset,unit,statu
 0,0x1B0,STANDSTILL,WHEELS_MOVING,12,1,big,0,1,0,,proven,opendbc,1 while the van is rolling.,"Agrees with vehicle speed above zero 98% of the time or better, 5 drives"
 0,0x1B0,STANDSTILL,BRAKE_ERROR_1,11,1,big,0,1,0,,untested,opendbc,,Never changed in our drives. Name and scale from opendbc
 0,0x1B0,STANDSTILL,BRAKE_ERROR_2,9,1,big,0,1,0,,untested,opendbc,,Never changed in our drives. Name and scale from opendbc
-0,0x1C2,EPB_STATUS,EPB_BRAKE_AND_PULL,6,1,big,0,1,0,,untested,opendbc,,Never changed in our drives. Name and scale from opendbc
-0,0x1C2,EPB_STATUS,EPB_ACTIVE,3,1,big,0,1,0,,untested,opendbc,,Never changed in our drives. Name and scale from opendbc
-0,0x1C2,EPB_STATUS,EPB_STATE,29,2,big,0,1,0,,untested,opendbc,,Never changed in our drives. Name and scale from opendbc
-0,0x1CF,AC_1,AC_COMPRESSOR,15,1,big,0,1,0,,guess,this project,Possibly the A/C compressor. The same bit is repeated in 0x372.,"Mirrors 0x372, r 0.999. The A/C meaning is not tested"
+0,0x1C2,EPB_STATUS,EPB_BRAKE_AND_PULL,6,1,big,0,1,0,,guess,opendbc,"Seen once, when the parking brake switch was pressed to release without a foot on the brake.","One event, with a dash message at the same moment"
+0,0x1C2,EPB_STATUS,EPB_ACTIVE,3,1,big,0,1,0,,proven,opendbc,Parking brake is set.,Parked test at noted times: 4 sets and 4 releases
+0,0x1C2,EPB_STATUS,EPB_STATE,29,2,big,0,1,0,,proven,opendbc,"Parking brake: 0 released, 1 applying, 3 set, 2 releasing.",Parked test at noted times: the same order in all 8 changes
+0,0x1CF,AC_1,AC_REQUEST,15,1,big,0,1,0,,proven,this project,A/C is asked for. The compressor itself shows in 0x371. The same bit is repeated in 0x372.,"Parked test at noted times: climate system on and off, 9 of 9 changes. The A/C button by itself was not tested"
 0,0x1D0,WHEEL_SPEEDS,WHEEL_SPEED_FL,7,15,big,0,0.01,0,kph,proven,opendbc,Front left wheel speed.,Reads about 1% above GPS; left and right confirmed in turns
 0,0x1D0,WHEEL_SPEEDS,WHEEL_SPEED_FR,8,15,big,0,0.01,0,kph,proven,opendbc,Front right wheel speed.,Reads about 1% above GPS; left and right confirmed in turns
 0,0x1D0,WHEEL_SPEEDS,WHEEL_SPEED_RL,25,15,big,0,0.01,0,kph,proven,opendbc,Rear left wheel speed.,Reads about 2% above GPS; left and right confirmed in turns
@@ -63,7 +63,8 @@ bus,id,message,signal,start_bit,length,byte_order,signed,scale,offset,unit,statu
 0,0x1FA,BRAKE_COMMAND,CHIME,47,3,big,0,1,0,,guess,opendbc,,"Changes on this van. Name and scale from opendbc, not checked by us"
 0,0x1FA,BRAKE_COMMAND,FCW,43,2,big,0,1,0,,guess,opendbc,,"Changes on this van. Name and scale from opendbc, not checked by us"
 0,0x1FA,BRAKE_COMMAND,AEB_STATUS,41,2,big,0,1,0,,guess,opendbc,,"Changes on this van. Name and scale from opendbc, not checked by us"
-0,0x221,ECON_STATUS,ECON_ON,23,1,big,0,1,0,,untested,opendbc (Civic),ECON button. Taken from the opendbc Civic file.,ECON was never switched on in our drives
+0,0x1FA,BRAKE_COMMAND,CMBS_OFF,12,1,big,0,1,0,,proven,this project,Collision braking (CMBS) is switched off.,"Parked test at noted times: 6 of 6 changes, seen on the camera side of the bus"
+0,0x221,ECON_STATUS,ECON_ON,23,1,big,0,1,0,,proven,opendbc (Civic),ECON is on.,Parked test at noted times: 6 of 6 changes
 0,0x255,ROUGH_WHEEL_SPEED,WHEEL_SPEED_FL,7,8,big,0,1,0,kph,guess,opendbc,,"Changes on this van. Name and scale from opendbc, not checked by us"
 0,0x255,ROUGH_WHEEL_SPEED,WHEEL_SPEED_FR,15,8,big,0,1,0,kph,guess,opendbc,,"Changes on this van. Name and scale from opendbc, not checked by us"
 0,0x255,ROUGH_WHEEL_SPEED,WHEEL_SPEED_RL,23,8,big,0,1,0,kph,guess,opendbc,,"Changes on this van. Name and scale from opendbc, not checked by us"
@@ -73,15 +74,15 @@ bus,id,message,signal,start_bit,length,byte_order,signed,scale,offset,unit,statu
 0,0x305,SEATBELT_STATUS,SEATBELT_DRIVER_LAMP,7,1,big,0,1,0,,guess,opendbc,,"Changes on this van. Name and scale from opendbc, not checked by us"
 0,0x305,SEATBELT_STATUS,PASS_AIRBAG_ON,15,1,big,0,1,0,,guess,opendbc,,"Changes on this van. Name and scale from opendbc, not checked by us"
 0,0x305,SEATBELT_STATUS,PASS_AIRBAG_OFF,14,1,big,0,1,0,,guess,opendbc,,"Changes on this van. Name and scale from opendbc, not checked by us"
-0,0x305,SEATBELT_STATUS,SEATBELT_DRIVER_LATCHED,13,1,big,0,1,0,,guess,opendbc,,"Changes on this van. Name and scale from opendbc, not checked by us"
-0,0x305,SEATBELT_STATUS,SEATBELT_DRIVER_UNLATCHED,12,1,big,0,1,0,,guess,opendbc,,"Changes on this van. Name and scale from opendbc, not checked by us"
+0,0x305,SEATBELT_STATUS,SEATBELT_DRIVER_LATCHED,13,1,big,0,1,0,,proven,opendbc,Driver belt is buckled.,Parked test at noted times: 8 changes
+0,0x305,SEATBELT_STATUS,SEATBELT_DRIVER_UNLATCHED,12,1,big,0,1,0,,proven,opendbc,Driver belt is not buckled.,Parked test at noted times: 8 changes
 0,0x305,SEATBELT_STATUS,SEATBELT_PASS_LATCHED,11,1,big,0,1,0,,guess,opendbc,,"Changes on this van. Name and scale from opendbc, not checked by us"
 0,0x305,SEATBELT_STATUS,SEATBELT_PASS_UNLATCHED,10,1,big,0,1,0,,guess,opendbc,,"Changes on this van. Name and scale from opendbc, not checked by us"
 0,0x309,CAR_SPEED,CAR_SPEED,7,16,big,0,0.01,0,kph,proven,opendbc,"Vehicle speed, slightly high like a speedometer.",GPS speed is 0.993 times this above 70 km/h (2 drives)
 0,0x309,CAR_SPEED,ROUGH_CAR_SPEED,23,8,big,0,1,0,mph,proven,opendbc,Vehicle speed in whole mph.,Matches the other speed signals
 0,0x309,CAR_SPEED,ROUGH_CAR_SPEED_2,31,8,big,0,1,0,mph,proven,opendbc,Second copy of speed in whole mph.,Matches the other speed signals
 0,0x309,CAR_SPEED,ROUGH_CAR_SPEED_3,39,16,big,0,0.01,0,kph,proven,opendbc,Second copy of vehicle speed.,GPS speed is 0.993 times this above 70 km/h (2 drives)
-0,0x309,CAR_SPEED,LOCK_STATUS,55,2,big,0,1,0,,guess,opendbc,"1 in Park, 2 in any other position. Changes about 0.2 s after the shifter, so it may be the automatic door locks rather than the lock switch.","Agrees with Park 99.9% of the time, 5 drives"
+0,0x309,CAR_SPEED,LOCK_STATUS,55,2,big,0,1,0,,proven,opendbc,"Door locks: 1 unlocked, 2 locked. The van locks itself on leaving Park and unlocks on return, so it usually follows the shifter.","Parked test at noted times: lock switch in Park, 6 of 6 changes"
 0,0x309,CAR_SPEED,IMPERIAL_UNIT,63,1,big,0,1,0,,untested,opendbc,Miles or kilometres on the display.,Always 1 on this US van
 0,0x30C,ACC_HUD,PCM_SPEED,7,16,big,0,0.01,0,kph,proven,opendbc,Speed the camera asks the engine computer for.,Drives stock cruise and openpilot on this van
 0,0x30C,ACC_HUD,PCM_GAS,23,8,big,0,1,0,,proven,opendbc,Limit on how much throttle cruise may use. Honda uses even numbers from about 40 (holding a gap) to 198 (no limit).,Lowering it reduced downshifts on the road
@@ -89,8 +90,8 @@ bus,id,message,signal,start_bit,length,byte_order,signed,scale,offset,unit,statu
 0,0x30C,ACC_HUD,DTC_MODE,39,1,big,0,1,0,,untested,opendbc,,Never changed in our drives. Name and scale from opendbc
 0,0x30C,ACC_HUD,BRAKE_SYSTEM_ICON,38,1,big,0,1,0,,guess,opendbc,,"Changes on this van. Name and scale from opendbc, not checked by us"
 0,0x30C,ACC_HUD,ACC_PROBLEM,37,1,big,0,1,0,,untested,opendbc,,Never changed in our drives. Name and scale from opendbc
-0,0x30C,ACC_HUD,FCM_OFF_2,36,1,big,0,1,0,,untested,opendbc,,Never changed in our drives. Name and scale from opendbc
-0,0x30C,ACC_HUD,FCM_OFF,35,1,big,0,1,0,,untested,opendbc,,Never changed in our drives. Name and scale from opendbc
+0,0x30C,ACC_HUD,FCM_OFF_2,36,1,big,0,1,0,,proven,opendbc,Second copy of FCM_OFF.,"Parked test at noted times: 6 of 6 changes, seen on the camera side of the bus"
+0,0x30C,ACC_HUD,FCM_OFF,35,1,big,0,1,0,,proven,opendbc,Collision braking (CMBS) is switched off.,"Parked test at noted times: 6 of 6 changes, seen on the camera side of the bus"
 0,0x30C,ACC_HUD,FCM_PROBLEM,34,1,big,0,1,0,,untested,opendbc,,Never changed in our drives. Name and scale from opendbc
 0,0x30C,ACC_HUD,RADAR_OBSTRUCTED,33,1,big,0,1,0,,untested,opendbc,,Never changed in our drives. Name and scale from opendbc
 0,0x30C,ACC_HUD,ENABLE_MINI_CAR,32,1,big,0,1,0,,guess,opendbc,,"Changes on this van. Name and scale from opendbc, not checked by us"
@@ -101,23 +102,25 @@ bus,id,message,signal,start_bit,length,byte_order,signed,scale,offset,unit,statu
 0,0x30C,ACC_HUD,ACC_ON,52,1,big,0,1,0,,guess,opendbc,,"Changes on this van. Name and scale from opendbc, not checked by us"
 0,0x30C,ACC_HUD,CHIME,51,3,big,0,1,0,,untested,opendbc,,Never changed in our drives. Name and scale from opendbc
 0,0x30C,ACC_HUD,ICONS,63,2,big,0,1,0,,guess,opendbc,,"Changes on this van. Name and scale from opendbc, not checked by us"
-0,0x324,CRUISE,COOLANT_TEMP,7,8,big,0,1,-40,degC,guess,this project,"Coolant temperature. opendbc calls it HUD_SPEED_KPH, but it does not follow speed.","Equals intake and near outside temperature on a cold start, then climbs and settles near 74. Not compared with a scan tool"
-0,0x324,CRUISE,INTAKE_AIR_TEMP,15,8,big,0,1,-40,degC,guess,this project,"Intake air temperature. opendbc calls it HUD_SPEED_MPH, but it does not follow speed.","Near outside temperature on a cold start; warms when stopped, cools when moving. Not compared with a scan tool"
+0,0x31B,BRAKE_HOLD,BRAKE_HOLD_ENABLED,31,1,big,0,1,0,,proven,this project,Brake hold is switched on with its button.,Parked test at noted times: 6 of 6 changes
+0,0x324,CRUISE,COOLANT_TEMP,7,8,big,0,1,-40,degC,proven,this project,"Coolant temperature. opendbc calls it HUD_SPEED_KPH, but it does not follow speed.","Scan tool coolant reading: the same in 77 of 79 replies, 1 degree C off in the other 2, all near 74 C. Cold starts support the low end"
+0,0x324,CRUISE,INTAKE_AIR_TEMP,15,8,big,0,1,-40,degC,proven,this project,"Intake air temperature. opendbc calls it HUD_SPEED_MPH, but it does not follow speed.","Scan tool intake reading: the same in 25 of 27 replies, 1 degree C off in the other 2, all near 41 C. Cold starts support the low end"
 0,0x324,CRUISE,FUEL_CONSUMED,23,16,big,0,0.0001,0,L,proven,this project,"Fuel used, 0.1 mL per count, wraps at 65536. Add up the steps.",44.3 L over a full tank-to-tank leg against 46.3 L at the pump
 0,0x324,CRUISE,CRUISE_SPEED_PCM,39,8,big,0,1,0,,proven,opendbc,"Set speed held by the engine computer, in km/h. 0 when none is stored.",Steps one mph at a time with the buttons
-0,0x326,SCM_FEEDBACK,FUEL_LEVEL_RAW,15,8,big,0,1,0,raw,proven,this project,"Fuel level, and higher means emptier. Full pins at 22, half is about 130, empty about 200. Sloshes by 20 either way, so take a one minute median. Gallons used is roughly 0.122 x (raw - 53).",Two fill-ups at the pump and several gauge readings. Good to about 1 gallon
-0,0x326,SCM_FEEDBACK,CMBS_BUTTON,22,2,big,0,1,0,,untested,opendbc,,Never changed in our drives. Name and scale from opendbc
+0,0x326,SCM_FEEDBACK,FUEL_LEVEL_RAW,15,8,big,0,1,0,raw,proven,this project,"Fuel level, and higher means emptier. Full pins at 22, half is about 130, empty about 200. Sloshes by 20 either way, so take a one minute median. Gallons used is roughly 0.122 x (raw - 53).",Two fill-ups at the pump and several gauge readings. Good to about 1 gallon. A scan tool said 43.5% full at raw 135
+0,0x326,SCM_FEEDBACK,CMBS_BUTTON,22,2,big,0,1,0,,proven,opendbc,3 while the collision braking (CMBS) button is held. Hold about 2 s to switch it.,Parked test at noted times: 7 presses
 0,0x326,SCM_FEEDBACK,REVERSE_LIGHT,18,1,big,0,1,0,,proven,opendbc,1 in Reverse.,"Agrees with the shifter position 99.9% of the time, 5 drives"
 0,0x326,SCM_FEEDBACK,DRIVERS_DOOR_OPEN,17,1,big,0,1,0,,proven,opendbc,Driver door open.,"Agrees with 0x405 DOOR_OPEN_FL 99.9% of the time, 5 drives"
-0,0x326,SCM_FEEDBACK,PARKING_BRAKE_ON,29,1,big,0,1,0,,untested,opendbc,,Never changed in our drives. Name and scale from opendbc
+0,0x326,SCM_FEEDBACK,PARKING_BRAKE_ON,29,1,big,0,1,0,,proven,opendbc,Parking brake is set.,Parked test at noted times: 4 sets and 4 releases
 0,0x326,SCM_FEEDBACK,MAIN_ON,28,1,big,0,1,0,,proven,opendbc,Cruise main switch is on.,openpilot reads or sends this on the van every day and the van behaves as expected
 0,0x326,SCM_FEEDBACK,RIGHT_BLINKER,27,1,big,0,1,0,,proven,opendbc,1 while the turn lever is held or latched right. Same notes as the left.,Watched live while driving
 0,0x326,SCM_FEEDBACK,LEFT_BLINKER,26,1,big,0,1,0,,proven,opendbc,"1 while the turn lever is held or latched left. It does not blink with the lamp, and the hazard flashers do not show here.",Watched live while driving
+0,0x326,SCM_FEEDBACK,BRAKE_HOLD_BUTTON,19,1,big,0,1,0,,proven,this project,1 while the brake hold button is pressed.,Parked test at noted times: 6 presses
 0,0x333,TPMS_STATUS,TPMS_WARNING,1,1,big,0,1,0,,proven,this project,Tire pressure warning light.,Driver saw the light in the same drives
-0,0x335,TPMS_PRESSURES,TIRE_PRESSURE_1,7,8,big,0,2,0,kPa,proven,this project,"Tire pressure, 2 kPa per count. Which wheel is not known; front left is likely.",Dash read 38 psi on all four while these did
-0,0x335,TPMS_PRESSURES,TIRE_PRESSURE_2,15,8,big,0,2,0,kPa,proven,this project,As above; front right is likely.,As above
-0,0x335,TPMS_PRESSURES,TIRE_PRESSURE_3,23,8,big,0,2,0,kPa,proven,this project,As above; rear left is likely.,As above
-0,0x335,TPMS_PRESSURES,TIRE_PRESSURE_4,31,8,big,0,2,0,kPa,proven,this project,As above; rear right is likely.,As above
+0,0x335,TPMS_PRESSURES,TIRE_PRESSURE_1,7,8,big,0,2,0,kPa,proven,this project,"Tire pressure, 2 kPa per count. Passenger side; front is likely.",Dash read 38 psi on all four while these did. Did not move when both driver-side tires were pumped up
+0,0x335,TPMS_PRESSURES,TIRE_PRESSURE_FL,15,8,big,0,2,0,kPa,proven,this project,"Front left (driver side), 2 kPa per count.",Rose from 30.5 to 35 psi while that tire was pumped up; pump and dash both read 30 before
+0,0x335,TPMS_PRESSURES,TIRE_PRESSURE_3,23,8,big,0,2,0,kPa,proven,this project,"Tire pressure, 2 kPa per count. Passenger side; rear is likely.",As for the first value
+0,0x335,TPMS_PRESSURES,TIRE_PRESSURE_RL,31,8,big,0,2,0,kPa,proven,this project,"Rear left (driver side), 2 kPa per count.",Rose from 31 to 34.5 psi while that tire was pumped up; pump and dash both read 31 before
 0,0x33D,LKAS_HUD,CAM_TEMP_HIGH,7,1,big,0,1,0,,untested,opendbc,,Never changed in our drives. Name and scale from opendbc
 0,0x33D,LKAS_HUD,LKAS_STATE_CHANGE,6,1,big,0,1,0,,proven,opendbc,Set during every lane departure warning.,36 warnings in one drive
 0,0x33D,LKAS_HUD,LKAS_READY,0,1,big,0,1,0,,untested,opendbc,,Never changed in our drives. Name and scale from opendbc
@@ -130,42 +133,49 @@ bus,id,message,signal,start_bit,length,byte_order,signed,scale,offset,unit,statu
 0,0x33D,LKAS_HUD,STEERING_REQUIRED,8,1,big,0,1,0,,guess,opendbc,,"Changes on this van. Name and scale from opendbc, not checked by us"
 0,0x33D,LKAS_HUD,RDM_HUD_2,23,1,big,0,1,0,,proven,opendbc,"Side of a lane departure warning: 1 is left, 0 is right.","Agrees with the direction of the wheel shake in all 35 warnings that had one, and with notes written at the time"
 0,0x33D,LKAS_HUD,RDM_PROBLEM,21,1,big,0,1,0,,untested,opendbc,,Never changed in our drives. Name and scale from opendbc
-0,0x33D,LKAS_HUD,RDM_ON,20,1,big,0,1,0,,untested,opendbc,,Never changed in our drives. Name and scale from opendbc
+0,0x33D,LKAS_HUD,RDM_ON,20,1,big,0,1,0,,proven,opendbc,Road departure mitigation is on.,"Parked test at noted times: 8 toggles, seen on the camera side of the bus"
 0,0x33D,LKAS_HUD,BEEP,17,2,big,0,1,0,,untested,opendbc,,Never changed in our drives. Name and scale from opendbc
 0,0x33D,LKAS_HUD,LANE_ASSIST_BEEP_OFF,30,1,big,0,1,0,,untested,opendbc,,Never changed in our drives. Name and scale from opendbc
-0,0x33D,LKAS_HUD,RDM_ON_2,28,1,big,0,1,0,,untested,opendbc,,Never changed in our drives. Name and scale from opendbc
-0,0x33D,LKAS_HUD,RDM_OFF,27,1,big,0,1,0,,untested,opendbc,,Never changed in our drives. Name and scale from opendbc
+0,0x33D,LKAS_HUD,RDM_ON_2,28,1,big,0,1,0,,proven,opendbc,Second copy of RDM_ON.,"Parked test at noted times: 8 toggles, seen on the camera side of the bus"
+0,0x33D,LKAS_HUD,RDM_OFF,27,1,big,0,1,0,,proven,opendbc,Road departure mitigation is switched off.,"Parked test at noted times: 8 toggles, seen on the camera side of the bus"
 0,0x33D,LKAS_HUD,CLEAN_WINDSHIELD,26,1,big,0,1,0,,untested,opendbc,,Never changed in our drives. Name and scale from opendbc
 0,0x345,SHIFTER_BUTTONS,SHIFT_BUTTON_P,7,1,big,0,1,0,,proven,this project,"Park button, on for about 0.1 to 0.2 s per press.","Known order of presses, repeated over 5 drives"
 0,0x345,SHIFTER_BUTTONS,SHIFT_BUTTON_R,5,1,big,0,1,0,,proven,this project,"Reverse button, same timing.","Known order of presses, repeated over 4 drives"
-0,0x345,SHIFTER_BUTTONS,SHIFT_BUTTON_N,4,1,big,0,1,0,,proven,this project,"Neutral button, same timing.","One press, in a known order"
-0,0x345,SHIFTER_BUTTONS,SHIFT_BUTTON_D,3,1,big,0,1,0,,proven,this project,"Drive button, same timing.","Known order of presses, repeated over 5 drives"
+0,0x345,SHIFTER_BUTTONS,SHIFT_BUTTON_N,4,1,big,0,1,0,,proven,this project,"Neutral button, same timing.","Known order of presses, repeated"
+0,0x345,SHIFTER_BUTTONS,SHIFT_BUTTON_D,3,1,big,0,1,0,,proven,this project,"Drive button, same timing. Pressing it again switches between D and S; there is no separate S bit.","Known order of presses, repeated over 5 drives"
 0,0x35E,CAMERA_MESSAGES,SPEED_LIMIT_SIGN,23,8,big,0,1,0,,untested,opendbc,,Never changed in our drives. Name and scale from opendbc
 0,0x35E,CAMERA_MESSAGES,ROAD_SIGN,31,8,big,0,1,0,,untested,opendbc,,Never changed in our drives. Name and scale from opendbc
 0,0x35E,CAMERA_MESSAGES,AUTO_HIGHBEAMS_ACTIVE,53,1,big,0,1,0,,untested,opendbc,,Never changed in our drives. Name and scale from opendbc
 0,0x35E,CAMERA_MESSAGES,HIGHBEAMS_ON,52,1,big,0,1,0,,untested,opendbc,,Never changed in our drives. Name and scale from opendbc
-0,0x367,ELECTRICAL,BATTERY_VOLTAGE,24,14,little,0,0.001,0,V,guess,this project,Battery voltage. The only little-endian signal in this map.,"Reads 0.29 V above the comma device supply voltage and moves with it, r 0.87; dips to 10.7 V"
+0,0x367,ELECTRICAL,BATTERY_VOLTAGE,24,14,little,0,0.001,0,V,guess,this project,Battery voltage. The only little-endian signal in this map.,"Reads 0.29 V above the comma device supply voltage and moves with it, r 0.87; dips to 10.7 V. A scan tool read 0.03 V lower (engine) and 0.12 V lower (transmission)"
+0,0x371,AC_LOAD,AC_COMPRESSOR_LOAD,55,8,big,0,1,0,,proven,this project,"0 when the A/C compressor is off, about 84 when it is running. Units not known.","Parked test at noted times: 9 of 9 changes, and engine load rises with it at idle"
 0,0x372,GAUGE_FLAGS,LOW_SPEED,13,1,big,0,1,0,,guess,this project,On at low speed. Typically turns on slowing through about 32 km/h and off again near 60 km/h.,21 changes over 2 drives
-0,0x372,GAUGE_FLAGS,AC_COMPRESSOR,12,1,big,0,1,0,,guess,this project,Possibly the A/C compressor. The same bit is repeated in 0x1CF.,"Mirrors 0x1CF, r 0.999. The A/C meaning is not tested"
-0,0x374,STALK_STATUS,OUTSIDE_TEMP,7,8,big,0,1,-40,degC,proven,this project,"Outside temperature as shown on the dash. Reads -40 for a moment at start-up, and reads high for several minutes after a garage.","Two dash readings, both within 1 degree F"
-0,0x374,STALK_STATUS,DASHBOARD_ALERT,39,8,big,0,1,0,,guess,opendbc,"Code for the message on the dash. 189 (0xBD) shows during a lane departure warning; 113 and 187 were also seen, meaning unknown.",189 in the lane departure warnings checked
-0,0x374,STALK_STATUS,HIGH_BEAM_HOLD,47,1,big,0,1,0,,guess,opendbc,,"Changes on this van. Name and scale from opendbc, not checked by us"
-0,0x374,STALK_STATUS,AUTO_HEADLIGHTS,46,1,big,0,1,0,,guess,opendbc,,"Changes on this van. Name and scale from opendbc, not checked by us"
-0,0x374,STALK_STATUS,HIGH_BEAM_FLASH,45,1,big,0,1,0,,untested,opendbc,,Never changed in our drives. Name and scale from opendbc
-0,0x374,STALK_STATUS,HEADLIGHTS_ON,54,1,big,0,1,0,,guess,opendbc,,"Changes on this van. Name and scale from opendbc, not checked by us"
-0,0x374,STALK_STATUS,WIPER_SWITCH,53,2,big,0,1,0,,guess,opendbc,,"Changes on this van. Name and scale from opendbc, not checked by us"
-0,0x37B,STALK_STATUS_2,WIPERS,17,2,big,0,1,0,,proven,opendbc,"1 while the front wipers are sweeping. opendbc also lists 2 low and 4 high, which we have not confirmed.",Follows single sweeps and a windshield wash at known times
-0,0x37B,STALK_STATUS_2,PARK_LIGHTS,36,1,big,0,1,0,,guess,opendbc,,"Changes on this van. Name and scale from opendbc, not checked by us"
-0,0x37B,STALK_STATUS_2,LOW_BEAMS,35,1,big,0,1,0,,guess,opendbc,,"Changes on this van. Name and scale from opendbc, not checked by us"
-0,0x37B,STALK_STATUS_2,HIGH_BEAMS,34,1,big,0,1,0,,guess,opendbc,,"Changes on this van. Name and scale from opendbc, not checked by us"
+0,0x372,GAUGE_FLAGS,AC_REQUEST,12,1,big,0,1,0,,proven,this project,A/C is asked for. The compressor itself shows in 0x371. The same bit is repeated in 0x1CF.,"Parked test at noted times: climate system on and off, 9 of 9 changes. The A/C button by itself was not tested"
+0,0x372,GAUGE_FLAGS,HOOD_OPEN,3,1,big,0,1,0,,proven,this project,Hood is open.,Parked test at noted times: 3 openings and 3 closings
+0,0x374,STALK_STATUS,OUTSIDE_TEMP,7,8,big,0,1,-40,degC,proven,this project,"Outside temperature from the sensor. Reads -40 for a moment at start-up. It reads high when parked with the engine warm, while the dash holds a steadier number.","Two dash readings while driving, both within 1 degree F. Parked and idling it read 57 F with 50 F on the dash"
+0,0x374,STALK_STATUS,DASHBOARD_ALERT,39,8,big,0,1,0,,guess,opendbc,"Code for the message on the dash. 189 is a lane departure warning, 222 is hood open. 139 showed when the parking brake was released without a foot on the brake. 113 and 187 were also seen, meaning unknown.",189 in the lane departure warnings checked; 222 in all 3 hood openings; 139 once
+0,0x374,STALK_STATUS,HIGH_BEAM_HOLD,47,1,big,0,1,0,,proven,opendbc,High beam lever pushed on.,Parked test at noted times: 4 of 4 changes
+0,0x374,STALK_STATUS,AUTO_HEADLIGHTS,46,1,big,0,1,0,,proven,opendbc,Light switch is at Auto.,Parked test at noted times: every switch position
+0,0x374,STALK_STATUS,HIGH_BEAM_FLASH,45,1,big,0,1,0,,proven,opendbc,High beam lever pulled to flash.,Parked test at noted times: 3 of 3 flashes
+0,0x374,STALK_STATUS,HEADLIGHTS_ON,54,1,big,0,1,0,,proven,opendbc,"Headlights called for, by the switch or by the wipers when the switch is at Auto.",Parked test at noted times: every switch position
+0,0x374,STALK_STATUS,WIPER_SWITCH,53,2,big,0,1,0,,proven,opendbc,"Front wiper switch: 0 off, 1 intermittent, 2 low, 3 high or mist.",Parked test at noted times: every position
+0,0x37B,STALK_STATUS_2,WIPERS,17,2,big,0,1,0,,proven,opendbc,Bit 0 is on while the front wipers are sweeping. Bit 1 is on at high speed.,"Follows single sweeps, a windshield wash and 18 runs at known times"
+0,0x37B,STALK_STATUS_2,PARK_LIGHTS,36,1,big,0,1,0,,proven,opendbc,Parking lights are lit.,Parked test at noted times: followed the light switch and lever every time
+0,0x37B,STALK_STATUS_2,LOW_BEAMS,35,1,big,0,1,0,,proven,opendbc,Low beams are lit.,Parked test at noted times: followed the light switch and lever every time
+0,0x37B,STALK_STATUS_2,HIGH_BEAMS,34,1,big,0,1,0,,proven,opendbc,High beams are lit.,Parked test at noted times: followed the light switch and lever every time
+0,0x37B,STALK_STATUS_2,PARKING_LIGHT_SWITCH,18,1,big,0,1,0,,guess,this project,"On with the light switch at parking lights, off with it at Off.",One parked test of the light switch
+0,0x37B,STALK_STATUS_2,REAR_DEFROST,21,1,big,0,1,0,,proven,this project,Rear defrost is on. The same bit is repeated in 0x510.,Parked test at noted times: 4 of 4 changes
+0,0x37B,STALK_STATUS_2,DAYTIME_LIGHTS,33,1,big,0,1,0,,guess,this project,Probably the daytime running lights.,One parked test of the light switch
 0,0x37C,CRUISE_PARAMS,CRUISE_SPEED_OFFSET,31,8,big,1,0.1,0,kph,guess,opendbc,,"Changes on this van. Name and scale from opendbc, not checked by us"
-0,0x389,POWERTRAIN_SLOW,COOLANT_TEMP,14,7,big,0,1,-40,degC,guess,this project,Second copy of coolant temperature.,"Matches 0x324, r 1.000"
+0,0x37C,CRUISE_PARAMS,ECON_ON_2,48,1,big,0,1,0,,guess,this project,Follows ECON in 0x221.,"6 of 6 changes in a parked test, but the same bit also changed in drives with ECON off"
+0,0x389,POWERTRAIN_SLOW,COOLANT_TEMP,14,7,big,0,1,-40,degC,proven,this project,Second copy of coolant temperature.,"Matches 0x324, r 1.000, which matches a scan tool"
 0,0x39B,REMOTE_START_STATUS,REMOTE_START,6,1,big,0,1,0,,guess,this project,Possibly remote start.,"On for the first 50 s of the one remote start recorded, never on in 17 other drives"
 0,0x39F,RADAR_HUD,APPLY_BRAKES_FOR_CANC,23,1,big,0,1,0,,untested,opendbc,,Never changed in our drives. Name and scale from opendbc
 0,0x39F,RADAR_HUD,RESUME_INSTRUCTION,21,1,big,0,1,0,,untested,opendbc,,Never changed in our drives. Name and scale from opendbc
 0,0x39F,RADAR_HUD,ACC_ALERTS,20,5,big,0,1,0,,guess,opendbc,,"Changes on this van. Name and scale from opendbc, not checked by us"
 0,0x39F,RADAR_HUD,LEAD_SPEED,39,9,big,0,1,0,,untested,opendbc,,Never changed in our drives. Name and scale from opendbc
 0,0x39F,RADAR_HUD,LEAD_DISTANCE,46,8,big,0,1,0,,untested,opendbc,,Never changed in our drives. Name and scale from opendbc
+0,0x3A1,WIPER_DIAL,WIPER_INTERVAL,6,7,big,0,1,0,,proven,this project,"Interval dial on the front wiper stalk. The steps read 64, 73, 85, 98, 112, 125 and 127. Which end is slowest is not known.",Dial turned through its steps in both directions
 0,0x405,DOORS_STATUS,LOW_FUEL_LIGHT,2,1,big,0,1,0,,guess,this project,Low fuel light.,Came on in the same minute as the dash light and was off after the fill-up. One event
 0,0x405,DOORS_STATUS,IN_PARK,18,1,big,0,1,0,,guess,this project,Mostly follows the shifter being in Park.,r 0.91 with Park over 9 drives
 0,0x405,DOORS_STATUS,DOOR_OPEN_RL,39,1,big,0,1,0,,proven,opendbc,Driver-side sliding door.,Doors opened one at a time in a known order
@@ -173,8 +183,11 @@ bus,id,message,signal,start_bit,length,byte_order,signed,scale,offset,unit,statu
 0,0x405,DOORS_STATUS,DOOR_OPEN_FL,37,1,big,0,1,0,,proven,opendbc,Driver door.,Doors opened one at a time in a known order
 0,0x405,DOORS_STATUS,TRUNK_OPEN,41,1,big,0,1,0,,proven,opendbc,Tailgate.,Doors opened one at a time in a known order
 0,0x405,DOORS_STATUS,DOOR_OPEN_RR,40,1,big,0,1,0,,proven,opendbc,Passenger-side sliding door.,Doors opened one at a time in a known order
+0,0x405,DOORS_STATUS,PARKING_BRAKE_SET,21,1,big,0,1,0,,proven,this project,Parking brake is set.,Parked test at noted times: 4 sets and 4 releases
 0,0x40C,VIN,VIN_PAGE,7,8,big,0,1,0,,proven,this project,"Page number. Pages 0x41, 0x42 and 0x43 spell out the VIN as text in bytes 1 to 7. See the privacy note in the README.",The text passes the VIN check digit test
 0,0x428,ODOMETER_2,ODOMETER_COUNTER,38,15,big,0,1,0,km,proven,this project,"Distance counter, 1 km per count. Offset from the odometer.",485 counts over a drive measured at 484 km
 0,0x454,MAINTENANCE_MINDER,OIL_LIFE,7,8,big,0,1,0,%,proven,this project,Oil life percent from the Maintenance Minder.,"Jumped to 100 when the minder was reset after an oil change, then counted down"
 0,0x454,MAINTENANCE_MINDER,SERVICE_COUNTDOWN,23,16,big,0,1,0,raw,guess,this project,Counts down slowly and jumped up at the same minder reset. Meaning unknown.,One reset
+0,0x510,REAR_DEFROST_STATUS,REAR_DEFROST,23,1,big,0,1,0,,proven,this project,Rear defrost is on. The same bit is repeated in 0x37B.,Parked test at noted times: 4 of 4 changes
 0,0x516,ODOMETER,ODOMETER,7,24,big,0,1,0,km,proven,opendbc,Odometer in km. Reads about 0.04% above the dash on this van.,485 counts over a drive measured at 484 km
+0,0x516,ODOMETER,CMBS_OFF,31,1,big,0,1,0,,proven,this project,Collision braking (CMBS) is switched off.,Parked test at noted times: 6 of 6 changes

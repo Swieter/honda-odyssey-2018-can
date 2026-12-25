@@ -2,7 +2,7 @@
 
 CAN bus decode for the 2018 Honda Odyssey: DBC files and signal tables for speed, rpm, gear, fuel, doors, tire pressure, cruise control and more.
 
-I recorded 18 drives (about 13 hours) in my own van, a US 2018 Odyssey EX-L with the 3.5 L V6 and 9-speed automatic, using a [comma four](https://comma.ai/shop/comma-four). Each signal is marked proven, best guess or not tested, so you know what to trust.
+I recorded 18 drives (about 13 hours) and a 52-minute parked test in my own van, a US 2018 Odyssey EX-L with the 3.5 L V6 and 9-speed automatic, using a [comma four](https://comma.ai/shop/comma-four). Each signal is marked proven, best guess or not tested, so you know what to trust.
 
 The 2019 and 2020 US vans are probably very close, since [openpilot](https://github.com/commaai/openpilot) treats 2018 to 2020 as one car. The 2021 refresh uses different electronics, so don't expect this to fit it.
 
@@ -23,11 +23,11 @@ Made by [Swieter](https://github.com/Swieter) and [Claude](https://claude.com), 
 
 | Label | Meaning | Signals |
 |---|---|---|
-| Proven | Checked on this van against something independent: GPS, a gyro, the fuel pump, a known order of button presses, the dash display. Also used where openpilot relies on the signal to drive this van every day. | 78 |
-| Best guess | It fits what we saw, but nobody has checked it properly. Includes signals from opendbc that change on this van and that we did not test ourselves. | 55 |
-| Not tested | Copied from opendbc. It never changed in our drives, so we cannot say whether it works on this van. | 46 |
+| Proven | Checked on this van against something independent: GPS, a gyro, the fuel pump, a scan tool, button presses at known times, the dash display. Also used where openpilot relies on the signal to drive this van every day. | 115 |
+| Best guess | It fits what we saw, but nobody has checked it properly. Includes signals from opendbc that change on this van and that we did not test ourselves. | 43 |
+| Not tested | Copied from opendbc. It never changed in our drives, so we cannot say whether it works on this van. | 34 |
 
-Of the 78 message ids on the main bus, 43 have at least one signal here and 35 are still unknown. 18 ids never changed at all apart from their counter and checksum.
+Of the 78 message ids on the main bus, 47 have at least one signal here and 31 are still unknown. 17 ids never changed at all apart from their counter and checksum.
 
 ## The useful ones
 
@@ -36,7 +36,7 @@ Of the 78 message ids on the main bus, 43 have at least one signal here and 35 a
 | Speed | 0x158 | bytes 0-1, x 0.01 km/h | GPS reads 0.7% higher |
 | Engine rpm | 0x17C | bytes 2-3 | Not 0x158, see below |
 | Gear | 0x1A3 | byte 1, low 4 bits | 1 to 9, 10 is Reverse |
-| Shifter position | 0x1A3 | byte 4, low 4 bits | 1 P, 2 R, 3 N, 4 D |
+| Shifter position | 0x1A3 | byte 4, low 4 bits | 1 P, 2 R, 3 N, 4 D, 10 S |
 | Gas pedal | 0x17C | byte 0 | Your foot |
 | Throttle applied | 0x13C | byte 4 | Foot or cruise |
 | Engine torque | 0x13C | bytes 0-1, signed | Best guess, roughly 0.2 N m per count |
@@ -44,10 +44,14 @@ Of the 78 message ids on the main bus, 43 have at least one signal here and 35 a
 | Steering angle | 0x156 | bytes 0-1, signed, x -0.1 deg | Left is positive |
 | Turn rate, sideways and forward g | 0x094 | three 10-bit values | Real sensors, see below |
 | Doors and tailgate | 0x405 | bytes 4-5 | |
+| Door locks | 0x309 | byte 6, top 2 bits | 1 unlocked, 2 locked |
+| Parking brake | 0x326 | byte 3 bit 5 | |
+| Lights and wipers | 0x374, 0x37B | see the full map | Switch in the first, what is running in the second |
+| Coolant, intake air | 0x324 | bytes 0 and 1, minus 40 C | |
 | Fuel level | 0x326 | byte 1 | Higher means emptier |
 | Fuel used | 0x324 | bytes 2-3, x 0.1 mL | Wraps, so add up the steps |
-| Tire pressures | 0x335 | bytes 0-3, x 2 kPa | Which wheel is which is not known |
-| Outside temperature | 0x374 | byte 0, minus 40 C | |
+| Tire pressures | 0x335 | bytes 0-3, x 2 kPa | Bytes 1 and 3 are front and rear left. 0 and 2 are the right side, likely front and rear |
+| Outside temperature | 0x374 | byte 0, minus 40 C | Reads high when parked with a warm engine |
 | Oil life | 0x454 | byte 0, percent | |
 | Set speed | 0x324 | byte 4, km/h | |
 | Following distance, car ahead | 0x30C | byte 5, top 4 bits | |
@@ -62,14 +66,14 @@ The starting point was the Honda files in [opendbc](https://github.com/commaai/o
 | 0x094 LONG_ACCEL | 0.02 m/s² per count | 0.0488 m/s² per count |
 | 0x158, bytes 2-3 | ENGINE_RPM | Transmission input speed. It reads 0 when stopped in Drive with the engine running. |
 | 0x1EA LAT_ACCEL | Sideways acceleration | Does not follow sideways acceleration at all |
-| 0x324, bytes 0-1 | Speed on the dash, km/h and mph | Coolant and intake air temperature (best guess). They do not follow speed. |
+| 0x324, bytes 0-1 | Speed on the dash, km/h and mph | Coolant and intake air temperature, checked with a scan tool. They do not follow speed. |
 | 0x1A3 gear, Reverse | 13 | 10 |
 
 ## Not found on this bus
 
-Hazard flashers, horn, power windows, seat memory, trip meters, average mpg and range. We looked for each one. Many body functions on a Honda live on a separate, slower body bus that we did not have a connection to.
+Hazard flashers, horn, power windows, seat memory, seat heaters, cabin temperature and fan settings, fog lights, rear wiper and washer, trip meters, average mpg and range. We looked for each one. Many body functions on a Honda live on a separate, slower body bus that we did not have a connection to.
 
-Not tested yet: ECON, Sport mode and paddles, parking brake, brake hold, stability control off, rear seat belts. A short parked test of any of these would be a welcome contribution.
+Not tested yet: shift paddles, the LKAS button, stability control off, rear seat belts. A short parked test of any of these would be a welcome contribution.
 
 ## Try it
 
@@ -98,7 +102,7 @@ This map is for reading. Several of these messages steer, brake or control engin
 
 - Messages end with a 4-bit checksum in the low half of the last byte and a 2-bit counter just above it. The two exceptions are 0x255, which has neither, and 0x1D0, which has the checksum but no counter. `honda_checksum` in [`tools/decode.py`](tools/decode.py) shows the sum.
 - Values are big-endian (high byte first). Battery voltage in 0x367 is the one exception.
-- We tapped the bus at the front camera with comma's harness. We did not check what is visible at the OBD port.
+- We tapped the bus at the front camera with comma's harness. A scan tool plugged into the OBD port shows up here too: its requests are 0x18DB33F1, 0x18DA10F1 and 0x18DA1EF1, and the engine and transmission answer on 0x18DAF110 and 0x18DAF11E. We did not check whether the everyday messages are visible at the OBD port.
 - The camera unit sends 0x0E4, 0x1FA, 0x30C, 0x33D, 0x35E, 0x39F, 0x640 and 0x641. We know this because they disappear from the car side when comma's relay disconnects the camera. The other senders in the tables are guesses.
 
 ## Changing the map

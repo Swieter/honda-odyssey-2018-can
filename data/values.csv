@@ -11,6 +11,7 @@ id,signal,value,meaning
 0x1A3,GEAR_SHIFTER,2,R
 0x1A3,GEAR_SHIFTER,3,N
 0x1A3,GEAR_SHIFTER,4,D
+0x1A3,GEAR_SHIFTER,10,S
 0x1A3,TRANS_TARGET_GEAR,0,Park or none
 0x1A3,TRANS_TARGET_GEAR,1,1
 0x1A3,TRANS_TARGET_GEAR,2,2
@@ -51,6 +52,8 @@ id,signal,value,meaning
 0x296,CRUISE_SETTING,1,lkas_button
 0x296,CRUISE_SETTING,2,tbd
 0x296,CRUISE_SETTING,3,distance_adj
+0x309,LOCK_STATUS,1,unlocked
+0x309,LOCK_STATUS,2,locked
 0x30C,CRUISE_SPEED,252,stopped
 0x30C,CRUISE_SPEED,255,no_speed
 0x30C,HUD_DISTANCE,0,4 bars
@@ -76,11 +79,14 @@ id,signal,value,meaning
 0x374,DASHBOARD_ALERT,111,lkas_problem
 0x374,DASHBOARD_ALERT,131,brake_system_problem
 0x374,DASHBOARD_ALERT,132,brake_hold_problem
-0x374,DASHBOARD_ALERT,139,tbd
 0x374,DASHBOARD_ALERT,161,door_open
 0x374,DASHBOARD_ALERT,189,lane_departure
-0x37B,WIPERS,0,off
-0x37B,WIPERS,1,sweeping
+0x374,DASHBOARD_ALERT,139,press brake to release parking brake (seen once)
+0x374,DASHBOARD_ALERT,222,hood_open
+0x374,WIPER_SWITCH,0,off
+0x374,WIPER_SWITCH,1,intermittent
+0x374,WIPER_SWITCH,2,low
+0x374,WIPER_SWITCH,3,high or mist
 0x39F,ACC_ALERTS,1,no_vehicle_ahead
 0x39F,ACC_ALERTS,2,too_close
 0x39F,ACC_ALERTS,3,too_steep_uphill

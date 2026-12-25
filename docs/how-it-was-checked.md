@@ -1,6 +1,6 @@
 # How the map was checked
 
-The logs are 18 drives, 796 one-minute pieces, recorded with a comma four plugged in at the front camera. The comma also logs its own GPS, gyro, accelerometer and supply voltage, which gave us independent references. "r" below is the correlation: 1.000 is a perfect match.
+The logs are 18 drives, 796 one-minute pieces, plus a 52-minute parked test. All were recorded with a comma four plugged in at the front camera. The comma also logs its own GPS, gyro, accelerometer and supply voltage, which gave us independent references. "r" below is the correlation: 1.000 is a perfect match.
 
 ## Tests against an independent reference
 
@@ -16,7 +16,9 @@ The logs are 18 drives, 796 one-minute pieces, recorded with a comma four plugge
 | Brake pedal, 0x1A4 | Measured deceleration | r 0.94 |
 | Fuel used, 0x324 | A tank-to-tank leg | 44.3 L counted, 46.3 L at the pump |
 | Fuel level, 0x326 | Two fill-ups and several gauge readings | Within about 1 gallon |
-| Tire pressure, 0x335 | Dash display | 38 psi on all four |
+| Tire pressure, 0x335 | Dash display and a pump gauge | 38 psi on all four; later 30 and 31 psi on the two left tires |
+| Coolant, 0x324 | Scan tool, 79 replies near 74 C | Same in 77, 1 degree C off in 2 |
+| Intake air, 0x324 | Scan tool, 27 replies near 41 C | Same in 25, 1 degree C off in 2 |
 | Outside temperature, 0x374 | Dash display, two readings | Within 1 degree F |
 | Oil life, 0x454 | A Maintenance Minder reset | Jumped to 100 at the reset, then counted down |
 | VIN, 0x40C | VIN check digit | Passes |
@@ -49,16 +51,40 @@ The last column is nearly constant, so this is a shaft inside the transmission, 
 - **Doors:** opened one at a time in a known order. All four doors and the tailgate matched.
 - **Shifter buttons:** pressed in a known order (D, P, N, D, R, P), and each press lines up with the position change in 0x1A3.
 - **Lane departure warnings:** 36 in one drive. The left or right bit agreed with the direction of the wheel shake in all 35 that had one, and with notes written at the time.
+- **Tires:** the two left tires were pumped up one at a time, and one value rose each time.
 - **Distance button:** 16 presses in one drive, each followed by a change in the distance setting.
+
+## The parked test
+
+One 52-minute recording with the engine running. Each control was switched several times with the time written down. The written times ran within about a second of the log. "Matched" counts the changes that showed up in the log.
+
+| Control | Signal | Matched |
+|---|---|---|
+| ECON | 0x221 ECON_ON | 6 of 6 |
+| Climate system on and off | 0x372 and 0x1CF AC_REQUEST, 0x371 AC_COMPRESSOR_LOAD | 9 of 9 |
+| Parking brake | 0x1C2, 0x326, 0x405 | 8 of 8 |
+| Brake hold | 0x1A4, 0x31B, button in 0x326 | 6 of 6 |
+| Door lock switch, in Park | 0x309 LOCK_STATUS | 6 of 6 |
+| Driver belt | 0x305 | 8 of 8 |
+| Hood | 0x372 HOOD_OPEN | 6 of 6 |
+| Rear defrost | 0x37B and 0x510 | 4 of 4 |
+| Light switch, high beams, wipers | 0x374, 0x37B, 0x3A1 | All |
+| Shifter, P R N D S D N R P | 0x1A3 | 2 full passes |
+| Collision braking (CMBS) | 0x326 button, 0x30C, 0x1FA, 0x516 | 6 of 6 |
+| Road departure mitigation | 0x33D | 8 of 8 |
+
+The CMBS and road departure states in 0x30C, 0x1FA and 0x33D were read on the camera side of comma's harness, because openpilot sends its own versions of those messages to the car.
+
+Seat heaters, cabin temperature, fans, hazard flashers, fog lights, rear wiper and rear washer were tried the same way, and nothing on this bus followed them.
 
 ## Weak spots
 
 - One van. Another trim may have other messages.
-- Which tire is which in 0x335 is not known.
+- Which of the two right tires is front in 0x335 is a guess.
 - The low fuel light and remote start each rest on a single event.
-- The A/C bit appears in two messages at once (0x372 and 0x1CF), but nobody has pressed the A/C button at a noted time.
+- The A/C signals were tested by switching the whole climate system, not the A/C button.
+- The scan tool readings were all taken with the engine warm and idling.
 - Distance settings of 2 and 3 bars were only seen in passing.
-- Coolant and intake temperature have not been compared with a scan tool. Cold starts support the scale at the low end only.
 
 ## A good way to test a guess
 
