@@ -1,6 +1,6 @@
 # How the map was checked
 
-The logs are 18 drives, 796 one-minute pieces, plus a 52-minute parked test. All were recorded with a comma four plugged in at the front camera. The comma also logs its own GPS, gyro, accelerometer and supply voltage, which gave us independent references. "r" below is the correlation: 1.000 is a perfect match.
+The logs are 18 drives, 796 one-minute pieces, plus two parked tests of 52 and 19 minutes. All were recorded with a comma four plugged in at the front camera. The comma also logs its own GPS, gyro, accelerometer and supply voltage, which gave us independent references. "r" below is the correlation: 1.000 is a perfect match.
 
 ## Tests against an independent reference
 
@@ -51,7 +51,7 @@ The last column is nearly constant, so this is a shaft inside the transmission, 
 - **Doors:** opened one at a time in a known order. All four doors and the tailgate matched.
 - **Shifter buttons:** pressed in a known order (D, P, N, D, R, P), and each press lines up with the position change in 0x1A3.
 - **Lane departure warnings:** 36 in one drive. The left or right bit agreed with the direction of the wheel shake in all 35 that had one, and with notes written at the time.
-- **Tires:** the two left tires were pumped up one at a time, and one value rose each time.
+- **Tires:** three of the four tires were pumped up one at a time, and one value rose each time.
 - **Distance button:** 16 presses in one drive, each followed by a change in the distance setting.
 
 ## The parked test
@@ -77,13 +77,26 @@ The CMBS and road departure states in 0x30C, 0x1FA and 0x33D were read on the ca
 
 Seat heaters, cabin temperature, fans, hazard flashers, fog lights, rear wiper and rear washer were tried the same way, and nothing on this bus followed them.
 
+## The second parked test
+
+A 19-minute recording later the same day, done the same way. Written times ran 0.2 seconds from the log on average.
+
+| Control | Signal | Matched |
+|---|---|---|
+| A/C button by itself | 0x372 and 0x1CF AC_REQUEST, 0x371 AC_COMPRESSOR_LOAD | 5 of 5 |
+| Stability control off (VSA) | 0x1A4, 0x31B, 0x405, button in 0x326 | 6 of 6 |
+| SNOW | 0x221 SNOW_ON | 4 of 4 |
+| Cruise main | 0x296, 0x326 MAIN_ON | 5 of 5 |
+| Front right tire pumped up | 0x335 TIRE_PRESSURE_FR | Yes |
+
+The steering wheel volume buttons and the three back row belts were tried too, and nothing on this bus followed them.
+
 ## Weak spots
 
 - One van. Another trim may have other messages.
-- Which of the two right tires is front in 0x335 is a guess.
 - The low fuel light and remote start each rest on a single event.
-- The A/C signals were tested by switching the whole climate system, not the A/C button.
-- The scan tool readings were all taken with the engine warm and idling.
+- The rear right tire is known because the other three were pumped up one at a time. It was not tested by itself.
+- The scan tool readings were all taken with the van parked and the engine idling.
 - Distance settings of 2 and 3 bars were only seen in passing.
 
 ## A good way to test a guess

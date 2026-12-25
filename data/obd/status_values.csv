@@ -7,7 +7,8 @@ service,pid,name,engine,transmission,seen,meaning
 01,41,Monitor status this drive cycle,supported,supported,,Listed as supported. The scan tool did not ask for it
 01,51,Fuel type,yes,no,01,Gasoline
 03,,Stored trouble codes,yes,yes,4300,Zero codes
-06,00,Which monitor test results exist,yes,no,CC000001,"Monitors 01, 02, 05, 06 and 20: the four oxygen sensors and the next list. The results themselves were not read"
+06,00,Which monitor test results exist,yes,no,CC000001,"Monitors 01, 02, 05 and 06 (oxygen sensors, not read), 21, 22, 31, 3A, 3C, 3D and A2 to A7. Results are in the next table"
+08,00,Which built-in tests a scan tool may start,no,no,no reply,The van offers none
 07,,Pending trouble codes,yes,yes,4700,Zero codes
 09,02,VIN,yes,no,,Left out of the example session
 09,04,Software id,yes,yes,37805-5MR-A250 and 28101-5NZ-A310,Same as the software version in modules.csv

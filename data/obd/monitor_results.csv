@@ -1,0 +1,26 @@
+monitor,name,test,unit_code,unit,raw,raw_min,raw_max,shown,note
+21,"Catalyst, bank 1",A1,0B,V,0,0,3000,0.000 V,A zero may mean the test has not run
+22,"Catalyst, bank 2",A1,0B,V,0,0,3000,0.000 V,A zero may mean the test has not run
+31,EGR,D0,32,inch,0,0,1316,0.000 inch,
+31,EGR,D1,32,inch,1845,193,65535,0.056 inch,
+31,EGR,D2,39,%,42818,35868,65535,100.50%,
+31,EGR,D3,01,,1538,0,26214,,
+31,EGR,E6,83,,3,65325,236,0.03,Signed: the lower limit is -211
+3A,"Fuel vapor leak, 0.090 inch",BA,FE,inH2O,130,106,32767,0.13 inH2O,
+3A,"Fuel vapor leak, 0.090 inch",C2,FE,inH2O,0,0,0,0,Zero limits: not run
+3C,"Fuel vapor leak, 0.020 inch",B4,06,,5891,0,9830,1.797,
+3C,"Fuel vapor leak, 0.020 inch",B5,83,,0,0,0,0,Zero limits: not run
+3C,"Fuel vapor leak, 0.020 inch",B6,FE,inH2O,0,0,0,0,Zero limits: not run
+3D,Fuel vapor purge flow,B9,30,%,65535,19662,65535,100%,
+A2,"Misfires, cylinder 1",0B,24,count,,0,65535,,"Misfire count, average over past trips"
+A2,"Misfires, cylinder 1",0C,24,count,,0,65535,,"Misfire count, last or current trip"
+A3,"Misfires, cylinder 2",0B,24,count,,0,65535,,"Misfire count, average over past trips"
+A3,"Misfires, cylinder 2",0C,24,count,,0,65535,,"Misfire count, last or current trip"
+A4,"Misfires, cylinder 3",0B,24,count,,0,65535,,"Misfire count, average over past trips"
+A4,"Misfires, cylinder 3",0C,24,count,,0,65535,,"Misfire count, last or current trip"
+A5,"Misfires, cylinder 4",0B,24,count,,0,65535,,"Misfire count, average over past trips"
+A5,"Misfires, cylinder 4",0C,24,count,,0,65535,,"Misfire count, last or current trip"
+A6,"Misfires, cylinder 5",0B,24,count,,0,65535,,"Misfire count, average over past trips"
+A6,"Misfires, cylinder 5",0C,24,count,,0,65535,,"Misfire count, last or current trip"
+A7,"Misfires, cylinder 6",0B,24,count,,0,65535,,"Misfire count, average over past trips"
+A7,"Misfires, cylinder 6",0C,24,count,,0,65535,,"Misfire count, last or current trip"

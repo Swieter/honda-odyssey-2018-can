@@ -2,7 +2,7 @@
 
 CAN bus decode for the 2018 Honda Odyssey: DBC files and signal tables for speed, rpm, gear, fuel, doors, tire pressure, cruise control and more. It also covers what the van answers when a scan tool asks, and what its trouble codes mean.
 
-I recorded 18 drives (about 13 hours) and a 52-minute parked test in my own van, a US 2018 Odyssey EX-L with the 3.5 L V6 and 9-speed automatic, using a [comma four](https://comma.ai/shop/comma-four). Each signal is marked proven, best guess or not tested, so you know what to trust.
+I recorded 18 drives (about 13 hours) and two parked tests in my own van, a US 2018 Odyssey EX-L with the 3.5 L V6 and 9-speed automatic, using a [comma four](https://comma.ai/shop/comma-four). Each signal is marked proven, best guess or not tested, so you know what to trust.
 
 The 2019 and 2020 US vans are probably very close, since [openpilot](https://github.com/commaai/openpilot) treats 2018 to 2020 as one car. The 2021 refresh uses different electronics, so don't expect this to fit it.
 
@@ -28,25 +28,22 @@ Made by [Swieter](https://github.com/Swieter) and [Claude](https://claude.com), 
 
 | Label | Meaning | Signals |
 |---|---|---|
-| Proven | Checked on this van against something independent: GPS, a gyro, the fuel pump, a scan tool, button presses at known times, the dash display. Also used where openpilot relies on the signal to drive this van every day. | 115 |
-| Best guess | It fits what we saw, but nobody has checked it properly. Includes signals from opendbc that change on this van and that we did not test ourselves. | 43 |
+| Proven | Checked on this van against something independent: GPS, a gyro, the fuel pump, a scan tool, button presses at known times, the dash display. Also used where openpilot relies on the signal to drive this van every day. | 124 |
+| Best guess | It fits what we saw, but nobody has checked it properly. Includes signals from opendbc that change on this van and that we did not test ourselves. | 44 |
 | Not tested | Copied from opendbc. It never changed in our drives, so we cannot say whether it works on this van. | 34 |
 
-Of the 78 message ids on the main bus, 47 have at least one signal here and 31 are still unknown. 17 ids never changed at all apart from their counter and checksum.
+Of the 78 message ids on the main bus, 50 have at least one signal here and 28 are still unknown. 17 ids never changed at all apart from their counter and checksum.
 
-Counting bits instead of messages: about 1,260 data bits on the main bus changed at least once in the recordings. About 51% are proven, 12% are best guesses and 37% are unexplained.
+Counting bits instead of messages: about 1,260 data bits on the main bus changed at least once in the recordings. About 54% are proven, 13% are best guesses and 33% are unexplained.
 
 The unknown messages with something to go on:
 
 | Message | What we know |
 |---|---|
-| 0x19B | 100 times a second, 32 busy bits. Not speed, rpm, torque, throttle, pedal, brake, temperature or turn rate. Rocking the parked van moves it. |
-| 0x339 | Byte 1 climbs when the A/C starts. Possibly refrigerant pressure. |
-| 0x331 | One byte that changes slowly, probably from the gauge cluster. |
 | 0x440, 0x64F | Several values sent in turn. |
 | 0x641 | From the camera unit. The same 40 pages in turn on every drive, so probably fixed identification data. |
 | 0x358 | One bit was set in Neutral, once. |
-| 0x3D7 | Three bits toggle together, on half the time. |
+| 0x3D7 | Alternates between two fixed pages. |
 
 Another 16 have never changed apart from their counter and checksum, so there is nothing in them to decode yet.
 
@@ -71,7 +68,7 @@ Another 16 have never changed apart from their counter and checksum, so there is
 | Coolant, intake air | 0x324 | bytes 0 and 1, minus 40 C | |
 | Fuel level | 0x326 | byte 1 | Higher means emptier |
 | Fuel used | 0x324 | bytes 2-3, x 0.1 mL | Wraps, so add up the steps |
-| Tire pressures | 0x335 | bytes 0-3, x 2 kPa | Bytes 1 and 3 are front and rear left. 0 and 2 are the right side, likely front and rear |
+| Tire pressures | 0x335 | bytes 0-3, x 2 kPa | Front right, front left, rear right, rear left |
 | Outside temperature | 0x374 | byte 0, minus 40 C | Reads high when parked with a warm engine |
 | Oil life | 0x454 | byte 0, percent | |
 | Set speed | 0x324 | byte 4, km/h | |
@@ -92,11 +89,11 @@ The starting point was the Honda files in [opendbc](https://github.com/commaai/o
 
 ## Not found on this bus
 
-Hazard flashers, horn, power windows, seat memory, seat heaters, cabin temperature and fan settings, fog lights, rear wiper and washer, trip meters, average mpg and range. We looked for each one. Speed limit and stop signs are not there either: the camera message that carries them on some other Hondas (0x35E) was all zeros for 17 hours of driving. Many body functions on a Honda live on a separate, slower body bus that we did not have a connection to.
+Hazard flashers, horn, power windows, steering wheel volume, back row seat belts, seat memory, seat heaters, cabin temperature and fan settings, fog lights, rear wiper and washer, trip meters, average mpg and range. We looked for each one. Speed limit and stop signs are not there either: the camera message that carries them on some other Hondas (0x35E) was all zeros for 17 hours of driving. Many body functions on a Honda live on a separate, slower body bus that we did not have a connection to.
 
 The van does offer more when asked, such as tire temperatures, transmission fluid temperature and range. See [`docs/obd.md`](docs/obd.md).
 
-Not tested yet: shift paddles, the LKAS button, stability control off, rear seat belts. A short parked test of any of these would be a welcome contribution.
+Not tested yet: shift paddles and the LKAS button. A short parked test of any of these would be a welcome contribution.
 
 ## Try it
 
