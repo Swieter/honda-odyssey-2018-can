@@ -34,6 +34,22 @@ Made by [Swieter](https://github.com/Swieter) and [Claude](https://claude.com), 
 
 Of the 78 message ids on the main bus, 47 have at least one signal here and 31 are still unknown. 17 ids never changed at all apart from their counter and checksum.
 
+Counting bits instead of messages: about 1,260 data bits on the main bus changed at least once in the recordings. About 51% are proven, 12% are best guesses and 37% are unexplained.
+
+The unknown messages with something to go on:
+
+| Message | What we know |
+|---|---|
+| 0x19B | 100 times a second, 32 busy bits. Not speed, rpm, torque, throttle, pedal, brake, temperature or turn rate. Rocking the parked van moves it. |
+| 0x339 | Byte 1 climbs when the A/C starts. Possibly refrigerant pressure. |
+| 0x331 | One byte that changes slowly, probably from the gauge cluster. |
+| 0x440, 0x64F | Several values sent in turn. |
+| 0x641 | From the camera unit. |
+| 0x358 | One bit was set in Neutral, once. |
+| 0x3D7 | Three bits toggle together, on half the time. |
+
+Another 16 have never changed apart from their counter and checksum, so there is nothing in them to decode yet.
+
 ## The useful ones
 
 | You want | Message | Where | Notes |
