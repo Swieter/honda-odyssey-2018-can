@@ -1,0 +1,28 @@
+request_sid,positive_response_sid,name,purpose
+0x10,0x50,DiagnosticSessionControl,Switch the ECU into another diagnostic session.
+0x11,0x51,ECUReset,Restart the ECU.
+0x14,0x54,ClearDiagnosticInformation,Clear stored fault codes for one group or all groups.
+0x19,0x59,ReadDTCInformation,"Read fault codes, their status, freeze frames and extended data."
+0x22,0x62,ReadDataByIdentifier,"Read one or more data identifiers (DIDs), such as the VIN or software version."
+0x23,0x63,ReadMemoryByAddress,Read raw memory from an address.
+0x24,0x64,ReadScalingDataByIdentifier,Read how a DID is scaled.
+0x27,0x67,SecurityAccess,Unlock protected services with a seed and key exchange.
+0x28,0x68,CommunicationControl,"Switch normal or network-management messages on or off, usually before flashing."
+0x29,0x69,Authentication,Certificate-based authentication (ISO 14229-1:2020).
+0x2A,0x6A,ReadDataByPeriodicIdentifier,Ask the ECU to send DIDs repeatedly.
+0x2C,0x6C,DynamicallyDefineDataIdentifier,Build a new DID out of other DIDs or memory areas.
+0x2E,0x6E,WriteDataByIdentifier,"Write a DID, for example coding or a configuration value."
+0x2F,0x6F,InputOutputControlByIdentifier,"Take over an output or input for testing, for example run a fan or a pump."
+0x31,0x71,RoutineControl,"Start, stop or read the result of a routine such as erasing flash or an adaptation."
+0x34,0x74,RequestDownload,"Start a download (tester to ECU), the first step of flashing."
+0x35,0x75,RequestUpload,"Start an upload (ECU to tester), reading memory out in blocks."
+0x36,0x76,TransferData,Send or receive one block of a download or upload.
+0x37,0x77,RequestTransferExit,End a download or upload.
+0x38,0x78,RequestFileTransfer,"File-based download, upload or directory read."
+0x3D,0x7D,WriteMemoryByAddress,Write raw memory at an address.
+0x3E,0x7E,TesterPresent,Keep a non-default session alive.
+0x83,0xC3,AccessTimingParameter,Read or change the ECU's communication timing parameters.
+0x84,0xC4,SecuredDataTransmission,Wrap another request in a secured (signed or encrypted) envelope.
+0x85,0xC5,ControlDTCSetting,"Stop or resume storing fault codes, usually during flashing."
+0x86,0xC6,ResponseOnEvent,Ask the ECU to send a response when an event happens.
+0x87,0xC7,LinkControl,"Change the bus baud rate, usually to flash faster."

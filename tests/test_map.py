@@ -9,6 +9,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 import build  # noqa: E402
 import decode  # noqa: E402
+import obd  # noqa: E402
 
 
 class TestMap(unittest.TestCase):
@@ -22,7 +23,8 @@ class TestMap(unittest.TestCase):
     messages, values = list(self.messages.values()), build.load("values.csv")
     for path, text in (("dbc/honda_odyssey_2018_powertrain.dbc", build.build_powertrain(messages, self.signals, values)),
                        ("dbc/honda_odyssey_2018_radar.dbc", build.build_radar()),
-                       ("docs/messages.md", build.build_messages_md(messages, self.signals))):
+                       ("docs/messages.md", build.build_messages_md(messages, self.signals)),
+                       ("docs/obd.md", build.build_obd_md())):
       self.assertEqual((ROOT / path).read_text(), text, f"{path} is out of date: run python3 tools/build.py")
 
   def test_signals_fit_and_do_not_overlap(self):
@@ -53,6 +55,34 @@ class TestMap(unittest.TestCase):
 
   def test_checksum(self):
     self.assertEqual(decode.honda_checksum(0x17C, bytes(8)), (8 - (1 + 7 + 0xC)) & 0xF)
+
+  def test_example_session(self):
+    values, seen = obd.load_values(), {}
+    with open(obd.OBD / "example_session.log") as f:
+      for _, module, data in obd.answers(f):
+        self.assertNotEqual(data[:2], b"\x49\x02", "the example session must not contain a VIN")
+        for name, value, _ in obd.explain(data, module, values):
+          seen.setdefault((module, name), value)
+    self.assertEqual(seen[0x10, "Fuel level"], 43.529412)
+    self.assertEqual(seen[0x1E, "Coolant temperature"], 74)
+    self.assertEqual(seen[0x1E, "Module name"], "TCM-TransmisCtrl")
+
+  def test_example_broadcast(self):
+    ids, bad = set(), 0
+    with decode.open_log(build.ROOT / "data" / "example_broadcast.log.gz") as f:
+      for line in f:
+        m = decode.LINE.match(line)
+        address, data = int(m[3], 16), bytes.fromhex(m[4])
+        ids.add(address)
+        if m[2] == "can0" and address != 0x255:
+          bad += decode.honda_checksum(address, data) != data[-1] & 0xF
+    self.assertEqual(bad, 0)
+    self.assertFalse(ids & {0x40C, 0x516, 0x428}, "the example must not contain the VIN or odometer")
+
+  def test_trouble_codes(self):
+    self.assertEqual(obd.code_name(b"\x04\x20"), "P0420")
+    self.assertEqual(obd.code_name(b"\xc1\x00"), "U0100")
+    self.assertTrue(obd.look_up("P0420")[0][0].startswith("Catalyst"))
 
 
 if __name__ == "__main__":

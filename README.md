@@ -1,6 +1,6 @@
 # 2018 Honda Odyssey CAN map
 
-CAN bus decode for the 2018 Honda Odyssey: DBC files and signal tables for speed, rpm, gear, fuel, doors, tire pressure, cruise control and more.
+CAN bus decode for the 2018 Honda Odyssey: DBC files and signal tables for speed, rpm, gear, fuel, doors, tire pressure, cruise control and more. It also covers what the van answers when a scan tool asks, and what its trouble codes mean.
 
 I recorded 18 drives (about 13 hours) and a 52-minute parked test in my own van, a US 2018 Odyssey EX-L with the 3.5 L V6 and 9-speed automatic, using a [comma four](https://comma.ai/shop/comma-four). Each signal is marked proven, best guess or not tested, so you know what to trust.
 
@@ -15,9 +15,14 @@ Made by [Swieter](https://github.com/Swieter) and [Claude](https://claude.com), 
 | [`dbc/honda_odyssey_2018_powertrain.dbc`](dbc/honda_odyssey_2018_powertrain.dbc) | The map for the main bus. Opens in cantools, SavvyCAN, Cabana and similar tools. Each signal's comment starts with its status. |
 | [`dbc/honda_odyssey_2018_radar.dbc`](dbc/honda_odyssey_2018_radar.dbc) | The 16 objects the front radar tracks, on its own bus. |
 | [`docs/messages.md`](docs/messages.md) | The same map to read: every message, every signal, and how we know. |
+| [`docs/obd.md`](docs/obd.md) | What the van answers over OBD: modules, live values, codes, and Honda's own requests. |
 | [`docs/how-it-was-checked.md`](docs/how-it-was-checked.md) | The tests behind the "proven" labels, and what is still open. |
-| [`data/`](data) | The source tables (CSV). The DBC files and `docs/messages.md` are built from these. |
+| [`docs/references.md`](docs/references.md) | Other public sources, what we copied from them, and their licenses. |
+| [`data/`](data) | The source tables (CSV). The DBC files, `docs/messages.md` and `docs/obd.md` are built from these. |
+| [`data/example_broadcast.log.gz`](data/example_broadcast.log.gz) | One minute of everything on the main bus (can0) and radar bus (can1), parked and idling. Six ids are left out: the VIN, the two odometer messages, and three we can't fully read. |
+| [`data/obd/example_session.log`](data/obd/example_session.log) | Every scan tool question and answer from the parked test. |
 | [`tools/decode.py`](tools/decode.py) | Decodes a `candump` log. Plain Python, nothing to install. |
+| [`tools/obd.py`](tools/obd.py) | Decodes scan tool questions and answers in a log, and looks up trouble codes. |
 
 ## What the labels mean
 
@@ -73,13 +78,17 @@ The starting point was the Honda files in [opendbc](https://github.com/commaai/o
 
 Hazard flashers, horn, power windows, seat memory, seat heaters, cabin temperature and fan settings, fog lights, rear wiper and washer, trip meters, average mpg and range. We looked for each one. Many body functions on a Honda live on a separate, slower body bus that we did not have a connection to.
 
+The van does offer more when asked, such as tire temperatures, transmission fluid temperature and range. See [`docs/obd.md`](docs/obd.md).
+
 Not tested yet: shift paddles, the LKAS button, stability control off, rear seat belts. A short parked test of any of these would be a welcome contribution.
 
 ## Try it
 
 ```
-python3 tools/decode.py my_drive.log
+python3 tools/decode.py data/example_broadcast.log.gz --interface can0
 python3 tools/decode.py my_drive.log --only ENGINE_RPM
+python3 tools/obd.py data/obd/example_session.log
+python3 tools/obd.py --code P0420
 ```
 
 The log is what `candump -L can0` writes. With [cantools](https://github.com/cantools/cantools):
@@ -92,7 +101,7 @@ print(db.decode_message(0x17C, bytes.fromhex("000002CC00000000")))
 
 ## Before you share a log: it contains your VIN
 
-Message 0x40C repeats the van's VIN as plain text every 20 seconds or so. 0x516 is your odometer. Remove 0x40C, or overwrite it, before you post a raw log anywhere.
+Message 0x40C repeats the van's VIN as plain text every 20 seconds or so. 0x516 is your odometer. If a scan tool was plugged in, its answers on 0x18DAF110 can hold the VIN too. Remove 0x40C, or overwrite it, before you post a raw log anywhere.
 
 ## Listening only
 
@@ -118,4 +127,4 @@ A change from best guess to proven should say in the `evidence` column what it w
 
 ## License
 
-MIT, see [LICENSE](LICENSE). Many names, positions and scales come from [opendbc](https://github.com/commaai/opendbc) (MIT, Copyright (c) 2020 Comma.ai, Inc.), compared against commit `8dfad63`. The `source` column in `data/signals.csv` says which. The lead that 0x40C carries the VIN came from the [Honda Odyssey CAN findings](https://carloop.github.io/community/t/honda-odyssey-can-findings/410.html) thread about a 2014 van.
+MIT, see [LICENSE](LICENSE), except for the folders in `data/third_party/`, which keep the licenses of their sources. The Honda values from OBDb are CC BY-SA 4.0, and so is the table of them in `docs/obd.md`. [`docs/references.md`](docs/references.md) has the details. Many names, positions and scales come from [opendbc](https://github.com/commaai/opendbc) (MIT, Copyright (c) 2020 Comma.ai, Inc.), compared against commit `8dfad63`. The `source` column in `data/signals.csv` says which. The lead that 0x40C carries the VIN came from the [Honda Odyssey CAN findings](https://carloop.github.io/community/t/honda-odyssey-can-findings/410.html) thread about a 2014 van.

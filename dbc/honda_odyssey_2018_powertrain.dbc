@@ -627,9 +627,9 @@ CM_ SG_ 806 RIGHT_BLINKER "PROVEN. 1 while the turn lever is held or latched rig
 CM_ SG_ 806 LEFT_BLINKER "PROVEN. 1 while the turn lever is held or latched left. It does not blink with the lamp, and the hazard flashers do not show here. Watched live while driving.";
 CM_ SG_ 806 BRAKE_HOLD_BUTTON "PROVEN. 1 while the brake hold button is pressed. Parked test at noted times: 6 presses.";
 CM_ SG_ 819 TPMS_WARNING "PROVEN. Tire pressure warning light. Driver saw the light in the same drives.";
-CM_ SG_ 821 TIRE_PRESSURE_1 "PROVEN. Tire pressure, 2 kPa per count. Passenger side; front is likely. Dash read 38 psi on all four while these did. Did not move when both driver-side tires were pumped up.";
+CM_ SG_ 821 TIRE_PRESSURE_1 "PROVEN. Tire pressure, 2 kPa per count. Passenger side; front is likely. Dash read 38 psi on all four while these did. Did not move when both driver-side tires were pumped up. OBDb lists the tire unit's own answers in the order front right, front left, rear right, rear left, which fits.";
 CM_ SG_ 821 TIRE_PRESSURE_FL "PROVEN. Front left (driver side), 2 kPa per count. Rose from 30.5 to 35 psi while that tire was pumped up; pump and dash both read 30 before.";
-CM_ SG_ 821 TIRE_PRESSURE_3 "PROVEN. Tire pressure, 2 kPa per count. Passenger side; rear is likely. As for the first value.";
+CM_ SG_ 821 TIRE_PRESSURE_3 "PROVEN. Tire pressure, 2 kPa per count. Passenger side; rear is likely. As for the first value. OBDb lists the tire unit's own answers in the order front right, front left, rear right, rear left, which fits.";
 CM_ SG_ 821 TIRE_PRESSURE_RL "PROVEN. Rear left (driver side), 2 kPa per count. Rose from 31 to 34.5 psi while that tire was pumped up; pump and dash both read 31 before.";
 CM_ SG_ 829 CAM_TEMP_HIGH "NOT TESTED. Never changed in our drives. Name and scale from opendbc.";
 CM_ SG_ 829 LKAS_STATE_CHANGE "PROVEN. Set during every lane departure warning. 36 warnings in one drive.";

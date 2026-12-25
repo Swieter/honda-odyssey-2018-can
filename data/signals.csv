@@ -117,9 +117,9 @@ bus,id,message,signal,start_bit,length,byte_order,signed,scale,offset,unit,statu
 0,0x326,SCM_FEEDBACK,LEFT_BLINKER,26,1,big,0,1,0,,proven,opendbc,"1 while the turn lever is held or latched left. It does not blink with the lamp, and the hazard flashers do not show here.",Watched live while driving
 0,0x326,SCM_FEEDBACK,BRAKE_HOLD_BUTTON,19,1,big,0,1,0,,proven,this project,1 while the brake hold button is pressed.,Parked test at noted times: 6 presses
 0,0x333,TPMS_STATUS,TPMS_WARNING,1,1,big,0,1,0,,proven,this project,Tire pressure warning light.,Driver saw the light in the same drives
-0,0x335,TPMS_PRESSURES,TIRE_PRESSURE_1,7,8,big,0,2,0,kPa,proven,this project,"Tire pressure, 2 kPa per count. Passenger side; front is likely.",Dash read 38 psi on all four while these did. Did not move when both driver-side tires were pumped up
+0,0x335,TPMS_PRESSURES,TIRE_PRESSURE_1,7,8,big,0,2,0,kPa,proven,this project,"Tire pressure, 2 kPa per count. Passenger side; front is likely.","Dash read 38 psi on all four while these did. Did not move when both driver-side tires were pumped up. OBDb lists the tire unit's own answers in the order front right, front left, rear right, rear left, which fits"
 0,0x335,TPMS_PRESSURES,TIRE_PRESSURE_FL,15,8,big,0,2,0,kPa,proven,this project,"Front left (driver side), 2 kPa per count.",Rose from 30.5 to 35 psi while that tire was pumped up; pump and dash both read 30 before
-0,0x335,TPMS_PRESSURES,TIRE_PRESSURE_3,23,8,big,0,2,0,kPa,proven,this project,"Tire pressure, 2 kPa per count. Passenger side; rear is likely.",As for the first value
+0,0x335,TPMS_PRESSURES,TIRE_PRESSURE_3,23,8,big,0,2,0,kPa,proven,this project,"Tire pressure, 2 kPa per count. Passenger side; rear is likely.","As for the first value. OBDb lists the tire unit's own answers in the order front right, front left, rear right, rear left, which fits"
 0,0x335,TPMS_PRESSURES,TIRE_PRESSURE_RL,31,8,big,0,2,0,kPa,proven,this project,"Rear left (driver side), 2 kPa per count.",Rose from 31 to 34.5 psi while that tire was pumped up; pump and dash both read 31 before
 0,0x33D,LKAS_HUD,CAM_TEMP_HIGH,7,1,big,0,1,0,,untested,opendbc,,Never changed in our drives. Name and scale from opendbc
 0,0x33D,LKAS_HUD,LKAS_STATE_CHANGE,6,1,big,0,1,0,,proven,opendbc,Set during every lane departure warning.,36 warnings in one drive

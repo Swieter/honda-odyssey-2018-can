@@ -1,0 +1,60 @@
+code,name,meaning
+0x10,generalReject,The ECU refused the request and gave no more specific reason. Check the request format against the ECU's documentation.
+0x11,serviceNotSupported,"This ECU does not implement the service at all, in any session."
+0x12,subFunctionNotSupported,The service exists but this sub-function byte does not.
+0x13,incorrectMessageLengthOrInvalidFormat,Wrong number of bytes or a malformed request. Count the bytes after the SID.
+0x14,responseTooLong,The answer would be longer than the transport layer can carry.
+0x21,busyRepeatRequest,The ECU is busy with something else. Wait and send the same request again.
+0x22,conditionsNotCorrect,"A precondition is not met: engine running or stopped, vehicle speed, voltage, or the wrong session. Check the ECU's preconditions."
+0x24,requestSequenceError,"Requests came in the wrong order, for example sendKey before requestSeed, or TransferData before RequestDownload."
+0x25,noResponseFromSubnetComponent,A gateway forwarded the request but the ECU behind it did not answer.
+0x26,failurePreventsExecutionOfRequestedAction,A stored fault in the ECU blocks this action.
+0x31,requestOutOfRange,"The DID, routine ID, address or a parameter value is not supported or is out of range."
+0x33,securityAccessDenied,"This needs an unlocked security level. Run SecurityAccess (0x27) first, in the right session."
+0x34,authenticationRequired,The ECU wants Authentication (0x29) before this service (ISO 14229-1:2020).
+0x35,invalidKey,The key sent with SecurityAccess does not match the seed. The attempt counter went up.
+0x36,exceedNumberOfAttempts,Too many wrong keys. The ECU starts a lockout delay.
+0x37,requiredTimeDelayNotExpired,The lockout delay after failed keys or a power-up has not run out yet. Wait (often 10 s or more) before asking for a seed again.
+0x38,secureDataTransmissionRequired,The service must be sent through SecuredDataTransmission (0x84).
+0x39,secureDataTransmissionNotAllowed,This request must not be sent inside SecuredDataTransmission.
+0x3A,secureDataVerificationFailed,The ECU could not verify the secured message.
+0x50,certificateVerificationFailedInvalidTimePeriod,Authentication: the certificate is expired or not yet valid.
+0x51,certificateVerificationFailedInvalidSignature,Authentication: the certificate signature is wrong.
+0x52,certificateVerificationFailedInvalidChainOfTrust,Authentication: the certificate chain does not lead to a trusted root.
+0x53,certificateVerificationFailedInvalidType,Authentication: wrong certificate type.
+0x54,certificateVerificationFailedInvalidFormat,Authentication: the certificate cannot be parsed.
+0x55,certificateVerificationFailedInvalidContent,Authentication: a field in the certificate is not valid for this ECU.
+0x56,certificateVerificationFailedInvalidScope,Authentication: the certificate does not cover this ECU or role.
+0x57,certificateVerificationFailedInvalidCertificate,Authentication: the certificate was revoked.
+0x58,ownershipVerificationFailed,Authentication: proof of ownership failed.
+0x59,challengeCalculationFailed,Authentication: the ECU could not create the challenge.
+0x5A,settingAccessRightsFailed,Authentication: access rights could not be set.
+0x5B,sessionKeyCreationDerivationFailed,Authentication: session key could not be created.
+0x5C,configurationDataUsageFailed,Authentication: configuration data could not be used.
+0x5D,deAuthenticationFailed,Authentication: de-authentication failed.
+0x70,uploadDownloadNotAccepted,"The ECU will not start this download or upload (address, size or format not accepted)."
+0x71,transferDataSuspended,"The transfer stopped, usually after a write error or a wrong length."
+0x72,generalProgrammingFailure,Erasing or writing flash failed.
+0x73,wrongBlockSequenceCounter,The TransferData block counter skipped or repeated a value.
+0x78,requestCorrectlyReceived-ResponsePending,"Not an error: the ECU needs more time. Keep listening; the final answer follows (the P2* limit, often 5 s)."
+0x7E,subFunctionNotSupportedInActiveSession,"The sub-function exists, but not in the current session. Switch session with 0x10 first."
+0x7F,serviceNotSupportedInActiveSession,"The service exists, but not in the current session. Most write, routine and flash services need the extended (10 03) or programming (10 02) session."
+0x81,rpmTooHigh,Engine speed is above the limit for this request.
+0x82,rpmTooLow,Engine speed is below the limit for this request.
+0x83,engineIsRunning,Switch the engine off and try again with ignition on.
+0x84,engineIsNotRunning,Start the engine and try again.
+0x85,engineRunTimeTooLow,The engine has not been running long enough.
+0x86,temperatureTooHigh,A temperature is above the allowed limit.
+0x87,temperatureTooLow,"A temperature is below the allowed limit, often coolant for adaptations."
+0x88,vehicleSpeedTooHigh,The vehicle must be slower or stopped.
+0x89,vehicleSpeedTooLow,The vehicle must be moving faster.
+0x8A,throttle/PedalTooHigh,Release the accelerator pedal.
+0x8B,throttle/PedalTooLow,The pedal or throttle must be pressed further.
+0x8C,transmissionRangeNotInNeutral,Put the gearbox in neutral.
+0x8D,transmissionRangeNotInGear,Select a gear.
+0x8F,brakeSwitch(es)NotClosed,Press and hold the brake pedal.
+0x90,shifterLeverNotInPark,Put the selector in P.
+0x91,torqueConverterClutchLocked,The torque converter clutch must be unlocked.
+0x92,voltageTooHigh,Supply voltage is above the limit.
+0x93,voltageTooLow,"Supply voltage is below the limit. Connect a battery charger or power supply, especially before flashing."
+0x94,resourceTemporarilyNotAvailable,A resource the ECU needs is busy. Try again later (ISO 14229-1:2020).

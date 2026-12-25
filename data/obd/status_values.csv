@@ -1,0 +1,17 @@
+service,pid,name,engine,transmission,seen,meaning
+01,"00, 20, 40, 60, 80",Which PIDs are supported,yes,yes,,"32 bits, first bit is the next PID. The transmission answers 00, 20 and 40 only"
+01,01,"Check engine light, code count and monitor status",yes,yes,"engine 0007E500, transmission 00040000","No codes, light off, all supported monitors complete"
+01,03,Fuel system status,yes,no,0200,"02 is closed loop, using the oxygen sensors. The van has one fuel system"
+01,13,Which oxygen sensors exist,yes,no,33,Two on each bank
+01,1C,OBD standard,yes,no,01,OBD II as defined by California
+01,41,Monitor status this drive cycle,supported,supported,,Listed as supported. The scan tool did not ask for it
+01,51,Fuel type,yes,no,01,Gasoline
+03,,Stored trouble codes,yes,yes,4300,Zero codes
+06,00,Which monitor test results exist,yes,no,CC000001,"Monitors 01, 02, 05, 06 and 20: the four oxygen sensors and the next list. The results themselves were not read"
+07,,Pending trouble codes,yes,yes,4700,Zero codes
+09,02,VIN,yes,no,,Left out of the example session
+09,04,Software id,yes,yes,37805-5MR-A250 and 28101-5NZ-A310,Same as the software version in modules.csv
+09,06,Checksum of that software (CVN),yes,yes,59488BD0 and F2441880,
+09,08,How often each monitor has run,yes,no,,"20 counters of 2 bytes, for catalysts, oxygen sensors, EGR/VVT, secondary air, evap and rear oxygen sensors"
+09,0A,Module name,yes,yes,ECM-EngineControl and TCM-TransmisCtrl,
+0A,,Permanent trouble codes,yes,yes,4A00,Zero codes

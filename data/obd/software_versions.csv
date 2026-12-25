@@ -1,0 +1,43 @@
+address,module,software,on_this_van
+0B,Shift-by-wire (the shifter buttons),54008-THR-A020,yes
+10,Engine computer,37805-5MR-A250,yes
+1E,Transmission computer (9-speed),28101-5NZ-A110,no
+1E,Transmission computer (9-speed),28101-5NZ-A310,yes
+1E,Transmission computer (9-speed),28101-5NZ-C310,no
+1E,Transmission computer (9-speed),28102-5MX-A001,no
+1E,Transmission computer (9-speed),28102-5MX-A600,no
+1E,Transmission computer (9-speed),28102-5MX-A610,no
+1E,Transmission computer (9-speed),28102-5MX-A700,no
+1E,Transmission computer (9-speed),28102-5MX-A710,no
+1E,Transmission computer (9-speed),28102-5MX-A900,no
+1E,Transmission computer (9-speed),28102-5MX-A910,no
+1E,Transmission computer (9-speed),28102-5MX-C001,no
+1E,Transmission computer (9-speed),28102-5MX-C610,no
+1E,Transmission computer (9-speed),28102-5MX-C910,no
+1E,Transmission computer (9-speed),28102-5MX-D001,no
+1E,Transmission computer (9-speed),28102-5MX-D710,no
+1E,Transmission computer (9-speed),28102-5MX-K610,no
+1E,Transmission computer (9-speed),28103-5NZ-A100,no
+1E,Transmission computer (9-speed),28103-5NZ-A300,no
+28,Brakes and stability (VSA),57114-THR-A040,yes
+28,Brakes and stability (VSA),57114-THR-A110,no
+30,Electric power steering,39990-THR-A020,yes
+30,Electric power steering,39990-THR-A030,no
+53,Airbags and seat belts (SRS),77959-THR-A010,yes
+53,Airbags and seat belts (SRS),77959-THR-A020,no
+53,Airbags and seat belts (SRS),77959-THR-A110,no
+53,Airbags and seat belts (SRS),77959-THR-A120,no
+53,Airbags and seat belts (SRS),77959-THR-X010,no
+60,Gauge cluster,78109-THR-A430,yes
+B0,Front camera unit,36161-THR-A020,no
+B0,Front camera unit,36161-THR-A030,yes
+B0,Front camera unit,36161-THR-A110,no
+B0,Front camera unit,36161-THR-A720,no
+B0,Front camera unit,36161-THR-A730,no
+B0,Front camera unit,36161-THR-A810,no
+B0,Front camera unit,36161-THR-A910,no
+B0,Front camera unit,36161-THR-C010,no
+B0,Front camera unit,36161-THR-D110,no
+B0,Front camera unit,36161-THR-K020,no
+EF,Gateway,38897-THR-A010,no
+EF,Gateway,38897-THR-A020,no

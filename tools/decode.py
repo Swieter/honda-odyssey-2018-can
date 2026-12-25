@@ -10,6 +10,7 @@ Your VIN is in message 0x40C. This tool never prints it, but the log file itself
 """
 import argparse
 import csv
+import gzip
 import re
 import sys
 from collections import defaultdict
@@ -18,6 +19,11 @@ from pathlib import Path
 from build import ROOT, signal_bits
 
 LINE = re.compile(r"\(([\d.]+)\)\s+(\S+)\s+([0-9A-Fa-f]+)#([0-9A-Fa-f]*)")
+
+
+def open_log(path):
+  """Open a log for reading, plain or .gz."""
+  return gzip.open(path, "rt") if path.suffix == ".gz" else path.open()
 
 
 def honda_checksum(address, data):
@@ -63,7 +69,7 @@ def main():
 
   no_checksum = {int(m["id"], 16) for m in csv.DictReader(open(ROOT / "data" / "messages.csv")) if m["checksum"] == "no"}
   signals, last, bad, frames = load_signals(), {}, 0, 0
-  for line in args.log.open():
+  for line in open_log(args.log):
     m = LINE.match(line)
     if not m or (args.interface and m[2] != args.interface):
       continue

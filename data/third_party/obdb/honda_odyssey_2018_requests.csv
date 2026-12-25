@@ -1,0 +1,41 @@
+address,request,name,start_bit,length,signed,scale,offset,unit,recorded_on_a_2018
+10,222610,Generator,184,8,0,0.3921568627,0,%,yes
+10,222610,A/C clutch,262,1,0,1,0,"0 off, 1 on",yes
+10,222611,Air/gas ratio,64,16,0,0.0004486152438,0,,yes
+10,222612,VTEC pressure switch,174,1,0,1,0,"0 off, 1 on",yes
+10,222612,VTEC solenoid valve,175,1,0,1,0,"0 off, 1 on",yes
+10,222615,Active cylinders,400,8,0,1,0,,yes
+10,222660,Odometer,344,24,0,1,0,km,yes
+10,222660,Time since engine start,368,16,0,1,0,s,yes
+10,222661,Fuel/air commanded equivalence ratio,64,16,0,0.0004486152438,0,,yes
+10,222662,Knock control,80,8,0,0.007843137255,0,,yes
+10,222662,Variable valve timing duty,224,8,0,0.3921568627,0,%,yes
+10,222663,"Misfire count, cylinder 1",272,16,0,1,0,,yes
+10,222663,"Misfire count, cylinder 2",288,16,0,1,0,,yes
+10,222663,"Misfire count, cylinder 3",304,16,0,1,0,,yes
+10,222663,"Misfire count, cylinder 4",320,16,0,1,0,,yes
+10,222663,"Misfire count, cylinder 5",336,16,0,1,0,,yes
+10,222663,"Misfire count, cylinder 6",352,16,0,1,0,,yes
+10,222665,Drive time since engine start,64,16,0,1,0,s,yes
+10,222666,"Engine oil temperature, variant 3",88,8,0,1,-40,degC,no
+10,222666,"Engine oil temperature, variant 4",112,8,0,1,-40,degC,no
+10,222681,Battery voltage at the battery sensor,48,16,0,0.001,0,V,yes
+10,22268E,Fuel pressure converted from PF sensor,48,16,0,10,0,kPa,yes
+10,22268E,Direct injection fuel pressure,64,16,0,10,0,kPa,yes
+1E,222201,"Transmission fluid temperature, variant 4",208,8,0,1,-40,degC,no
+1E,223083,Transmission fluid temperature,112,8,0,1,-40,degC,yes
+1E,223086,Transmission gear,160,8,0,1,0,0 P; 1 D1; 2 D2; 3 D3; 4 D4; 5 D5; 6 D6; 7 D7; 8 D8; 9 D9; 14 N; 15 R,yes
+26,226001,Front right tire pressure,64,16,0,1,0,kPa,yes
+26,226001,Front left tire pressure,80,16,0,1,0,kPa,yes
+26,226001,Rear right tire pressure,96,16,0,1,0,kPa,yes
+26,226001,Rear left tire pressure,112,16,0,1,0,kPa,yes
+26,226001,Front right tire temperature,192,8,1,1,0,degC,yes
+26,226001,Front left tire temperature,200,8,1,1,0,degC,yes
+26,226001,Rear right tire temperature,208,8,1,1,0,degC,yes
+26,226001,Rear left tire temperature,216,8,1,1,0,degC,yes
+28,224004,Brake switch,127,1,0,1,0,"0 off, 1 on",yes
+28,224005,Brake pressure,56,16,0,1,-25,bar,yes
+60,227022,Odometer,48,24,0,1,0,mi,yes
+60,227028,Outside air temperature,132,12,1,1,0,degF,yes
+60,227029,Fuel level,96,16,0,0.01,0,L,yes
+60,22702A,Estimated range,96,16,0,1,0,km,yes
