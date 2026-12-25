@@ -26,5 +26,7 @@ The live value formulas in `data/obd/live_values.csv` are the standard ones. We 
 | [CSS Electronics: OBD2 explained](https://www.csselectronics.com/pages/obd2-explained-simple-intro) | How the questions and answers work on CAN |
 | [Honda Odyssey CAN findings](https://carloop.github.io/community/t/honda-odyssey-can-findings/410.html) | A 2014 Odyssey owner's notes, and the first mention we found of the VIN in 0x40C |
 | [HondaDiagnosticSuite](https://github.com/huhwhatbruh/HondaDiagnosticSuite) | A reader for Honda's own diagnostics. GPL-3.0, so nothing is copied from it. We have not tried it. |
+| [Honda's 2018 Odyssey feature guide](https://www.hondainfocenter.com/2018/odyssey/feature-guide/engine-chassis-features/intelligent-traction-management/) | What the buttons and modes do. This link opens the page on the SNOW button. |
+| [Honda Canada's 2019 Odyssey owner's guide (PDF)](https://honda.ca/Content/ownermanuals/eBizPublication/A/OwnersManual/2018/5/10/03ec7a35982f26107a35982f261087de020a____EN_20180510131158.pdf) | Dash lights and controls, one model year newer than this van. Honda's manuals are copyrighted, so we link to them and don't keep copies here. |
 
 The official standards are SAE J1979 (live values), SAE J2012 (trouble codes), ISO 15765 (diagnostics on CAN) and ISO 14229 (the Honda-style requests). They are sold, not free. Honda's own trouble code list and procedures are in its paid service information.
