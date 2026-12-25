@@ -2,11 +2,11 @@
 
 CAN bus decode for the 2018 Honda Odyssey: DBC files and signal tables for speed, rpm, gear, fuel, doors, tire pressure, cruise control and more.
 
-I recorded 18 drives (about 13 hours) in my own van, a US 2018 Odyssey EX-L with the 3.5 L V6 and 9-speed automatic, using a comma four. Each signal is marked proven, best guess or not tested, so you know what to trust.
+I recorded 18 drives (about 13 hours) in my own van, a US 2018 Odyssey EX-L with the 3.5 L V6 and 9-speed automatic, using a [comma four](https://comma.ai/shop/comma-four). Each signal is marked proven, best guess or not tested, so you know what to trust.
 
-The 2019 and 2020 US vans are probably very close, since openpilot treats 2018 to 2020 as one car. The 2021 refresh uses different electronics, so don't expect this to fit it.
+The 2019 and 2020 US vans are probably very close, since [openpilot](https://github.com/commaai/openpilot) treats 2018 to 2020 as one car. The 2021 refresh uses different electronics, so don't expect this to fit it.
 
-Made by [Swieter](https://github.com/Swieter) and [Claude](https://claude.com), Anthropic's AI. Swieter owns the van, recorded the drives, ran the in-van tests and maintains this repo. Claude did most of the log analysis and wrote the files. Not connected to Honda or comma.ai.
+Made by [Swieter](https://github.com/Swieter) and [Claude](https://claude.com), Anthropic's AI. Swieter owns the van, recorded the drives, ran the in-van tests and maintains this repo. Claude did most of the log analysis and wrote the files. Not connected to Honda or [comma.ai](https://comma.ai).
 
 ## What is here
 
