@@ -89,7 +89,7 @@ The starting point was the Honda files in [opendbc](https://github.com/commaai/o
 
 ## Not found on this bus
 
-Hazard flashers, horn, power windows, steering wheel volume, back row seat belts, seat memory, seat heaters, cabin temperature and fan settings, fog lights, rear wiper and washer, trip meters, average mpg and range. We looked for each one. Speed limit and stop signs are not there either: the camera message that carries them on some other Hondas (0x35E) was all zeros for 17 hours of driving. Many body functions on a Honda live on a separate, slower body bus that we did not have a connection to.
+Hazard flashers, horn, power windows, steering wheel volume, back row seat belts, seat memory, seat heaters, cabin temperature and fan settings, fog lights, rear wiper and washer, blind spot warning lights, trip meters, average mpg and range. We looked for each one. For the blind spot lights, we compared every bit with 236 passes seen by the front radar over about 15 hours of highway driving, and none followed them. Speed limit and stop signs are not there either: the camera message that carries them on some other Hondas (0x35E) was all zeros for 17 hours of driving. Many body functions on a Honda live on a separate, slower body bus that we did not have a connection to.
 
 The van does offer more when asked, such as tire temperatures, transmission fluid temperature and range. See [`docs/obd.md`](docs/obd.md).
 
