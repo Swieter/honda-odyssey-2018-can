@@ -10,7 +10,7 @@ Made by [Swieter](https://github.com/Swieter) and [Claude](https://claude.com), 
 
 ## Why this exists
 
-My van surged on the highway while openpilot was driving, and I needed to read its CAN bus to find out why. I couldn't find a complete public map for it, so I made one. I'm sharing it so other Odyssey owners don't have to start from zero.
+My van surged on the highway while openpilot was driving, and I needed to read its CAN bus to find out why. I couldn't find a complete public map for it, so I made one. I also geek out on collecting and analyzing analytics and telemetry. I'm sharing the map so other Odyssey owners don't have to start from zero.
 
 I like to "Build awesome things, with great people, have fun and make money". More at [www.swieter.net](https://www.swieter.net).
 
