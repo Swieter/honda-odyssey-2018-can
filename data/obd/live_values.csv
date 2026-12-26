@@ -1,12 +1,12 @@
 pid,name,first_byte,bytes,signed,scale,offset,unit,engine,transmission,broadcast_signal,note
 04,Calculated engine load,0,1,0,0.3921568627,0,%,yes,yes,0x389 ENGINE_LOAD,
-05,Coolant temperature,0,1,0,1,-40,degC,no,yes,0x324 COOLANT_TEMP,The engine computer gives this in 67 instead
+05,Coolant temperature,0,1,0,1,-40,degC,no,yes,0x324 ECT_SENSOR_1,The engine computer gives this in 67 instead
 06,"Short term fuel trim, bank 1",0,1,0,0.78125,-100,%,yes,no,not checked,
 07,"Long term fuel trim, bank 1",0,1,0,0.78125,-100,%,yes,no,not checked,
 08,"Short term fuel trim, bank 2",0,1,0,0.78125,-100,%,yes,no,not checked,
 09,"Long term fuel trim, bank 2",0,1,0,0.78125,-100,%,yes,no,not checked,
 0B,Intake manifold pressure,0,1,0,1,0,kPa,yes,no,no,
-0C,Engine rpm,0,2,0,0.25,0,rpm,yes,yes,0x17C ENGINE_RPM,Matches 0x17C within 1 rpm on a drive
+0C,Engine rpm,0,2,0,0.25,0,rpm,yes,yes,0x17C ENGINE_SPEED,Matches 0x17C within 1 rpm on a drive
 0D,Vehicle speed,0,1,0,1,0,km/h,yes,yes,"0x158, 0x309",Matches 0x158 within 0.2 km/h on a drive
 0E,"Ignition timing advance, cylinder 1",0,1,0,0.5,-64,deg,yes,no,not checked,
 11,Absolute throttle position,0,1,0,0.3921568627,0,%,yes,yes,0x389 THROTTLE_PLATE,"Scan tools may call it absolute throttle position, or TP"
@@ -24,14 +24,14 @@ pid,name,first_byte,bytes,signed,scale,offset,unit,engine,transmission,broadcast
 2C,Commanded EGR,0,1,0,0.3921568627,0,%,yes,no,not checked,
 2D,EGR error,0,1,0,0.78125,-100,%,yes,no,not checked,"Reads 99.2% while EGR is commanded off, which means nothing"
 2E,Commanded evaporative purge,0,1,0,0.3921568627,0,%,yes,no,not checked,
-2F,Fuel level,0,1,0,0.3921568627,0,%,yes,no,0x326 FUEL_LEVEL_RAW,43.5% while 0x326 read 135 to 136
+2F,Fuel level,0,1,0,0.3921568627,0,%,yes,no,0x326 FUEL_GAUGE_SENDING_UNIT_INPUT,43.5% while 0x326 read 135 to 136
 30,Warm-ups since codes were cleared,0,1,0,1,0,,yes,yes,not checked,Stops counting at 255
 31,Distance since codes were cleared,0,2,0,1,0,km,yes,yes,not checked,Left out of the example session
 32,Evaporative system vapor pressure,0,2,1,0.25,0,Pa,yes,no,not checked,Signed. Some lists use an offset of 8192 instead; the signed form matches the scan tool here
 33,Barometric pressure,0,1,0,1,0,kPa,yes,yes,not checked,
 3C,"Catalyst temperature, bank 1 sensor 1",0,2,0,0.1,-40,degC,yes,no,not checked,Did not move in two minutes of idling
 3D,"Catalyst temperature, bank 2 sensor 1",0,2,0,0.1,-40,degC,yes,no,not checked,Did not move in two minutes of idling
-42,Control module voltage,0,2,0,0.001,0,V,yes,yes,0x367 BATTERY_VOLTAGE,
+42,Control module voltage,0,2,0,0.001,0,V,yes,yes,0x367 BATTERY_VOLTAGE_BATTERY_SENSOR,
 43,Absolute load,0,2,0,0.3921568627,0,%,yes,no,not checked,
 44,Commanded air-fuel ratio (lambda),0,2,0,3.051757812e-05,0,,yes,no,not checked,
 45,Relative throttle position,0,1,0,0.3921568627,0,%,no,yes,not checked,
@@ -43,9 +43,9 @@ pid,name,first_byte,bytes,signed,scale,offset,unit,engine,transmission,broadcast
 57,"Short term rear oxygen sensor trim, bank 2",0,1,0,0.78125,-100,%,yes,no,not checked,
 58,"Long term rear oxygen sensor trim, bank 2",0,1,0,0.78125,-100,%,yes,no,not checked,
 66,"Mass air flow, sensor A",1,2,0,0.03125,0,g/s,yes,no,no,First byte says which sensors exist: only A
-67,Coolant temperature 1,1,1,0,1,-40,degC,yes,no,0x324 COOLANT_TEMP,First byte says which sensors exist: both
+67,Coolant temperature 1,1,1,0,1,-40,degC,yes,no,0x324 ECT_SENSOR_1,First byte says which sensors exist: both
 67,Coolant temperature 2,2,1,0,1,-40,degC,yes,no,not checked,"Reads lower than the first, so probably measured nearer the radiator (a guess)"
-68,"Intake air temperature, bank 1 sensor 1",1,1,0,1,-40,degC,yes,no,0x324 INTAKE_AIR_TEMP,First byte says which sensors exist: only this one
+68,"Intake air temperature, bank 1 sensor 1",1,1,0,1,-40,degC,yes,no,0x324 IAT_SENSOR_1,First byte says which sensors exist: only this one
 6C,"Commanded throttle, actuator A",1,1,0,0.3921568627,0,%,yes,no,not checked,First byte says which values exist: only A
 6C,"Relative throttle, A",2,1,0,0.3921568627,0,%,yes,no,not checked,
 9F,"Fuel system A use, bank 1",1,1,0,0.3921568627,0,%,yes,no,not checked,First byte says which values exist. Read as 100% for both banks

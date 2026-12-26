@@ -60,8 +60,8 @@ One 52-minute recording with the engine running. Each control was switched sever
 
 | Control | Signal | Matched |
 |---|---|---|
-| ECON | 0x221 ECON_ON | 6 of 6 |
-| Climate system on and off | 0x372 and 0x1CF AC_REQUEST, 0x371 AC_COMPRESSOR_LOAD | 9 of 9 |
+| ECON | 0x221 ECON_SWITCH | 6 of 6 |
+| Climate system on and off | 0x372 and 0x1CF AC_SWITCH, 0x371 AC_COMPRESSOR_LOAD | 9 of 9 |
 | Parking brake | 0x1C2, 0x326, 0x405 | 8 of 8 |
 | Brake hold | 0x1A4, 0x31B, button in 0x326 | 6 of 6 |
 | Door lock switch, in Park | 0x309 LOCK_STATUS | 6 of 6 |
@@ -83,11 +83,11 @@ A 19-minute recording later the same day, done the same way. Written times ran 0
 
 | Control | Signal | Matched |
 |---|---|---|
-| A/C button by itself | 0x372 and 0x1CF AC_REQUEST, 0x371 AC_COMPRESSOR_LOAD | 5 of 5 |
+| A/C button by itself | 0x372 and 0x1CF AC_SWITCH, 0x371 AC_COMPRESSOR_LOAD | 5 of 5 |
 | Stability control off (VSA) | 0x1A4, 0x31B, 0x405, button in 0x326 | 6 of 6 |
-| SNOW | 0x221 SNOW_ON | 4 of 4 |
+| SNOW | 0x221 SNOW_SWITCH | 4 of 4 |
 | Cruise main | 0x296, 0x326 MAIN_ON | 5 of 5 |
-| Front right tire pumped up | 0x335 TIRE_PRESSURE_FR | Yes |
+| Front right tire pumped up | 0x335 RIGHT_FRONT_TIRE_AIR_PRESSURE | Yes |
 
 The steering wheel volume buttons and the three back row belts were tried too, and nothing on this bus followed them.
 

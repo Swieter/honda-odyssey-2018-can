@@ -2,7 +2,7 @@
 """Decode a candump log with this map. Reads a file only; it never touches a CAN bus.
 
   python3 tools/decode.py drive.log                    last value of every signal
-  python3 tools/decode.py drive.log --only YAW_RATE    every value of matching signals
+  python3 tools/decode.py drive.log --only YAW_RATE    every value of matching signals (old names from v1.0 work too)
   python3 tools/decode.py drive.log --status proven    leave out guesses and untested signals
 
 The log is the format that `candump -L` writes:  (1700000000.123456) can0 17C#0000000000000005
@@ -87,12 +87,12 @@ def main():
         continue
       value = decode(s, data)
       if args.only:
-        if args.only.upper() in s["signal"]:
+        if args.only.upper() in s["signal"] or args.only.upper() in s["old_name"]:
           print(f'{m[1]} {s["id"]} {s["signal"]} {value} {s["unit"]}'.rstrip())
       else:
         last[(address, s["signal"])] = (s, value)
   for (_, _), (s, value) in sorted(last.items()):
-    print(f'{s["id"]} {s["signal"]:26} {value!s:>12} {s["unit"]:6} {s["status"]}')
+    print(f'{s["id"]} {s["signal"]:32} {value!s:>12} {s["unit"]:6} {s["status"]}')
   print(f"{frames} known frames, {bad} skipped for a bad checksum", file=sys.stderr)
 
 

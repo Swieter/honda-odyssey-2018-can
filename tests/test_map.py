@@ -22,6 +22,7 @@ class TestMap(unittest.TestCase):
   def test_generated_files_match_the_csv_files(self):
     messages, values = list(self.messages.values()), build.load("values.csv")
     for path, text in (("dbc/honda_odyssey_2018_powertrain.dbc", build.build_powertrain(messages, self.signals, values)),
+                       ("dbc/honda_odyssey_2018_powertrain_old_names.dbc", build.build_powertrain(messages, self.signals, values, old_names=True)),
                        ("dbc/honda_odyssey_2018_radar.dbc", build.build_radar()),
                        ("docs/messages.md", build.build_messages_md(messages, self.signals)),
                        ("docs/obd.md", build.build_obd_md()),
@@ -47,14 +48,27 @@ class TestMap(unittest.TestCase):
         self.assertIn(s["status"], ("proven", "guess", "untested"))
         self.assertTrue(s["evidence"], f'{ident} {s["signal"]}')
 
+  def test_names(self):
+    honda = {(n["id"], n["signal"]) for n in build.load("honda_names.csv")}
+    for ident, signals in self.signals.items():
+      names = [s["signal"] for s in signals if s["bus"] == "0"]
+      self.assertEqual(len(names), len(set(names)), f"{ident} uses a name twice")
+      for s in signals:
+        self.assertRegex(s["signal"], r"^[A-Z][A-Z0-9_]{0,31}$")
+        self.assertIn(s["name_source"], build.NAMED_BY)
+        self.assertEqual(bool(s["old_name"]), s["name_source"] == "Honda", f'{ident} {s["signal"]}')
+        if s["name_source"] == "Honda":
+          self.assertEqual(s["status"], "proven")
+          self.assertIn((ident, s["signal"]), honda)
+
   def test_decoder(self):
     by_name = {(i, s["signal"]): s for i, signals in decode.load_signals().items() for s in signals}
     d = bytes.fromhex("800000000000000C")
-    self.assertAlmostEqual(decode.decode(by_name[0x94, "YAW_RATE"], d), 512 * 0.2437 - 124.6, places=4)
-    self.assertEqual(decode.decode(by_name[0x17C, "ENGINE_RPM"], bytes.fromhex("000002CC00000000")), 716)
+    self.assertAlmostEqual(decode.decode(by_name[0x94, "YAW_RATE_SENSOR"], d), 512 * 0.2437 - 124.6, places=4)
+    self.assertEqual(decode.decode(by_name[0x17C, "ENGINE_SPEED"], bytes.fromhex("000002CC00000000")), 716)
     self.assertEqual(decode.decode(by_name[0x13C, "ENGINE_TORQUE"], bytes.fromhex("FFFF000000000000")), -1)
     self.assertEqual(decode.decode(by_name[0x440, "CHARGE_IN"], bytes.fromhex("3200000004000000")), 1)
-    self.assertEqual(decode.decode(by_name[0x367, "BATTERY_VOLTAGE"], bytes.fromhex("000000D430000000")), 12.5)
+    self.assertEqual(decode.decode(by_name[0x367, "BATTERY_VOLTAGE_BATTERY_SENSOR"], bytes.fromhex("000000D430000000")), 12.5)
 
   def test_checksum(self):
     self.assertEqual(decode.honda_checksum(0x17C, bytes(8)), (8 - (1 + 7 + 0xC)) & 0xF)

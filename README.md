@@ -30,11 +30,13 @@ A few values come both ways, such as engine rpm and coolant temperature. The liv
 | File | What it is |
 |---|---|
 | [`dbc/honda_odyssey_2018_powertrain.dbc`](dbc/honda_odyssey_2018_powertrain.dbc) | The map for the main bus. Opens in cantools, SavvyCAN, Cabana and similar tools. Each signal's comment starts with its status. |
+| [`dbc/honda_odyssey_2018_powertrain_old_names.dbc`](dbc/honda_odyssey_2018_powertrain_old_names.dbc) | The same map with the signal names from v1.0, for tools already built on them. |
 | [`dbc/honda_odyssey_2018_radar.dbc`](dbc/honda_odyssey_2018_radar.dbc) | The 16 objects the front radar tracks, on its own bus. |
 | [`docs/messages.md`](docs/messages.md) | The same map to read: every message, every signal, and how we know. |
 | [`docs/obd.md`](docs/obd.md) | What the van answers over OBD: modules, live values, codes, and Honda's own requests. |
 | [`docs/how-it-was-checked.md`](docs/how-it-was-checked.md) | The tests behind the "proven" labels, and what is still open. |
-| [`docs/honda-names.md`](docs/honda-names.md) | What Honda's own diagnostic software calls 42 of these values, and which question asks for each. |
+| [`docs/honda-names.md`](docs/honda-names.md) | What Honda's own diagnostic software calls 42 of these values, which question asks for each, and the old name of every signal we renamed. |
+| [`CHANGELOG.md`](CHANGELOG.md) | What changed in each version. |
 | [`docs/leads.md`](docs/leads.md) | What is still unexplained, our ideas, and tests to settle them. |
 | [`docs/references.md`](docs/references.md) | Other public sources, what we copied from them, and their licenses. |
 | [`data/`](data) | The source tables (CSV). The DBC files, `docs/messages.md`, `docs/obd.md` and `docs/honda-names.md` are built from these. |
@@ -58,6 +60,18 @@ Of the 78 message ids on the main bus, 55 have at least one signal here and 23 a
 Counting bits instead of messages: about 1,270 data bits on the main bus changed at least once in the recordings. About 66% are proven, 17% are best guesses and 17% are unexplained. [`docs/leads.md`](docs/leads.md) lists the open ones, our best idea for each, and how to test it.
 
 Of the 23 unknown messages, 16 have never changed apart from their counter and checksum, so there is nothing in them to decode yet.
+
+## Who named the signals
+
+Where we know what Honda calls a value, and the signal is proven, the map uses Honda's name. Everything else says whose name it is.
+
+| Name from | What it means | Signals |
+|---|---|---|
+| Honda | The name in Honda's own diagnostic software, as published in [HondaDiagnosticSuite](https://github.com/huhwhatbruh/HondaDiagnosticSuite). We matched it by meaning and have not yet confirmed the match by asking the van. | 32 |
+| opendbc | The name comma's opendbc project uses. Not official. | 141 |
+| ours | We made it up, because we found no other name. | 85 |
+
+The 32 Honda names are new in v2.0, so tools built on the first version need the new names or the old-names DBC file. [`docs/honda-names.md`](docs/honda-names.md) lists both.
 
 ## The useful ones
 
@@ -127,7 +141,7 @@ OBDb also has requests for tire temperatures and transmission fluid temperature,
 
 ```
 python3 tools/decode.py data/example_broadcast.log.gz --interface can0
-python3 tools/decode.py my_drive.log --only ENGINE_RPM
+python3 tools/decode.py my_drive.log --only ENGINE_SPEED
 python3 tools/obd.py data/obd/example_session.log
 python3 tools/obd.py --code P0420
 ```
@@ -168,4 +182,4 @@ A change from best guess to proven should say in the `evidence` column what it w
 
 ## License
 
-MIT, see [LICENSE](LICENSE), except for the folders in `data/third_party/`, which keep the licenses of their sources. The MIT license also does not cover Honda's names in `data/honda_names.csv` and `docs/honda-names.md`. The Honda values from OBDb are CC BY-SA 4.0, and so is the table of them in `docs/obd.md`. [`docs/references.md`](docs/references.md) has the details. Many names, positions and scales come from [opendbc](https://github.com/commaai/opendbc) (MIT, Copyright (c) 2020 Comma.ai, Inc.), compared against commit `8dfad63`. The `source` column in `data/signals.csv` says which. The lead that 0x40C carries the VIN came from the [Honda Odyssey CAN findings](https://carloop.github.io/community/t/honda-odyssey-can-findings/410.html) thread about a 2014 van.
+MIT, see [LICENSE](LICENSE), except for the folders in `data/third_party/`, which keep the licenses of their sources. The MIT license also does not cover Honda's names, listed in `data/honda_names.csv` and `docs/honda-names.md` and used for 32 signals in the map. The Honda values from OBDb are CC BY-SA 4.0, and so is the table of them in `docs/obd.md`. [`docs/references.md`](docs/references.md) has the details. Many names, positions and scales come from [opendbc](https://github.com/commaai/opendbc) (MIT, Copyright (c) 2020 Comma.ai, Inc.), compared against commit `8dfad63`. The `source` column in `data/signals.csv` says which. The lead that 0x40C carries the VIN came from the [Honda Odyssey CAN findings](https://carloop.github.io/community/t/honda-odyssey-can-findings/410.html) thread about a 2014 van.

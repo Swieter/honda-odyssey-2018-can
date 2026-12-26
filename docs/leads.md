@@ -39,7 +39,7 @@ At least 46 of the changing bits in messages we do have labels for only change i
 
 ## Looked for and not found
 
-- **Torque converter lockup.** No single bit follows it. Subtract TURBINE_SPEED in 0x158 from ENGINE_RPM in 0x17C: near zero means it is locked.
+- **Torque converter lockup.** No single bit follows it. Subtract TORQUE_CONVERTER_TURBINE_SPEED in 0x158 from ENGINE_SPEED in 0x17C: near zero means it is locked.
 - **Cylinder shut-off.** No clear signal. See ECO_LEVEL above.
 - **Not searched for yet:** radiator fan, idle speed target, dash brightness, clock, time since the engine was last off.
 

@@ -45,13 +45,13 @@ Value = raw x scale + offset. Byte 0 is the first byte after the value number.
 | Value | What it is | Bytes | Scale | Engine | Transmission | Also broadcast in | Notes |
 |---|---|---|---|---|---|---|---|
 | 04 | Calculated engine load | 0 | x 0.392157 % | yes | yes | 0x389 ENGINE_LOAD |  |
-| 05 | Coolant temperature | 0 | x 1 - 40 degC |  | yes | 0x324 COOLANT_TEMP | The engine computer gives this in 67 instead |
+| 05 | Coolant temperature | 0 | x 1 - 40 degC |  | yes | 0x324 ECT_SENSOR_1 | The engine computer gives this in 67 instead |
 | 06 | Short term fuel trim, bank 1 | 0 | x 0.78125 - 100 % | yes |  | not checked |  |
 | 07 | Long term fuel trim, bank 1 | 0 | x 0.78125 - 100 % | yes |  | not checked |  |
 | 08 | Short term fuel trim, bank 2 | 0 | x 0.78125 - 100 % | yes |  | not checked |  |
 | 09 | Long term fuel trim, bank 2 | 0 | x 0.78125 - 100 % | yes |  | not checked |  |
 | 0B | Intake manifold pressure | 0 | x 1 kPa | yes |  | no |  |
-| 0C | Engine rpm | 0-1 | x 0.25 rpm | yes | yes | 0x17C ENGINE_RPM | Matches 0x17C within 1 rpm on a drive |
+| 0C | Engine rpm | 0-1 | x 0.25 rpm | yes | yes | 0x17C ENGINE_SPEED | Matches 0x17C within 1 rpm on a drive |
 | 0D | Vehicle speed | 0 | x 1 km/h | yes | yes | 0x158, 0x309 | Matches 0x158 within 0.2 km/h on a drive |
 | 0E | Ignition timing advance, cylinder 1 | 0 | x 0.5 - 64 deg | yes |  | not checked |  |
 | 11 | Absolute throttle position | 0 | x 0.392157 % | yes | yes | 0x389 THROTTLE_PLATE | Scan tools may call it absolute throttle position, or TP |
@@ -69,14 +69,14 @@ Value = raw x scale + offset. Byte 0 is the first byte after the value number.
 | 2C | Commanded EGR | 0 | x 0.392157 % | yes |  | not checked |  |
 | 2D | EGR error | 0 | x 0.78125 - 100 % | yes |  | not checked | Reads 99.2% while EGR is commanded off, which means nothing |
 | 2E | Commanded evaporative purge | 0 | x 0.392157 % | yes |  | not checked |  |
-| 2F | Fuel level | 0 | x 0.392157 % | yes |  | 0x326 FUEL_LEVEL_RAW | 43.5% while 0x326 read 135 to 136 |
+| 2F | Fuel level | 0 | x 0.392157 % | yes |  | 0x326 FUEL_GAUGE_SENDING_UNIT_INPUT | 43.5% while 0x326 read 135 to 136 |
 | 30 | Warm-ups since codes were cleared | 0 | x 1 | yes | yes | not checked | Stops counting at 255 |
 | 31 | Distance since codes were cleared | 0-1 | x 1 km | yes | yes | not checked | Left out of the example session |
 | 32 | Evaporative system vapor pressure | 0-1 signed | x 0.25 Pa | yes |  | not checked | Signed. Some lists use an offset of 8192 instead; the signed form matches the scan tool here |
 | 33 | Barometric pressure | 0 | x 1 kPa | yes | yes | not checked |  |
 | 3C | Catalyst temperature, bank 1 sensor 1 | 0-1 | x 0.1 - 40 degC | yes |  | not checked | Did not move in two minutes of idling |
 | 3D | Catalyst temperature, bank 2 sensor 1 | 0-1 | x 0.1 - 40 degC | yes |  | not checked | Did not move in two minutes of idling |
-| 42 | Control module voltage | 0-1 | x 0.001 V | yes | yes | 0x367 BATTERY_VOLTAGE |  |
+| 42 | Control module voltage | 0-1 | x 0.001 V | yes | yes | 0x367 BATTERY_VOLTAGE_BATTERY_SENSOR |  |
 | 43 | Absolute load | 0-1 | x 0.392157 % | yes |  | not checked |  |
 | 44 | Commanded air-fuel ratio (lambda) | 0-1 | x 3.05176e-05 | yes |  | not checked |  |
 | 45 | Relative throttle position | 0 | x 0.392157 % |  | yes | not checked |  |
@@ -88,9 +88,9 @@ Value = raw x scale + offset. Byte 0 is the first byte after the value number.
 | 57 | Short term rear oxygen sensor trim, bank 2 | 0 | x 0.78125 - 100 % | yes |  | not checked |  |
 | 58 | Long term rear oxygen sensor trim, bank 2 | 0 | x 0.78125 - 100 % | yes |  | not checked |  |
 | 66 | Mass air flow, sensor A | 1-2 | x 0.03125 g/s | yes |  | no | First byte says which sensors exist: only A |
-| 67 | Coolant temperature 1 | 1 | x 1 - 40 degC | yes |  | 0x324 COOLANT_TEMP | First byte says which sensors exist: both |
+| 67 | Coolant temperature 1 | 1 | x 1 - 40 degC | yes |  | 0x324 ECT_SENSOR_1 | First byte says which sensors exist: both |
 | 67 | Coolant temperature 2 | 2 | x 1 - 40 degC | yes |  | not checked | Reads lower than the first, so probably measured nearer the radiator (a guess) |
-| 68 | Intake air temperature, bank 1 sensor 1 | 1 | x 1 - 40 degC | yes |  | 0x324 INTAKE_AIR_TEMP | First byte says which sensors exist: only this one |
+| 68 | Intake air temperature, bank 1 sensor 1 | 1 | x 1 - 40 degC | yes |  | 0x324 IAT_SENSOR_1 | First byte says which sensors exist: only this one |
 | 6C | Commanded throttle, actuator A | 1 | x 0.392157 % | yes |  | not checked | First byte says which values exist: only A |
 | 6C | Relative throttle, A | 2 | x 0.392157 % | yes |  | not checked |  |
 | 9F | Fuel system A use, bank 1 | 1 | x 0.392157 % | yes |  | not checked | First byte says which values exist. Read as 100% for both banks |
