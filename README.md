@@ -8,6 +8,12 @@ The 2019 and 2020 US vans are probably very close, since [openpilot](https://git
 
 Made by [Swieter](https://github.com/Swieter) and [Claude](https://claude.com), Anthropic's AI. Swieter owns the van, recorded the drives, ran the in-van tests and maintains this repo. Claude did most of the log analysis and wrote the files. Not connected to Honda or [comma.ai](https://comma.ai).
 
+## Why this exists
+
+My van surged on the highway while openpilot was driving, and I needed to read its CAN bus to find out why. I couldn't find a complete public map for it, so I made one. I'm sharing it so other Odyssey owners don't have to start from zero.
+
+I like to "Build awesome things, with great people, have fun and make money". More at [www.swieter.net](https://www.swieter.net).
+
 ## What is here
 
 | File | What it is |
