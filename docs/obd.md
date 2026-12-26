@@ -42,17 +42,17 @@ Value = raw x scale + offset. Byte 0 is the first byte after the value number.
 
 | Value | What it is | Bytes | Scale | Engine | Transmission | Also broadcast in | Notes |
 |---|---|---|---|---|---|---|---|
-| 04 | Calculated engine load | 0 | x 0.392157 % | yes | yes |  |  |
+| 04 | Calculated engine load | 0 | x 0.392157 % | yes | yes | 0x389 ENGINE_LOAD |  |
 | 05 | Coolant temperature | 0 | x 1 - 40 degC |  | yes | 0x324 COOLANT_TEMP | The engine computer gives this in 67 instead |
 | 06 | Short term fuel trim, bank 1 | 0 | x 0.78125 - 100 % | yes |  |  |  |
 | 07 | Long term fuel trim, bank 1 | 0 | x 0.78125 - 100 % | yes |  |  |  |
 | 08 | Short term fuel trim, bank 2 | 0 | x 0.78125 - 100 % | yes |  |  |  |
 | 09 | Long term fuel trim, bank 2 | 0 | x 0.78125 - 100 % | yes |  |  |  |
 | 0B | Intake manifold pressure | 0 | x 1 kPa | yes |  |  |  |
-| 0C | Engine rpm | 0-1 | x 0.25 rpm | yes | yes | 0x17C ENGINE_RPM |  |
-| 0D | Vehicle speed | 0 | x 1 km/h | yes | yes | 0x158, 0x309 | Only seen at 0; the van was parked |
+| 0C | Engine rpm | 0-1 | x 0.25 rpm | yes | yes | 0x17C ENGINE_RPM | Matches 0x17C within 1 rpm on a drive |
+| 0D | Vehicle speed | 0 | x 1 km/h | yes | yes | 0x158, 0x309 | Matches 0x158 within 0.2 km/h on a drive |
 | 0E | Ignition timing advance, cylinder 1 | 0 | x 0.5 - 64 deg | yes |  |  |  |
-| 11 | Throttle position | 0 | x 0.392157 % | yes | yes |  |  |
+| 11 | Throttle position | 0 | x 0.392157 % | yes | yes | 0x389 THROTTLE_PLATE (guess) |  |
 | 15 | Oxygen sensor voltage, bank 1 sensor 2 | 0 | x 0.005 V | yes |  |  |  |
 | 15 | Fuel trim from that sensor | 1 | x 0.78125 - 100 % | yes |  |  | Raw 255 means the sensor is not used for trim |
 | 19 | Oxygen sensor voltage, bank 2 sensor 2 | 0 | x 0.005 V | yes |  |  |  |

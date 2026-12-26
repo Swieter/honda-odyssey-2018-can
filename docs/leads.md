@@ -9,9 +9,10 @@ About 24% of the bits that change have no label. Most of them sit in 0x440 and 0
 | Signal | Idea | Test |
 |---|---|---|
 | 0x367 BATTERY_CURRENT | Battery sensor current | Engine off, ignition on. Switch the low beams and the rear defrost on and off. Each should pull it down by a steady amount. |
-| 0x389 THROTTLE_PLATE, ENGINE_LOAD | Scan tool values 11 and 04 | Show both on a scan tool while driving and compare. |
+| 0x389 THROTTLE_PLATE | Scan tool value 11 | Show it on a scan tool while driving and compare. Two readings near idle already match. |
 | 0x17C THROTTLE_OPENING | The same plate, measured from closed | Same drive. |
 | 0x13C ENGINE_TORQUE | Real torque, about 0.2 N m per count | Scan tool load, air flow and timing on a drive, or a dyno. |
+| 0x33D SOLID_LANES, DASHED_LANES | The lane lines on the dash | Cruise main and LKAS on, note when the lines turn solid. |
 | 0x465 ECO_LEVEL, 0x324 ECO_FLAG | The green ECO light, or cylinder shut-off | A passenger notes when the ECO light turns on and off at a steady speed. |
 | 0x17C CRUISE_PAUSED | RESUME is available | Set cruise, brake, resume, cancel, main off, with times. |
 | 0x17C CRUISE_DOWNSHIFT_1 and _2 | Cruise asking for a lower gear | Cruise up a long hill and note the shifts. |

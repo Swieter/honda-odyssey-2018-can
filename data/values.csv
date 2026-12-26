@@ -58,8 +58,8 @@ id,signal,value,meaning
 0x30C,CRUISE_SPEED,255,no_speed
 0x30C,HUD_DISTANCE,0,4 bars
 0x30C,HUD_DISTANCE,1,1 bar
-0x30C,HUD_DISTANCE,2,2 bars (not confirmed)
-0x30C,HUD_DISTANCE,3,3 bars (not confirmed)
+0x30C,HUD_DISTANCE,2,2 bars
+0x30C,HUD_DISTANCE,3,3 bars
 0x30C,HUD_LEAD,0,cruise not on
 0x30C,HUD_LEAD,1,no car ahead
 0x30C,HUD_LEAD,2,car ahead
@@ -85,6 +85,9 @@ id,signal,value,meaning
 0x374,DASHBOARD_ALERT,222,hood_open
 0x374,DASHBOARD_ALERT,113,low tire pressure
 0x374,DASHBOARD_ALERT,7,low fuel (seen once)
+0x374,DASHBOARD_ALERT,81,front passenger belt off
+0x374,DASHBOARD_ALERT,185,forward collision warning
+0x374,DASHBOARD_ALERT,187,steering required
 0x374,WIPER_SWITCH,0,off
 0x374,WIPER_SWITCH,1,intermittent
 0x374,WIPER_SWITCH,2,low
@@ -103,3 +106,5 @@ id,signal,value,meaning
 0x39F,LEAD_DISTANCE,254,no lead
 0x39F,LEAD_SPEED,510,no lead
 0x1A3,GEAR_SHIFT_STATE,11,shifting
+0x1A3,MANUAL_GEAR,0,automatic
+0x1A3,MANUAL_GEAR,14,probably press refused

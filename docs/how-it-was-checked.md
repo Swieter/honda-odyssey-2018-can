@@ -1,6 +1,6 @@
 # How the map was checked
 
-The logs are 18 drives, 796 one-minute pieces, plus two parked tests of 52 and 19 minutes. All were recorded with a comma four plugged in at the front camera. The comma also logs its own GPS, gyro, accelerometer and supply voltage, which gave us independent references. "r" below is the correlation: 1.000 is a perfect match.
+The logs are 18 drives, 796 one-minute pieces, plus two parked tests of 52 and 19 minutes and a later 25-minute test drive. All were recorded with a comma four plugged in at the front camera. The comma also logs its own GPS, gyro, accelerometer and supply voltage, which gave us independent references. "r" below is the correlation: 1.000 is a perfect match.
 
 ## Tests against an independent reference
 
@@ -109,14 +109,23 @@ What was wrong and is now fixed:
 
 It also found battery current, the gear engaged right now, throttle plate, engine load and the trip counter bits in 0x389. In [`leads.md`](leads.md) each one that still needs a test has one.
 
+## Scan tool and buttons on a drive
+
+One 25-minute drive with the scan tool showing live data the whole way.
+
+- **Scan tool:** engine load matched 0x389 in 98% of 9,435 replies. Rpm matched within 1 rpm and speed within 0.2 km/h. The tool only keeps asking for the lines on its screen, so throttle and air flow were read just once or twice.
+- **Both computers answer:** the tool sends each question to every module at once. The engine and transmission computers both reply, and the tool shows the one you picked.
+- **LKAS button:** 13 presses, 13 changes in 0x33D.
+- **Distance button:** 8 presses, 8 steps in the same order. That settled the 2 and 3 bar codes.
+- **Shift paddles:** the picked gear shows in 0x1A3 while driving. Nothing on this bus moves when they are pressed in Park.
+
 ## Weak spots
 
 - 11 of the proven signals rest only on openpilot using them on this van every day.
 - One van. Another trim may have other messages.
 - The low fuel light and remote start each rest on a single event.
 - The rear right tire is known because the other three were pumped up one at a time. It was not tested by itself.
-- The scan tool readings were all taken with the van parked and the engine idling.
-- Distance settings of 2 and 3 bars were only seen in passing.
+- Most scan tool readings were taken with the van parked and the engine idling. Only load, rpm, speed and coolant were followed on a drive.
 
 ## A good way to test a guess
 

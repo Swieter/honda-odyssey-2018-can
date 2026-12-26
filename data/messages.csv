@@ -9,7 +9,7 @@ bus,id,message,bytes,hz,likely_sender,sender_status,counter,checksum,best_status
 0,0x17C,POWERTRAIN_DATA,8,100,engine computer,guess,yes,yes,proven,yes,ff7f1fffdb00e03f,1,
 0,0x18F,STEER_STATUS,7,100,power steering,guess,yes,yes,proven,yes,ffffffff7800bf,1,
 0,0x19B,WHEEL_PULSES,5,100,,,yes,yes,proven,yes,ffffffff3f,0,
-0,0x1A3,GEARBOX_AUTO,8,50,engine computer,guess,yes,yes,proven,yes,ff3f103c1f16007f,11,
+0,0x1A3,GEARBOX_AUTO,8,50,engine computer,guess,yes,yes,proven,yes,ffff103c1f16007f,4,
 0,0x1A4,VSA_STATUS,8,50,brake and stability unit,guess,yes,yes,proven,yes,01ff83f01060227f,7,
 0,0x1AB,STEER_MOTOR_TORQUE,3,50,power steering,guess,yes,yes,guess,yes,03ff7f,0,
 0,0x1B0,STANDSTILL,7,50,brake and stability unit,guess,yes,yes,proven,yes,2770000000f03f,9,
@@ -35,7 +35,7 @@ bus,id,message,bytes,hz,likely_sender,sender_status,counter,checksum,best_status
 0,0x333,TPMS_STATUS,7,10,tire pressure unit,guess,yes,yes,proven,yes,02000000000037,0,
 0,0x335,TPMS_PRESSURES,5,10,tire pressure unit,guess,yes,yes,proven,yes,ffffffff3f,0,
 0,0x339,AC_PRESSURE,4,10,engine computer,guess,yes,yes,guess,yes,ff7ff03f,8,
-0,0x33D,LKAS_HUD,5,10,camera unit,proven,yes,yes,proven,yes,4013d0183f,1,
+0,0x33D,LKAS_HUD,5,10,camera unit,proven,yes,yes,proven,yes,4157d0183f,1,
 0,0x345,SHIFTER_BUTTONS,5,10,,,yes,yes,proven,yes,f80040003f,2,
 0,0x358,UNKNOWN_358,7,10,,,yes,yes,unknown,yes,0080200000003f,2,"Byte 2 bit 5 was set in Neutral, once."
 0,0x35E,CAMERA_MESSAGES,8,10,camera unit,proven,yes,yes,untested,no,000000000000003f,0,
