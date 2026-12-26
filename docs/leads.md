@@ -2,7 +2,7 @@
 
 What is still unexplained on the main bus, our best idea for each, and the test that would settle it. Everything here is a guess unless it says otherwise. If you have a similar van and can run one of these, please open an issue with the result.
 
-About 20% of the bits that change have no label. About a third of those are in 0x440 and 0x64F, which send pages of values in turn.
+About 17% of the bits that change have no label. About 40% of those are in 0x440 and 0x64F, which send pages of values in turn.
 
 ## Signals in the map that need one good test
 
@@ -28,13 +28,12 @@ About 20% of the bits that change have no label. About a third of those are in 0
 |---|---|---|
 | 0x440, the rest of its pages | Charge totals, charge level and temperature are in the map. Page 0x24 byte 4 falls as the battery warms. Page 0x26 moves with charging. Page 0x23 hardly changes. | A charging voltage target, and other battery health values |
 | 0x0E5 byte 1 | Counts up after start-up, then stops | A power-up timer |
-| 0x1B0 byte 5 | Not zero on only one drive we checked, for a fraction of a second | Stability unit internals |
-| 0x454 byte 1 | Changes rarely | Next service code |
-| 0x3A1 byte 1, bits 7 and 6 | No match found | Light or wiper unit state |
-| 0x358 | One bit was set in Neutral, once | Shifter unit |
+| 0x1B0 byte 5, 0x1A4 byte 2 bit 1 | Came on together once, for 0.14 seconds, while single wheels jumped in speed | Traction control or anti-lock brakes acting on a bump |
+| 0x372 byte 0, bits 7 to 5 | All three switch together. Usually set with the A/C off, but sometimes with it on too | A climate setting |
+| 0x454 byte 1 | Rose slowly from 238 to 251 over two weeks, with small moves up and down | Part of the oil life sum |
 | 0x3D7 | Two fixed pages in turn | Fixed settings |
 | 0x64F, 0x641 | 32 and 40 pages, the same on every drive | Fixed identification or settings, not live data |
-| 0x039, 0x21E, 0x328, 0x3D9 | Change only around start-up | Self-check flags. 0x039 may be from the airbag unit. |
+| 0x039, 0x21E, 0x328, the rest of 0x3D9 | Change only around start-up | Self-check flags. 0x039 may be from the airbag unit. |
 
 At least 46 of the changing bits in messages we do have labels for only change in the first 8 seconds, when every warning light is tested. Examples are 0x221 byte 1, five bits in 0x1B0 and byte 0 of 0x37B. They are probably warning lamps for faults this van has never had. A log from a van with a fault light on would be useful.
 

@@ -16,6 +16,7 @@ BO_ 148 KINEMATICS: 8 XXX
  SG_ YAW_RATE : 7|10@0+ (0.2437,-124.6) [-124.6|124.7051] "deg/s" XXX
  SG_ LAT_ACCEL : 19|10@0+ (0.0488,-25.0) [-25|24.9224] "m/s2" XXX
  SG_ LONG_ACCEL : 25|10@0+ (-0.0488,25.0) [-24.9224|25] "m/s2" XXX
+ SG_ SENSOR_TEMP_RAW : 13|8@0+ (1,0) [0|255] "" XXX
  SG_ COUNTER : 61|2@0+ (1,0) [0|3] "" XXX
  SG_ CHECKSUM : 59|4@0+ (1,0) [0|15] "" XXX
 
@@ -72,6 +73,7 @@ BO_ 399 STEER_STATUS: 7 XXX
  SG_ STEER_STATUS : 39|4@0+ (1,0) [0|15] "" XXX
  SG_ STEER_CONTROL_ACTIVE : 35|1@0+ (1,0) [0|1] "" XXX
  SG_ STEER_CONFIG_INDEX : 43|4@0+ (1,0) [0|15] "" XXX
+ SG_ STEER_CONTROL_ACTIVE_2 : 55|1@0+ (1,0) [0|1] "" XXX
  SG_ COUNTER : 53|2@0+ (1,0) [0|3] "" XXX
  SG_ CHECKSUM : 51|4@0+ (1,0) [0|15] "" XXX
 
@@ -95,6 +97,7 @@ BO_ 419 GEARBOX_AUTO: 8 XXX
  SG_ SELECTED_N : 28|1@0+ (1,0) [0|1] "" XXX
  SG_ SELECTED_D : 29|1@0+ (1,0) [0|1] "" XXX
  SG_ FORWARD_SELECTED : 44|1@0+ (1,0) [0|1] "" XXX
+ SG_ PARK_OR_NEUTRAL : 62|1@0+ (1,0) [0|1] "" XXX
  SG_ COUNTER : 61|2@0+ (1,0) [0|3] "" XXX
  SG_ CHECKSUM : 59|4@0+ (1,0) [0|15] "" XXX
 
@@ -299,6 +302,7 @@ BO_ 821 TPMS_PRESSURES: 5 XXX
 
 BO_ 825 AC_PRESSURE: 4 XXX
  SG_ AC_PRESSURE_RAW : 15|12@0+ (1,0) [0|4095] "" XXX
+ SG_ AC_COMPRESSOR_LIMIT : 7|8@0+ (1,0) [0|255] "" XXX
  SG_ COUNTER : 29|2@0+ (1,0) [0|3] "" XXX
  SG_ CHECKSUM : 27|4@0+ (1,0) [0|15] "" XXX
 
@@ -329,10 +333,12 @@ BO_ 837 SHIFTER_BUTTONS: 5 XXX
  SG_ SHIFT_BUTTON_R : 5|1@0+ (1,0) [0|1] "" XXX
  SG_ SHIFT_BUTTON_N : 4|1@0+ (1,0) [0|1] "" XXX
  SG_ SHIFT_BUTTON_D : 3|1@0+ (1,0) [0|1] "" XXX
+ SG_ NO_R_N_D_PRESS : 6|1@0+ (1,0) [0|1] "" XXX
  SG_ COUNTER : 37|2@0+ (1,0) [0|3] "" XXX
  SG_ CHECKSUM : 35|4@0+ (1,0) [0|15] "" XXX
 
-BO_ 856 UNKNOWN_358: 7 XXX
+BO_ 856 SHIFTER_STATUS: 7 XXX
+ SG_ SELECTED_N : 21|1@0+ (1,0) [0|1] "" XXX
  SG_ COUNTER : 53|2@0+ (1,0) [0|3] "" XXX
  SG_ CHECKSUM : 51|4@0+ (1,0) [0|15] "" XXX
 
@@ -370,6 +376,10 @@ BO_ 884 STALK_STATUS: 8 XXX
  SG_ HIGH_BEAM_FLASH : 45|1@0+ (1,0) [0|1] "" XXX
  SG_ HEADLIGHTS_ON : 54|1@0+ (1,0) [0|1] "" XXX
  SG_ WIPER_SWITCH : 53|2@0+ (1,0) [0|3] "" XXX
+ SG_ AMBIENT_LIGHT : 31|8@0+ (1,0) [0|255] "" XXX
+ SG_ HEADLIGHTS_ON_2 : 14|1@0+ (1,0) [0|1] "" XXX
+ SG_ HEADLIGHTS_ON_3 : 13|1@0+ (1,0) [0|1] "" XXX
+ SG_ SEATBELT_PASS_MESSAGE : 42|1@0+ (1,0) [0|1] "" XXX
  SG_ COUNTER : 61|2@0+ (1,0) [0|3] "" XXX
  SG_ CHECKSUM : 59|4@0+ (1,0) [0|15] "" XXX
 
@@ -418,6 +428,7 @@ BO_ 927 RADAR_HUD: 8 XXX
 
 BO_ 929 WIPER_DIAL: 8 XXX
  SG_ WIPER_INTERVAL : 6|7@0+ (1,0) [0|127] "" XXX
+ SG_ WIPER_INTERVAL_FINE : 15|2@0+ (1,0) [0|3] "" XXX
  SG_ COUNTER : 61|2@0+ (1,0) [0|3] "" XXX
  SG_ CHECKSUM : 59|4@0+ (1,0) [0|15] "" XXX
 
@@ -441,7 +452,8 @@ BO_ 983 UNKNOWN_3D7: 8 XXX
  SG_ COUNTER : 61|2@0+ (1,0) [0|3] "" XXX
  SG_ CHECKSUM : 59|4@0+ (1,0) [0|15] "" XXX
 
-BO_ 985 UNKNOWN_3D9: 3 XXX
+BO_ 985 TRACTION_COPY: 3 XXX
+ SG_ TRACTION_CONTROL_ACTIVE_2 : 1|1@0+ (1,0) [0|1] "" XXX
  SG_ COUNTER : 21|2@0+ (1,0) [0|3] "" XXX
  SG_ CHECKSUM : 19|4@0+ (1,0) [0|15] "" XXX
 
@@ -566,6 +578,7 @@ BO_ 1668 TPMS_COPY: 5 XXX
 CM_ SG_ 148 YAW_RATE "PROVEN. How fast the van is turning. Positive is right. opendbc calls these bits LAT_ACCEL. Matches the gyro in the comma device, r 0.9999 at low speed and 0.996 or better at every speed, 4 drives.";
 CM_ SG_ 148 LAT_ACCEL "PROVEN. Sideways acceleration from a real accelerometer, so a banked road shows up too. Positive is to the right. Matches the comma device accelerometer, r 0.998 or better, 3 drives.";
 CM_ SG_ 148 LONG_ACCEL "PROVEN. Forward acceleration from a real accelerometer, so hills show up too. Positive is speeding up or pointing uphill. The scale in opendbc reads less than half of this. Matches the comma device accelerometer, r 0.999, 3 drives.";
+CM_ SG_ 148 SENSOR_TEMP_RAW "BEST GUESS. Probably the temperature inside the sensor that sends this message. Scale not known. Starts lower after a cold night (103 to 115) and climbs slowly as the van warms up, usually to 130 to 141.";
 CM_ SG_ 228 STEER_TORQUE "PROVEN. Steering torque the camera asks for. Positive steers right. openpilot reads or sends this on the van every day and the van behaves as expected; also shakes the wheel (alternating sign) during lane departure warnings.";
 CM_ SG_ 228 STEER_TORQUE_REQUEST "PROVEN. 1 while the camera is asking for steering torque. openpilot reads or sends this on the van every day and the van behaves as expected.";
 CM_ SG_ 316 ENGINE_TORQUE "BEST GUESS. Engine torque, roughly 0.15 to 0.2 N m per count. Goes negative when coasting. Trails ENGINE_TORQUE_REQUEST by about 0.2 s. Torque times gear ratio predicts measured acceleration in gears 4 to 9, r 0.94 to 0.995, 4 drives. Scale is estimated from an assumed van weight. Follows the torque worked out from scan tool air flow and rpm, r 0.97, at 0.15 to 0.17 N m per count.";
@@ -594,6 +607,7 @@ CM_ SG_ 399 STEER_ANGLE_RATE "PROVEN. How fast the wheel is turning. Matches 0x1
 CM_ SG_ 399 STEER_STATUS "PROVEN. Power steering state: 0 is normal. openpilot reads or sends this on the van every day and the van behaves as expected.";
 CM_ SG_ 399 STEER_CONTROL_ACTIVE "PROVEN. 1 while the power steering is following the camera torque request. openpilot reads or sends this on the van every day and the van behaves as expected.";
 CM_ SG_ 399 STEER_CONFIG_INDEX "NOT TESTED. Never changed in our drives. Name and scale from opendbc.";
+CM_ SG_ 399 STEER_CONTROL_ACTIVE_2 "PROVEN. Second copy of STEER_CONTROL_ACTIVE. Switches with it, apart from short delays, r 0.98 to 1.00 on 3 drives.";
 CM_ SG_ 411 WHEEL_PULSES_FL "PROVEN. Front left wheel. Counts up as the wheel turns and wraps at 256. About 11.7 counts a second per km/h on the front wheels and 10.6 on the rear. Counting rate against wheel speed in 0x1D0 from 0 to 125 km/h: r above 0.999. Side: left minus right against 0x1D0 in turns, r 0.90 to 0.98. Axle: a front right wheel spin showed in this value and in 0x1D0 together.";
 CM_ SG_ 411 WHEEL_PULSES_FR "PROVEN. Front right wheel. Counts up as the wheel turns and wraps at 256. About 11.7 counts a second per km/h on the front wheels and 10.6 on the rear. Counting rate against wheel speed in 0x1D0 from 0 to 125 km/h: r above 0.999. Side: left minus right against 0x1D0 in turns, r 0.90 to 0.98. Axle: a front right wheel spin showed in this value and in 0x1D0 together.";
 CM_ SG_ 411 WHEEL_PULSES_RL "PROVEN. Rear left wheel. Counts up as the wheel turns and wraps at 256. About 11.7 counts a second per km/h on the front wheels and 10.6 on the rear. Counting rate against wheel speed in 0x1D0 from 0 to 125 km/h: r above 0.999. Side: left minus right against 0x1D0 in turns, r 0.90 to 0.98. Axle: a front right wheel spin showed in this value and in 0x1D0 together.";
@@ -609,6 +623,7 @@ CM_ SG_ 419 SELECTED_R "PROVEN. 1 in Reverse. Agrees with GEAR_SHIFTER in every 
 CM_ SG_ 419 SELECTED_N "PROVEN. 1 in Neutral. Agrees with GEAR_SHIFTER in every settled sample, all drives.";
 CM_ SG_ 419 SELECTED_D "PROVEN. 1 in Drive. Not set in S. Agrees with GEAR_SHIFTER in every settled sample, all drives.";
 CM_ SG_ 419 FORWARD_SELECTED "PROVEN. 1 in Drive and in S. Agrees with GEAR_SHIFTER in every settled sample, all drives.";
+CM_ SG_ 419 PARK_OR_NEUTRAL "PROVEN. 1 in Park and in Neutral, 0 in every other position. Agrees with GEAR_SHIFTER on 24 drives, apart from the moment of a shift.";
 CM_ SG_ 420 USER_BRAKE "PROVEN. How hard the driver is braking. Runs from about 0 to 5 in normal driving. Tracks measured deceleration, r 0.94.";
 CM_ SG_ 420 COMPUTER_BRAKING "PROVEN. 1 while the van is braking for cruise or collision avoidance. openpilot reads or sends this on the van every day and the van behaves as expected.";
 CM_ SG_ 420 ESP_DISABLED "PROVEN. Stability control (VSA) is switched off with its button. Second parked test at noted times: 6 of 6 changes.";
@@ -716,6 +731,7 @@ CM_ SG_ 821 TIRE_PRESSURE_FL "PROVEN. Front left (driver side), 2 kPa per count.
 CM_ SG_ 821 TIRE_PRESSURE_RR "PROVEN. Rear right (passenger side), 2 kPa per count. The only one left after the other three were pumped up one at a time. OBDb lists the tire unit's own answers in the same order.";
 CM_ SG_ 821 TIRE_PRESSURE_RL "PROVEN. Rear left (driver side), 2 kPa per count. Rose from 31 to 34.5 psi while that tire was pumped up; pump and dash both read 31 before.";
 CM_ SG_ 825 AC_PRESSURE_RAW "BEST GUESS. Probably A/C refrigerant pressure. Units not known. Climbs after the A/C comes on and falls after it goes off, in both parked tests. The low 4 bits roll over in step with the high byte.";
+CM_ SG_ 825 AC_COMPRESSOR_LIMIT "PROVEN. How much load the A/C compressor may put on the engine. 254 means no limit and 0 means off. It drops to 0 for up to 3 seconds at a time, mostly with little or no throttle, and to about 130 to 140 under hard acceleration. Units not known. 97 drops to 0 over 4 drives, all with the A/C on. AC_COMPRESSOR_LOAD in 0x371 fell to about 0 in 86 of them. The rest were short, and we did not see it reach 0.";
 CM_ SG_ 829 CAM_TEMP_HIGH "NOT TESTED. Never changed in our drives. Name and scale from opendbc.";
 CM_ SG_ 829 LKAS_STATE_CHANGE "PROVEN. Set during every lane departure warning. 36 warnings in one drive.";
 CM_ SG_ 829 LKAS_READY "PROVEN. Lane keeping (LKAS) is switched on. The LKAS button turns it on and off when cruise main is on. Drive test: switched within 0.2 s of letting go of the LKAS button, 13 of 13 presses, seen on the camera side of the bus.";
@@ -738,6 +754,8 @@ CM_ SG_ 837 SHIFT_BUTTON_P "PROVEN. Park button, on for about 0.1 to 0.2 s per p
 CM_ SG_ 837 SHIFT_BUTTON_R "PROVEN. Reverse button, same timing. Known order of presses, repeated over 4 drives.";
 CM_ SG_ 837 SHIFT_BUTTON_N "PROVEN. Neutral button, same timing. Known order of presses, repeated.";
 CM_ SG_ 837 SHIFT_BUTTON_D "PROVEN. Drive button, same timing. Pressing it again switches between D and S; there is no separate S bit. Known order of presses, repeated over 5 drives.";
+CM_ SG_ 837 NO_R_N_D_PRESS "PROVEN. 0 while the R, N or D button is pressed, otherwise 1. Pressing P does not change it. Every press on 24 drives.";
+CM_ SG_ 856 SELECTED_N "PROVEN. 1 in Neutral. Agrees with GEAR_SHIFTER in 0x1A3 on both drives that used Neutral, and 0 on all the others.";
 CM_ SG_ 862 SPEED_LIMIT_SIGN "NOT TESTED. Always 0 in 17 hours of messages read straight from the camera. Other Hondas put speed limit and stop signs here.";
 CM_ SG_ 862 ROAD_SIGN "NOT TESTED. Always 0 in 17 hours of messages read straight from the camera. Other Hondas put speed limit and stop signs here.";
 CM_ SG_ 862 AUTO_HIGHBEAMS_ACTIVE "NOT TESTED. Never changed in our drives. Name and scale from opendbc.";
@@ -755,6 +773,10 @@ CM_ SG_ 884 AUTO_HEADLIGHTS "PROVEN. Light switch is at Auto. Parked test at not
 CM_ SG_ 884 HIGH_BEAM_FLASH "PROVEN. High beam lever pulled to flash. Parked test at noted times: 3 of 3 flashes.";
 CM_ SG_ 884 HEADLIGHTS_ON "PROVEN. Headlights called for, by the switch or by the wipers when the switch is at Auto. Parked test at noted times: every switch position.";
 CM_ SG_ 884 WIPER_SWITCH "PROVEN. Front wiper switch: 0 off, 1 intermittent, 2 low, 3 high or mist. Parked test at noted times: every position.";
+CM_ SG_ 884 AMBIENT_LIGHT "PROVEN. Light outside, from the sensor that turns on the automatic headlights. 0 is dark. It stops at 231, which is ordinary daylight. Falls through dusk and stays at 0 at night. With the switch at Auto, the headlights came on at 39 to 73 on 4 evenings.";
+CM_ SG_ 884 HEADLIGHTS_ON_2 "PROVEN. Second copy of HEADLIGHTS_ON. Same as HEADLIGHTS_ON at least 99% of the time on 6 drives.";
+CM_ SG_ 884 HEADLIGHTS_ON_3 "PROVEN. Third copy of HEADLIGHTS_ON. Same as HEADLIGHTS_ON at least 99% of the time on 6 drives.";
+CM_ SG_ 884 SEATBELT_PASS_MESSAGE "BEST GUESS. Comes on with the dash message for the front passenger seat belt. 3 times on 3 drives, each time with DASHBOARD_ALERT 81.";
 CM_ SG_ 891 WIPERS "PROVEN. Bit 0 is on while the front wipers are sweeping. Bit 1 is on at high speed. Follows single sweeps, a windshield wash and 18 runs at known times.";
 CM_ SG_ 891 PARK_LIGHTS "PROVEN. Parking lights are lit. Parked test at noted times: followed the light switch and lever every time.";
 CM_ SG_ 891 LOW_BEAMS "PROVEN. Low beams are lit. Parked test at noted times: followed the light switch and lever every time.";
@@ -779,6 +801,8 @@ CM_ SG_ 927 ACC_ALERTS "BEST GUESS. Changes on this van. Name and scale from ope
 CM_ SG_ 927 LEAD_SPEED "NOT TESTED. Never changed in our drives. Name and scale from opendbc.";
 CM_ SG_ 927 LEAD_DISTANCE "NOT TESTED. Never changed in our drives. Name and scale from opendbc.";
 CM_ SG_ 929 WIPER_INTERVAL "PROVEN. Interval dial on the front wiper stalk. The steps read 64, 73, 85, 98, 112, 125 and 127. Which end is slowest is not known. Dial turned through its steps in both directions.";
+CM_ SG_ 929 WIPER_INTERVAL_FINE "PROVEN. Two extra low bits for WIPER_INTERVAL. With these bits added the reading jitters by exactly one count at rest, more than 1,900 times on 3 drives, and they roll over when WIPER_INTERVAL moves by one.";
+CM_ SG_ 985 TRACTION_CONTROL_ACTIVE_2 "BEST GUESS. Second copy of TRACTION_CONTROL_ACTIVE in 0x1A4. Came on with it both times we have seen it.";
 CM_ SG_ 1029 LOW_FUEL_LIGHT "BEST GUESS. Low fuel light. Came on in the same minute as the dash light and was off after the fill-up. One event.";
 CM_ SG_ 1029 SEATBELT_LAMP "PROVEN. Front seat belt warning lamp, driver or passenger. An earlier version of this map called it IN_PARK, which was wrong. Same as SEATBELT_DRIVER_LAMP or SEATBELT_PASS_LAMP in 0x305 at least 99.5% of the time, 14 drives.";
 CM_ SG_ 1029 DOOR_OPEN_RL "PROVEN. Driver-side sliding door. Doors opened one at a time in a known order.";

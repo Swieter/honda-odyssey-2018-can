@@ -48,15 +48,15 @@ The labels and counts here cover broadcast data only.
 
 | Label | Meaning | Signals |
 |---|---|---|
-| Proven | Checked on this van against something independent: GPS, a gyro, the fuel pump, a scan tool, button presses at known times, the dash display. Also used where openpilot relies on the signal to drive this van every day; 11 of them rest on that alone. | 155 |
-| Best guess | It fits what we saw, but nobody has checked it properly. Includes signals from opendbc that change on this van and that we did not test ourselves. | 59 |
+| Proven | Checked on this van against something independent: GPS, a gyro, the fuel pump, a scan tool, button presses at known times, the dash display. Also used where openpilot relies on the signal to drive this van every day; 11 of them rest on that alone. | 164 |
+| Best guess | It fits what we saw, but nobody has checked it properly. Includes signals from opendbc that change on this van and that we did not test ourselves. | 62 |
 | Not tested | Copied from opendbc. It never changed in our drives, or only in the start-up lamp check, so we cannot say whether it works on this van. | 32 |
 
-Of the 78 message ids on the main bus, 53 have at least one signal here and 25 are still unknown. 17 ids never changed at all apart from their counter and checksum.
+Of the 78 message ids on the main bus, 55 have at least one signal here and 23 are still unknown. 17 ids never changed at all apart from their counter and checksum.
 
-Counting bits instead of messages: about 1,270 data bits on the main bus changed at least once in the recordings. About 64% are proven, 16% are best guesses and 20% are unexplained. [`docs/leads.md`](docs/leads.md) lists the open ones, our best idea for each, and how to test it.
+Counting bits instead of messages: about 1,270 data bits on the main bus changed at least once in the recordings. About 66% are proven, 17% are best guesses and 17% are unexplained. [`docs/leads.md`](docs/leads.md) lists the open ones, our best idea for each, and how to test it.
 
-Of the 25 unknown messages, 16 have never changed apart from their counter and checksum, so there is nothing in them to decode yet.
+Of the 23 unknown messages, 16 have never changed apart from their counter and checksum, so there is nothing in them to decode yet.
 
 ## The useful ones
 
@@ -86,6 +86,7 @@ Everything in this table is broadcast.
 | Fuel used | 0x324 | bytes 2-3, x 0.1 mL | Wraps, so add up the steps |
 | Tire pressures | 0x335 | bytes 0-3, x 2 kPa | Front right, front left, rear right, rear left |
 | Outside temperature | 0x374 | byte 0, minus 40 C | Reads high when parked with a warm engine |
+| Outside light | 0x374 | byte 3 | 0 is dark, 231 is daylight. Runs the automatic headlights |
 | Oil life | 0x454 | byte 0, percent | |
 | Battery voltage | 0x367 | bytes 3-4, low byte first, x 0.001 V | Low 14 bits |
 | Battery current | 0x367 | bytes 0-2, low byte first, x 0.001 - 2000 A | Negative is draining |

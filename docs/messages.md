@@ -11,16 +11,16 @@ Everything here is broadcast: the van sends it all the time, and a device that o
 | Id | Name | Bytes | Per second | Likely sender | Best signal in it | Unlabeled bits |
 |---|---|---|---|---|---|---|
 | 0x039 | UNKNOWN_039 | 3 | 25 |  | Unknown | 1 |
-| [0x094](#0x094-kinematics) | KINEMATICS | 8 | 100 |  | Proven | 9 |
+| [0x094](#0x094-kinematics) | KINEMATICS | 8 | 100 |  | Proven | 1 |
 | [0x0E4](#0x0e4-steering_control) | STEERING_CONTROL | 5 | 100 | camera unit | Proven | 4 |
 | 0x0E5 | UNKNOWN_0E5 | 4 | 100 |  | Unknown | 8 |
 | [0x13C](#0x13c-gas_pedal) | GAS_PEDAL | 8 | 100 | engine computer (guess) | Proven | 3 |
 | [0x156](#0x156-steering_sensors) | STEERING_SENSORS | 6 | 100 | power steering (guess) | Proven | 0 |
 | [0x158](#0x158-engine_data) | ENGINE_DATA | 8 | 100 | engine computer (guess) | Proven | 0 |
 | [0x17C](#0x17c-powertrain_data) | POWERTRAIN_DATA | 8 | 100 | engine computer (guess) | Proven | 1 |
-| [0x18F](#0x18f-steer_status) | STEER_STATUS | 7 | 100 | power steering (guess) | Proven | 1 |
+| [0x18F](#0x18f-steer_status) | STEER_STATUS | 7 | 100 | power steering (guess) | Proven | 0 |
 | [0x19B](#0x19b-wheel_pulses) | WHEEL_PULSES | 5 | 100 |  | Proven | 0 |
-| [0x1A3](#0x1a3-gearbox_auto) | GEARBOX_AUTO | 8 | 50 | engine computer (guess) | Proven | 4 |
+| [0x1A3](#0x1a3-gearbox_auto) | GEARBOX_AUTO | 8 | 50 | engine computer (guess) | Proven | 3 |
 | [0x1A4](#0x1a4-vsa_status) | VSA_STATUS | 8 | 50 | brake and stability unit (guess) | Proven | 7 |
 | [0x1AB](#0x1ab-steer_motor_torque) | STEER_MOTOR_TORQUE | 3 | 50 | power steering (guess) | Best guess | 0 |
 | [0x1B0](#0x1b0-standstill) | STANDSTILL | 7 | 50 | brake and stability unit (guess) | Proven | 9 |
@@ -45,27 +45,27 @@ Everything here is broadcast: the van sends it all the time, and a device that o
 | [0x331](#0x331-climate_1) | CLIMATE_1 | 4 | 10 | gauge and switch group (guess) | Best guess | 0 |
 | [0x333](#0x333-tpms_status) | TPMS_STATUS | 7 | 10 | tire pressure unit (guess) | Proven | 0 |
 | [0x335](#0x335-tpms_pressures) | TPMS_PRESSURES | 5 | 10 | tire pressure unit (guess) | Proven | 0 |
-| [0x339](#0x339-ac_pressure) | AC_PRESSURE | 4 | 10 | engine computer (guess) | Best guess | 8 |
+| [0x339](#0x339-ac_pressure) | AC_PRESSURE | 4 | 10 | engine computer (guess) | Proven | 0 |
 | [0x33D](#0x33d-lkas_hud) | LKAS_HUD | 5 | 10 | camera unit | Proven | 1 |
-| [0x345](#0x345-shifter_buttons) | SHIFTER_BUTTONS | 5 | 10 |  | Proven | 2 |
-| 0x358 | UNKNOWN_358 | 7 | 10 |  | Unknown | 2 |
+| [0x345](#0x345-shifter_buttons) | SHIFTER_BUTTONS | 5 | 10 |  | Proven | 1 |
+| [0x358](#0x358-shifter_status) | SHIFTER_STATUS | 7 | 10 |  | Proven | 1 |
 | [0x35E](#0x35e-camera_messages) | CAMERA_MESSAGES | 8 | 10 | camera unit | Not tested, data never changed | 0 |
 | [0x367](#0x367-electrical) | ELECTRICAL | 8 | 10 | gauge and switch group (guess) | Proven | 0 |
 | [0x371](#0x371-ac_load) | AC_LOAD | 8 | 10 | gauge cluster (guess) | Proven | 0 |
 | [0x372](#0x372-gauge_flags) | GAUGE_FLAGS | 4 | 10 | gauge cluster (guess) | Proven | 4 |
-| [0x374](#0x374-stalk_status) | STALK_STATUS | 8 | 10 | gauge cluster (guess) | Proven | 12 |
+| [0x374](#0x374-stalk_status) | STALK_STATUS | 8 | 10 | gauge cluster (guess) | Proven | 1 |
 | [0x37B](#0x37b-stalk_status_2) | STALK_STATUS_2 | 8 | 10 | gauge cluster (guess) | Proven | 6 |
 | [0x37C](#0x37c-cruise_params) | CRUISE_PARAMS | 8 | 10 | engine computer (guess) | Proven | 0 |
 | [0x389](#0x389-powertrain_slow) | POWERTRAIN_SLOW | 8 | 10 | engine computer (guess) | Proven | 2 |
 | [0x39B](#0x39b-remote_start_status) | REMOTE_START_STATUS | 2 | 10 |  | Best guess | 1 |
 | [0x39F](#0x39f-radar_hud) | RADAR_HUD | 8 | 10 | camera unit | Best guess | 0 |
-| [0x3A1](#0x3a1-wiper_dial) | WIPER_DIAL | 8 | 5 | gauge cluster (guess) | Proven | 5 |
+| [0x3A1](#0x3a1-wiper_dial) | WIPER_DIAL | 8 | 5 | gauge cluster (guess) | Proven | 3 |
 | 0x3C3 | UNKNOWN_3C3 | 8 | 5 | body computer (guess) | Unknown, data never changed | 0 |
 | 0x3C5 | UNKNOWN_3C5 | 8 | 5 |  | Unknown, data never changed | 0 |
 | 0x3C6 | UNKNOWN_3C6 | 8 | 5 |  | Unknown, data never changed | 0 |
 | 0x3C7 | UNKNOWN_3C7 | 8 | 5 | body computer (guess) | Unknown, data never changed | 0 |
 | 0x3D7 | UNKNOWN_3D7 | 8 | 5 | body computer (guess) | Unknown | 5 |
-| 0x3D9 | UNKNOWN_3D9 | 3 | 5 |  | Unknown | 3 |
+| [0x3D9](#0x3d9-traction_copy) | TRACTION_COPY | 3 | 5 |  | Best guess | 2 |
 | [0x405](#0x405-doors_status) | DOORS_STATUS | 8 | 3.3 | gauge cluster (guess) | Proven | 9 |
 | [0x40C](#0x40c-vin) | VIN | 8 | 3.3 | engine computer (guess) | Proven | 48 |
 | 0x41C | UNKNOWN_41C | 8 | 3.3 |  | Unknown, data never changed | 0 |
@@ -100,13 +100,11 @@ Everything here is broadcast: the van sends it all the time, and a device that o
 | 0x21E | 7 | 25 | `00000000020037` | Changes only around start-up. |
 | 0x320 | 8 | 10 | `0000000000000033` | Only the counter and checksum change. |
 | 0x328 | 8 | 10 | `0000000000c0403f` |  |
-| 0x358 | 7 | 10 | `0080200000003f` | Byte 2 bit 5 was set in Neutral, once. |
 | 0x3C3 | 8 | 5 | `0000000000000037` | Only the counter and checksum change. |
 | 0x3C5 | 8 | 5 | `0000000000000037` | Only the counter and checksum change. |
 | 0x3C6 | 8 | 5 | `0000000000000033` | Only the counter and checksum change. |
 | 0x3C7 | 8 | 5 | `000000000000003f` | Only the counter and checksum change. |
 | 0x3D7 | 8 | 5 | `00c1040000000076` | Alternates between two fixed pages. |
-| 0x3D9 | 3 | 5 | `02053f` | Changes only around start-up. |
 | 0x41C | 8 | 3.3 | `0000000000000033` | Only the counter and checksum change. |
 | 0x441 | 8 | 3.3 | `0000000000000037` | Only the counter and checksum change. |
 | 0x444 | 1 | 3.3 | `37` | Only the counter and checksum change. |
@@ -130,6 +128,7 @@ Everything here is broadcast: the van sends it all the time, and a device that o
 | YAW_RATE | bytes 0-1, 10 bits from byte 0 bit 7 | x 0.2437 - 124.6 deg/s | Proven | How fast the van is turning. Positive is right. opendbc calls these bits LAT_ACCEL. | Matches the gyro in the comma device, r 0.9999 at low speed and 0.996 or better at every speed, 4 drives |
 | LAT_ACCEL | bytes 2-3, 10 bits from byte 2 bit 3 | x 0.0488 - 25.0 m/s2 | Proven | Sideways acceleration from a real accelerometer, so a banked road shows up too. Positive is to the right. | Matches the comma device accelerometer, r 0.998 or better, 3 drives |
 | LONG_ACCEL | bytes 3-4, 10 bits from byte 3 bit 1 | x -0.0488 + 25.0 m/s2 | Proven | Forward acceleration from a real accelerometer, so hills show up too. Positive is speeding up or pointing uphill. The scale in opendbc reads less than half of this. | Matches the comma device accelerometer, r 0.999, 3 drives |
+| SENSOR_TEMP_RAW | bytes 1-2, 8 bits from byte 1 bit 5 |  | Best guess | Probably the temperature inside the sensor that sends this message. Scale not known. | Starts lower after a cold night (103 to 115) and climbs slowly as the van warms up, usually to 130 to 141 |
 
 ### 0x0E4 STEERING_CONTROL
 
@@ -188,6 +187,7 @@ Everything here is broadcast: the van sends it all the time, and a device that o
 | STEER_STATUS | byte 4 bits 7-4 |  | Proven | Power steering state: 0 is normal. | openpilot reads or sends this on the van every day and the van behaves as expected |
 | STEER_CONTROL_ACTIVE | byte 4 bit 3 |  | Proven | 1 while the power steering is following the camera torque request. | openpilot reads or sends this on the van every day and the van behaves as expected |
 | STEER_CONFIG_INDEX | byte 5 bits 3-0 |  | Not tested |  | Never changed in our drives. Name and scale from opendbc |
+| STEER_CONTROL_ACTIVE_2 | byte 6 bit 7 |  | Proven | Second copy of STEER_CONTROL_ACTIVE. | Switches with it, apart from short delays, r 0.98 to 1.00 on 3 drives |
 
 ### 0x19B WHEEL_PULSES
 
@@ -213,6 +213,7 @@ Everything here is broadcast: the van sends it all the time, and a device that o
 | SELECTED_N | byte 3 bit 4 |  | Proven | 1 in Neutral. | Agrees with GEAR_SHIFTER in every settled sample, all drives |
 | SELECTED_D | byte 3 bit 5 |  | Proven | 1 in Drive. Not set in S. | Agrees with GEAR_SHIFTER in every settled sample, all drives |
 | FORWARD_SELECTED | byte 5 bit 4 |  | Proven | 1 in Drive and in S. | Agrees with GEAR_SHIFTER in every settled sample, all drives |
+| PARK_OR_NEUTRAL | byte 7 bit 6 |  | Proven | 1 in Park and in Neutral, 0 in every other position. | Agrees with GEAR_SHIFTER on 24 drives, apart from the moment of a shift |
 
 ### 0x1A4 VSA_STATUS
 
@@ -430,6 +431,7 @@ Everything here is broadcast: the van sends it all the time, and a device that o
 | Signal | Where | Scale | Status | What it is | How we know |
 |---|---|---|---|---|---|
 | AC_PRESSURE_RAW | bytes 1-2, 12 bits from byte 1 bit 7 |  | Best guess | Probably A/C refrigerant pressure. Units not known. | Climbs after the A/C comes on and falls after it goes off, in both parked tests. The low 4 bits roll over in step with the high byte |
+| AC_COMPRESSOR_LIMIT | byte 0 |  | Proven | How much load the A/C compressor may put on the engine. 254 means no limit and 0 means off. It drops to 0 for up to 3 seconds at a time, mostly with little or no throttle, and to about 130 to 140 under hard acceleration. Units not known. | 97 drops to 0 over 4 drives, all with the A/C on. AC_COMPRESSOR_LOAD in 0x371 fell to about 0 in 86 of them. The rest were short, and we did not see it reach 0 |
 
 ### 0x33D LKAS_HUD
 
@@ -462,6 +464,13 @@ Everything here is broadcast: the van sends it all the time, and a device that o
 | SHIFT_BUTTON_R | byte 0 bit 5 |  | Proven | Reverse button, same timing. | Known order of presses, repeated over 4 drives |
 | SHIFT_BUTTON_N | byte 0 bit 4 |  | Proven | Neutral button, same timing. | Known order of presses, repeated |
 | SHIFT_BUTTON_D | byte 0 bit 3 |  | Proven | Drive button, same timing. Pressing it again switches between D and S; there is no separate S bit. | Known order of presses, repeated over 5 drives |
+| NO_R_N_D_PRESS | byte 0 bit 6 |  | Proven | 0 while the R, N or D button is pressed, otherwise 1. Pressing P does not change it. | Every press on 24 drives |
+
+### 0x358 SHIFTER_STATUS
+
+| Signal | Where | Scale | Status | What it is | How we know |
+|---|---|---|---|---|---|
+| SELECTED_N | byte 2 bit 5 |  | Proven | 1 in Neutral. | Agrees with GEAR_SHIFTER in 0x1A3 on both drives that used Neutral, and 0 on all the others |
 
 ### 0x35E CAMERA_MESSAGES
 
@@ -504,6 +513,10 @@ Everything here is broadcast: the van sends it all the time, and a device that o
 | HIGH_BEAM_FLASH | byte 5 bit 5 |  | Proven | High beam lever pulled to flash. | Parked test at noted times: 3 of 3 flashes |
 | HEADLIGHTS_ON | byte 6 bit 6 |  | Proven | Headlights called for, by the switch or by the wipers when the switch is at Auto. | Parked test at noted times: every switch position |
 | WIPER_SWITCH | byte 6 bits 5-4 |  | Proven | Front wiper switch: 0 off, 1 intermittent, 2 low, 3 high or mist. | Parked test at noted times: every position |
+| AMBIENT_LIGHT | byte 3 |  | Proven | Light outside, from the sensor that turns on the automatic headlights. 0 is dark. It stops at 231, which is ordinary daylight. | Falls through dusk and stays at 0 at night. With the switch at Auto, the headlights came on at 39 to 73 on 4 evenings |
+| HEADLIGHTS_ON_2 | byte 1 bit 6 |  | Proven | Second copy of HEADLIGHTS_ON. | Same as HEADLIGHTS_ON at least 99% of the time on 6 drives |
+| HEADLIGHTS_ON_3 | byte 1 bit 5 |  | Proven | Third copy of HEADLIGHTS_ON. | Same as HEADLIGHTS_ON at least 99% of the time on 6 drives |
+| SEATBELT_PASS_MESSAGE | byte 5 bit 2 |  | Best guess | Comes on with the dash message for the front passenger seat belt. | 3 times on 3 drives, each time with DASHBOARD_ALERT 81 |
 
 ### 0x37B STALK_STATUS_2
 
@@ -558,6 +571,13 @@ Everything here is broadcast: the van sends it all the time, and a device that o
 | Signal | Where | Scale | Status | What it is | How we know |
 |---|---|---|---|---|---|
 | WIPER_INTERVAL | byte 0 bits 6-0 |  | Proven | Interval dial on the front wiper stalk. The steps read 64, 73, 85, 98, 112, 125 and 127. Which end is slowest is not known. | Dial turned through its steps in both directions |
+| WIPER_INTERVAL_FINE | byte 1 bits 7-6 |  | Proven | Two extra low bits for WIPER_INTERVAL. | With these bits added the reading jitters by exactly one count at rest, more than 1,900 times on 3 drives, and they roll over when WIPER_INTERVAL moves by one |
+
+### 0x3D9 TRACTION_COPY
+
+| Signal | Where | Scale | Status | What it is | How we know |
+|---|---|---|---|---|---|
+| TRACTION_CONTROL_ACTIVE_2 | byte 0 bit 1 |  | Best guess | Second copy of TRACTION_CONTROL_ACTIVE in 0x1A4. | Came on with it both times we have seen it |
 
 ### 0x405 DOORS_STATUS
 

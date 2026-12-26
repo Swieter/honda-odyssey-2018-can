@@ -207,6 +207,10 @@ def build_obd_md():
           "We have not asked these questions. They come from [OBDb](https://github.com/OBDb/Honda-Odyssey), licensed CC BY-SA 4.0. "
           "\"Recorded\" means OBDb holds real answers from a 2018 Odyssey. Bits count from the top bit of the first byte after the request number. "
           "The question goes to `0x18DAxxF1`, where xx is the module.", "",
+          "Three entries are doubtful, because another public source reads them differently. We have not tested either version:", "",
+          "- `22702A` estimated range: these bytes may be the fuel used to work out the range. The range itself may be the next two bytes.",
+          "- `22268E` fuel pressures: the two may be swapped.",
+          "- `224005` brake pressure: it may start one byte later.", "",
           "| Module | Request | What it is | First bit | Bits | Scale | Recorded on a 2018 |", "|---|---|---|---|---|---|---|"]
   for r in honda:
     off = float(r["offset"])
