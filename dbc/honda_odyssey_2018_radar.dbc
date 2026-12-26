@@ -262,7 +262,7 @@ CM_ BO_ 768 "The van's speed, given to the radar.";
 CM_ SG_ 768 VEHICLE_SPEED "PROVEN. The van's speed as given to the radar.";
 CM_ BO_ 769 "Not decoded.";
 CM_ BO_ 1024 "Radar state.";
-CM_ SG_ 1024 RADAR_STATE "NOT TESTED. Radar state, going by the opendbc name.";
+CM_ SG_ 1024 RADAR_STATE "NOT TESTED. Radar state. openpilot treats 121 as normal, anything else as a fault, and 105 as a wrong radar setup.";
 CM_ BO_ 1040 "One object seen by the radar. Most also appear in a 0x430 track.";
 CM_ SG_ 1040 LONG_DIST "BEST GUESS. Distance ahead. 255 or more means the slot is empty.";
 CM_ SG_ 1040 LAT_DIST "BEST GUESS. Distance to the side, positive is right.";

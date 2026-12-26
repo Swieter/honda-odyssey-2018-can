@@ -45,6 +45,14 @@ At least 46 of the changing bits in messages we do have labels for only change i
 - **Cylinder shut-off.** No clear signal. See ECO_LEVEL above.
 - **Not searched for yet:** radiator fan, idle speed target, dash brightness, clock, time since the engine was last off.
 
+## Requests to try
+
+Reported by others, not tried on this van:
+
+- **Transmission fluid temperature:** service 22, value 2201, first data byte minus 40 in °C. Tested by VCMTUNER on a 2022 Odyssey ([source](https://www.vcmtuner.com/pages/torque-pro-app-enhanced-honda-pids-for-vcmtuner-and-vcmtuner-ii)).
+- **Active cylinders:** service 22, value 2615, same source.
+- The other Honda requests we know of are in [obd.md](obd.md) and [honda-names.md](honda-names.md).
+
 ## Senders on other Hondas
 
 - On a 2016 to 2021 Civic, a gauge cluster on a bench sends 0x221, 0x296, 0x309, 0x326, 0x371, 0x372, 0x374, 0x37B, 0x3A1, 0x405, 0x428, 0x510 and 0x516 ([source](https://github.com/George117/Civic_IC_Video_Serializer)). `data/messages.csv` lists the gauge cluster as their likely sender here.

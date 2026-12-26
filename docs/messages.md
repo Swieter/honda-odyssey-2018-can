@@ -15,7 +15,7 @@ The [README](../README.md#terms) explains message, signal and the other terms. B
 |---|---|---|---|---|---|---|---|
 | 0x039 | UNKNOWN_039 | Not decoded. | 3 | 25 |  | Unknown | 1 |
 | [0x094](#0x094-kinematics) | KINEMATICS | Turn rate and acceleration of the van. | 8 | 100 |  | Proven | 1 |
-| [0x0E4](#0x0e4-steering_control) | STEERING_CONTROL | Steering torque asked for by the camera (lane keeping). | 5 | 100 | camera unit | Proven | 4 |
+| [0x0E4](#0x0e4-steering_control) | STEERING_CONTROL | Steering torque asked for by the camera (lane keeping). | 5 | 100 | camera unit | Proven | 3 |
 | 0x0E5 | UNKNOWN_0E5 | Not decoded. | 4 | 100 |  | Unknown | 8 |
 | [0x13C](#0x13c-gas_pedal) | GAS_PEDAL | Gas asked for, and probably engine torque. | 8 | 100 | engine computer (guess) | Proven | 3 |
 | [0x156](#0x156-steering_sensors) | STEERING_SENSORS | Steering wheel angle. | 6 | 100 | power steering (guess) | Proven | 0 |
@@ -143,6 +143,7 @@ Steering torque asked for by the camera (lane keeping).
 |---|---|---|---|---|---|---|---|
 | STEER_TORQUE | Steering torque the camera asks for. Positive steers right. | bytes 0-1 signed |  |  | Proven | openpilot reads or sends this on the van every day and the van behaves as expected; also shakes the wheel (alternating sign) during lane departure warnings | opendbc |
 | STEER_TORQUE_REQUEST | 1 while the camera is asking for steering torque. | byte 2 bit 7 |  | 0 = not asking; 1 = asking for steering torque | Proven | openpilot sends it every day. Agrees with STEER_CONTROL_ACTIVE in 0x18F at least 99.7% of the time on drives with Honda cruise only | opendbc |
+| DRIVER_OVERRIDE | 1 while the driver is turning the wheel hard against lane keeping. Set by the camera. | byte 2 bit 1 |  | 0 = no; 1 = driver is steering hard | Proven | On three drives it was 1 only when STEER_TORQUE_SENSOR in 0x18F was above about 2,900 counts either way, with 108 to 166 changes per drive. At 0, the torque was below 2,740 counts 99% of the time | opendbc |
 
 ### 0x13C GAS_PEDAL
 
@@ -824,4 +825,4 @@ A separate bus between the front radar and the camera unit. Every message has 8 
 | 0x420 to 0x424 | LAT_DIST | Distance to the side, positive is right. | bytes 1-2, 10 bits from byte 1 bit 1 signed | x 0.0625 m | Best guess | Same position and scale as the 0x430 tracks. Checked together with LONG_DIST | ours |
 | 0x420 to 0x424 | REL_SPEED | Speed of the object relative to the van, negative is closing. | bytes 3-4, 12 bits from byte 3 bit 7 signed | x 0.03125 m/s | Best guess | Same position and scale as the 0x430 tracks. Adding the van's speed gives objects moving toward the van at 14 to 31 m/s on two drives | ours |
 | 0x300, 0x4FF | VEHICLE_SPEED | The van's speed as given to the radar. | bytes 1-2 | x 0.004 km/h | Proven | Follows the average of the four wheel speeds on three drives, up to 144 km/h: correlation 0.9997 or better, 99% of samples within 2.9 km/h. opendbc reads only the first byte, as whole km/h | opendbc |
-| 0x400 | RADAR_STATE | Radar state, going by the opendbc name. | byte 0 |  | Not tested | Always 121 in our drives | opendbc |
+| 0x400 | RADAR_STATE | Radar state. openpilot treats 121 as normal, anything else as a fault, and 105 as a wrong radar setup. | byte 0 |  | Not tested | Always 121 in our drives | opendbc |

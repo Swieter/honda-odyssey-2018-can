@@ -10,4 +10,4 @@ oncoming,LONG_DIST,Distance ahead. 255 or more means the slot is empty.,7,12,big
 oncoming,LAT_DIST,"Distance to the side, positive is right.",9,10,big,1,0.0625,0,m,guess,Same position and scale as the 0x430 tracks. Checked together with LONG_DIST,ours
 oncoming,REL_SPEED,"Speed of the object relative to the van, negative is closing.",31,12,big,1,0.03125,0,m/s,guess,Same position and scale as the 0x430 tracks. Adding the van's speed gives objects moving toward the van at 14 to 31 m/s on two drives,ours
 speed,VEHICLE_SPEED,The van's speed as given to the radar.,15,16,big,0,0.004,0,km/h,proven,"Follows the average of the four wheel speeds on three drives, up to 144 km/h: correlation 0.9997 or better, 99% of samples within 2.9 km/h. opendbc reads only the first byte, as whole km/h",opendbc
-diagnostic,RADAR_STATE,"Radar state, going by the opendbc name.",7,8,big,0,1,0,,untested,Always 121 in our drives,opendbc
+diagnostic,RADAR_STATE,"Radar state. openpilot treats 121 as normal, anything else as a fault, and 105 as a wrong radar setup.",7,8,big,0,1,0,,untested,Always 121 in our drives,opendbc

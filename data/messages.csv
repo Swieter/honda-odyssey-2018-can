@@ -1,7 +1,7 @@
 bus,id,message,description,bytes,hz,likely_sender,sender_status,counter,checksum,best_status,data_changes,changing_bits_mask,unlabeled_changing_bits,notes
 0,0x039,UNKNOWN_039,Not decoded.,3,25,,,yes,yes,unknown,yes,00803f,1,Changes only around start-up.
 0,0x094,KINEMATICS,Turn rate and acceleration of the van.,8,100,,,yes,yes,proven,yes,ffffcfffff0000bf,1,
-0,0x0E4,STEERING_CONTROL,Steering torque asked for by the camera (lane keeping).,5,100,camera unit,proven,yes,yes,proven,yes,ffffce003f,4,
+0,0x0E4,STEERING_CONTROL,Steering torque asked for by the camera (lane keeping).,5,100,camera unit,proven,yes,yes,proven,yes,ffffce003f,3,
 0,0x0E5,UNKNOWN_0E5,Not decoded.,4,100,,,yes,yes,unknown,yes,007f007f,8,"opendbc names it BOSCH_SUPPLEMENTAL_1 on other Hondas, with constants only. Byte 1 counts up after start-up and then freezes."
 0,0x13C,GAS_PEDAL,"Gas asked for, and probably engine torque.",8,100,engine computer,guess,yes,yes,proven,yes,ffffffffff5010bf,3,
 0,0x156,STEERING_SENSORS,Steering wheel angle.,6,100,power steering,guess,yes,yes,proven,yes,ffffffff003f,0,

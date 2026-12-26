@@ -4,7 +4,7 @@ CAN bus messages and signals for the 2018 Honda Odyssey, with a definition, valu
 
 - **Van:** US 2018 Odyssey EX-L, 3.5 L V6, 9-speed automatic. The 2019 and 2020 US models are probably close, because [openpilot](https://github.com/commaai/openpilot) treats all three years as one car. The 2021 update uses different electronics.
 - **Data:** 24 recordings, about 20 hours, including two parked tests. Made with a [comma four](https://comma.ai/shop/comma-four) connected at the front camera.
-- **Coverage:** 78 messages on the main bus. 55 have at least one signal, 258 signals in all. 23 are unknown. The radar bus has 36 messages, and 32 have a signal.
+- **Coverage:** 78 messages on the main bus. 55 have at least one signal, 259 signals in all. 23 are unknown. The radar bus has 36 messages, and 32 have a signal.
 
 ## Terms
 
@@ -61,7 +61,7 @@ Tools and samples:
 
 | Status | Meaning | Signals |
 |---|---|---|
-| Proven | Checked on this van against something independent, such as GPS, a scan tool, the dash, or buttons pressed at known times. Two signals rest only on openpilot using them every day: STEER_TORQUE in 0x0E4 and STEER_STATUS in 0x18F. | 180 |
+| Proven | Checked on this van against something independent, such as GPS, a scan tool, the dash, or buttons pressed at known times. Two signals rest only on openpilot using them every day: STEER_TORQUE in 0x0E4 and STEER_STATUS in 0x18F. | 181 |
 | Best guess | Fits what we saw, but is not checked well enough. | 43 |
 | Not tested | Comes from opendbc. It never changed on this van, or only at start-up, so we can't say if it works here. | 35 |
 
@@ -187,7 +187,7 @@ We looked for these and did not find them in the broadcast data:
 - **Driver aids:** blind spot warning lights, speed limit signs.
 - **Engine:** air flow and intake pressure. This van gives both on request, see [`docs/obd.md`](docs/obd.md).
 
-Many of these are probably on Honda's separate body bus, which we were not connected to.
+Many of these are probably on Honda's separate body bus, which we were not connected to. Others report that it runs at 125 kbps with 29-bit ids and is not at the OBD port ([sources](docs/references.md#read-not-copied)). We have not checked that on this van.
 
 ## Change the map
 

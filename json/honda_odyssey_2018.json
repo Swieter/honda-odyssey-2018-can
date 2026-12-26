@@ -131,7 +131,7 @@
      "counter": true,
      "checksum": true,
      "status": "proven",
-     "unlabeled_changing_bits": 4,
+     "unlabeled_changing_bits": 3,
      "signals": [
       {
        "name": "STEER_TORQUE",
@@ -169,6 +169,32 @@
         {
          "value": 1,
          "meaning": "asking for steering torque",
+         "source": "this project"
+        }
+       ]
+      },
+      {
+       "name": "DRIVER_OVERRIDE",
+       "description": "1 while the driver is turning the wheel hard against lane keeping. Set by the camera.",
+       "start_bit": 17,
+       "length": 1,
+       "byte_order": "big",
+       "signed": false,
+       "scale": 1,
+       "offset": 0,
+       "status": "proven",
+       "evidence": "On three drives it was 1 only when STEER_TORQUE_SENSOR in 0x18F was above about 2,900 counts either way, with 108 to 166 changes per drive. At 0, the torque was below 2,740 counts 99% of the time",
+       "source": "opendbc",
+       "name_source": "opendbc",
+       "values": [
+        {
+         "value": 0,
+         "meaning": "no",
+         "source": "this project"
+        },
+        {
+         "value": 1,
+         "meaning": "driver is steering hard",
          "source": "this project"
         }
        ]
@@ -7894,7 +7920,7 @@
      "signals": [
       {
        "name": "RADAR_STATE",
-       "description": "Radar state, going by the opendbc name.",
+       "description": "Radar state. openpilot treats 121 as normal, anything else as a fault, and 105 as a wrong radar setup.",
        "start_bit": 7,
        "length": 8,
        "byte_order": "big",

@@ -23,6 +23,7 @@ BO_ 148 KINEMATICS: 8 XXX
 BO_ 228 STEERING_CONTROL: 5 XXX
  SG_ STEER_TORQUE : 7|16@0- (1,0) [-32768|32767] "" XXX
  SG_ STEER_TORQUE_REQUEST : 23|1@0+ (1,0) [0|1] "" XXX
+ SG_ DRIVER_OVERRIDE : 17|1@0+ (1,0) [0|1] "" XXX
  SG_ COUNTER : 37|2@0+ (1,0) [0|3] "" XXX
  SG_ CHECKSUM : 35|4@0+ (1,0) [0|15] "" XXX
 
@@ -584,6 +585,7 @@ CM_ SG_ 148 SENSOR_TEMP_RAW "BEST GUESS. Our name. Probably the temperature insi
 CM_ BO_ 228 "Steering torque asked for by the camera (lane keeping).";
 CM_ SG_ 228 STEER_TORQUE "PROVEN. Name from opendbc. Steering torque the camera asks for. Positive steers right. openpilot reads or sends this on the van every day and the van behaves as expected; also shakes the wheel (alternating sign) during lane departure warnings.";
 CM_ SG_ 228 STEER_TORQUE_REQUEST "PROVEN. Name from opendbc. 1 while the camera is asking for steering torque. openpilot sends it every day. Agrees with STEER_CONTROL_ACTIVE in 0x18F at least 99.7% of the time on drives with Honda cruise only.";
+CM_ SG_ 228 DRIVER_OVERRIDE "PROVEN. Name from opendbc. 1 while the driver is turning the wheel hard against lane keeping. Set by the camera. On three drives it was 1 only when STEER_TORQUE_SENSOR in 0x18F was above about 2,900 counts either way, with 108 to 166 changes per drive. At 0, the torque was below 2,740 counts 99% of the time.";
 CM_ BO_ 229 "Not decoded.";
 CM_ BO_ 316 "Gas asked for, and probably engine torque.";
 CM_ SG_ 316 ENGINE_TORQUE "BEST GUESS. Our name. Engine torque, roughly 0.15 to 0.2 N m per count. Goes negative when coasting. Trails ENGINE_TORQUE_REQUEST by about 0.2 s. Torque times gear ratio predicts measured acceleration in gears 4 to 9, r 0.94 to 0.995, 4 drives. Scale is estimated from an assumed van weight. Follows the torque worked out from scan tool air flow and rpm, r 0.97, at 0.15 to 0.17 N m per count.";
@@ -913,6 +915,7 @@ CM_ BO_ 1668 "Tire pressure warning, copy.";
 CM_ SG_ 1668 TPMS_WARNING_3 "PROVEN. Our name. Low tire pressure warning. Three other bits in byte 0 switch with it. Same as TPMS_WARNING_LIGHT in 0x333 at least 99.6% of the time.";
 
 VAL_ 228 STEER_TORQUE_REQUEST 0 "not asking" 1 "asking for steering torque" ;
+VAL_ 228 DRIVER_OVERRIDE 0 "no" 1 "driver is steering hard" ;
 VAL_ 316 GAS_PRESSED_2 0 "gas pedal released" 1 "gas pedal pressed" ;
 VAL_ 380 GAS_PRESSED 0 "gas pedal released" 1 "gas pedal pressed" ;
 VAL_ 380 ACC_STATUS 0 "cruise not active" 1 "cruise active" ;

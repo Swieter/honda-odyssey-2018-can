@@ -1,6 +1,8 @@
 id,signal,value,meaning,source
 0x0E4,STEER_TORQUE_REQUEST,0,not asking,this project
 0x0E4,STEER_TORQUE_REQUEST,1,asking for steering torque,this project
+0x0E4,DRIVER_OVERRIDE,0,no,this project
+0x0E4,DRIVER_OVERRIDE,1,driver is steering hard,this project
 0x13C,GAS_PRESSED_2,0,gas pedal released,this project
 0x13C,GAS_PRESSED_2,1,gas pedal pressed,this project
 0x17C,GAS_PRESSED,0,gas pedal released,this project

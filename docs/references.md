@@ -25,7 +25,10 @@ The live value formulas in `data/obd/live_values.csv` are the standard ones. We 
 |---|---|
 | [OBD-II PIDs on Wikipedia](https://en.wikipedia.org/wiki/OBD-II_PIDs) | Every standard live value with its formula |
 | [CSS Electronics: OBD2 explained](https://www.csselectronics.com/pages/obd2-explained-simple-intro) | How the questions and answers work on CAN |
-| [Honda Odyssey CAN findings](https://carloop.github.io/community/t/honda-odyssey-can-findings/410.html) | A 2014 Odyssey owner's notes, and the first mention we found of the VIN in 0x40C |
+| [Honda Odyssey CAN findings](https://carloop.github.io/community/t/honda-odyssey-can-findings/410.html) | A 2014 Odyssey owner's notes. They match ours on the doors in 0x405, the VSA off bit in 0x1A4 and the VIN in 0x40C. Its 0x164 and 0x294 are not on the 2018 bus. Also says the body bus runs at 125 kbps with 29-bit ids. |
+| [Honda B-CAN and Carloop](https://carloop.github.io/community/t/honda-b-can-and-carloop/152.html) | Owners' notes on reaching Honda's body bus |
+| [bodyharness](https://github.com/csouers/bodyharness) by csouers | A harness for reaching the body bus, with a table of where to connect on each model. It lists the 2018 to 2021 Odyssey. |
+| [VCMTUNER's Honda values for Torque Pro](https://www.vcmtuner.com/pages/torque-pro-app-enhanced-honda-pids-for-vcmtuner-and-vcmtuner-ii) | Two Honda requests tested on a 2022 Odyssey: transmission fluid temperature and active cylinders |
 | [Honda's 2018 Odyssey feature guide](https://www.hondainfocenter.com/2018/odyssey/feature-guide/engine-chassis-features/intelligent-traction-management/) | What the buttons and modes do. This link opens the page on the SNOW button. |
 | [Civic gauge cluster project](https://github.com/George117/Civic_IC_Video_Serializer) by George117 | A 10th generation Civic gauge cluster running on a bench, with the ids it sends by itself |
 | [Insight ZE2 hybrid work](https://github.com/JacobsMess/Insight-ZE2-battery-swap-and-IMA-system-overhaul) by JacobsMess | Careful maps of both CAN buses on an Insight, and which computer sends what |
