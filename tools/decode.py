@@ -2,7 +2,7 @@
 """Decode a candump log with this map. Reads a file only; it never touches a CAN bus.
 
   python3 tools/decode.py drive.log                    last value of every signal
-  python3 tools/decode.py drive.log --only YAW_RATE    every value of matching signals (old names from v1.0 work too)
+  python3 tools/decode.py drive.log --only YAW_RATE    every value of matching signals
   python3 tools/decode.py drive.log --status proven    leave out guesses and untested signals
 
 The log is the format that `candump -L` writes:  (1700000000.123456) can0 17C#0000000000000005
@@ -40,6 +40,7 @@ def honda_checksum(address, data):
 
 
 def load_signals(path=ROOT / "data" / "signals.csv"):
+  """{message id: [signals]} from the CSV file. Each signal gets "bits", its (byte, bit) places from the highest down."""
   out = defaultdict(list)
   with open(path, newline="") as f:
     for s in csv.DictReader(f):
@@ -49,6 +50,7 @@ def load_signals(path=ROOT / "data" / "signals.csv"):
 
 
 def decode(signal, data):
+  """Value of one signal in a message: raw * scale + offset."""
   value = 0
   for byte, bit in signal["bits"]:
     value = value << 1 | data[byte] >> bit & 1
@@ -57,6 +59,12 @@ def decode(signal, data):
   if (signal["scale"], signal["offset"]) == ("1", "0"):
     return value
   return round(value * float(signal["scale"]) + float(signal["offset"]), 6)
+
+
+def load_meanings(path=ROOT / "data" / "values.csv"):
+  """{(message id, signal name, value): meaning}"""
+  with open(path, newline="", encoding="utf-8") as f:
+    return {(int(v["id"], 16), v["signal"], int(v["value"])): v["meaning"] for v in csv.DictReader(f)}
 
 
 def main():
@@ -68,7 +76,7 @@ def main():
   args = ap.parse_args()
 
   no_checksum = {int(m["id"], 16) for m in csv.DictReader(open(ROOT / "data" / "messages.csv")) if m["checksum"] == "no"}
-  signals, last, bad, frames = load_signals(), {}, 0, 0
+  signals, meanings, last, bad, frames = load_signals(), load_meanings(), {}, 0, 0
   for line in open_log(args.log):
     m = LINE.match(line)
     if not m or (args.interface and m[2] != args.interface):
@@ -77,22 +85,25 @@ def main():
     if address not in signals:
       continue
     frames += 1
+    # A bad checksum means the frame was damaged or cut short in the log
     if address not in no_checksum and (not data or honda_checksum(address, data) != data[-1] & 0xF):
       bad += 1
       continue
     for s in signals[address]:
       if (args.status and s["status"] != args.status) or max(b for b, _ in s["bits"]) >= len(data):
         continue
+      # Paged messages: byte 0 says which signals this frame holds
       if s["page"] and int(s["page"], 16) != data[0]:
         continue
       value = decode(s, data)
+      meaning = meanings.get((address, s["signal"], value), "")
       if args.only:
-        if args.only.upper() in s["signal"] or args.only.upper() in s["old_name"]:
-          print(f'{m[1]} {s["id"]} {s["signal"]} {value} {s["unit"]}'.rstrip())
+        if args.only.upper() in s["signal"]:
+          print(f'{m[1]} {s["id"]} {s["signal"]} {value} {s["unit"] or meaning}'.rstrip())
       else:
-        last[(address, s["signal"])] = (s, value)
-  for (_, _), (s, value) in sorted(last.items()):
-    print(f'{s["id"]} {s["signal"]:32} {value!s:>12} {s["unit"]:6} {s["status"]}')
+        last[(address, s["signal"])] = (s, value, meaning)
+  for (_, _), (s, value, meaning) in sorted(last.items(), key=lambda item: item[0]):
+    print(f'{s["id"]} {s["signal"]:32} {value!s:>12} {s["unit"]:6} {s["status"]:9} {meaning}'.rstrip())
   print(f"{frames} known frames, {bad} skipped for a bad checksum", file=sys.stderr)
 
 

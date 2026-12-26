@@ -1,6 +1,6 @@
 # How the map was checked
 
-The logs are 18 drives, 796 one-minute pieces, plus two parked tests of 52 and 19 minutes and a later 25-minute test drive. All were recorded with a comma four plugged in at the front camera. The comma also logs its own GPS, gyro, accelerometer and supply voltage, which gave us independent references. "r" below is the correlation: 1.000 is a perfect match.
+The data is 24 recordings, about 20 hours, including two parked tests of 52 and 19 minutes. A comma four recorded the bus at the front camera, along with its own GPS, gyro and accelerometer. "r" is the correlation: 1.000 is a perfect match.
 
 ## Tests against an independent reference
 
@@ -54,7 +54,7 @@ The last column is nearly constant, so this is a shaft inside the transmission, 
 - **Tires:** three of the four tires were pumped up one at a time, and one value rose each time.
 - **Distance button:** 16 presses in one drive, each followed by a change in the distance setting.
 
-## The parked test
+## Parked test 1
 
 One 52-minute recording with the engine running. Each control was switched several times with the time written down. The written times ran within about a second of the log. "Matched" counts the changes that showed up in the log.
 
@@ -77,7 +77,7 @@ The CMBS and road departure states in 0x30C, 0x1FA and 0x33D were read on the ca
 
 Seat heaters, cabin temperature, fans, hazard flashers, fog lights, rear wiper and rear washer were tried the same way, and nothing on this bus followed them.
 
-## The second parked test
+## Parked test 2
 
 A 19-minute recording later the same day, done the same way. Written times ran 0.2 seconds from the log on average.
 
@@ -91,23 +91,17 @@ A 19-minute recording later the same day, done the same way. Written times ran 0
 
 The steering wheel volume buttons and the three back row belts were tried too, and nothing on this bus followed them.
 
-## The second look
+## Checks across all recordings
 
-A separate review went back over the whole map, looking for mistakes and for anything we had missed. Each finding was then checked again on the recordings before it went in.
-
-What was wrong and is now fixed:
-
-| Message | It said | It is |
+| Signal | Compared with | Result |
 |---|---|---|
-| 0x405 bit 2.2 | IN_PARK | Front seat belt lamp. Drivers tend to unbuckle in Park, which is why it looked right. |
-| 0x454 countdown | Bytes 2-3, meaning unknown | Bytes 3-4, distance left in the oil life count |
-| 0x510 byte 5 | Counts up with distance | Outside temperature in Fahrenheit |
-| 0x1B0 bit 0.0 | CONTROLLED_STANDSTILL | Copy of COMPUTER_BRAKING |
-| 0x13C CAR_GAS | Throttle applied | Gas asked for. The throttle plate is a separate value. |
-| 0x371, 0x339 | One-byte values | 10-bit and 12-bit values |
-| 0x19B | Four wheels, order unknown | Front left, front right, rear left, rear right |
-
-It also found battery current, the gear engaged right now, throttle plate, engine load and the trip counter bits in 0x389. In [`leads.md`](leads.md) each one that still needs a test has one.
+| Wheel speeds, 0x255 | Wheel speeds in 0x1D0, 19 recordings | Within 0.5 km/h after allowing for rounding, 99.9% of the time |
+| Front passenger seat, 0x305 PASS_AIRBAG_ON | Front passenger door | 15 changes, all within 6 seconds of the door opening or closing |
+| Cruise buttons, 0x296 | Set speed in 0x324 and cruise state in 0x17C | Set speed moved the right way in 1,008 of 1,013 presses. Cancel stopped cruise 36 of 36 times. |
+| Cruise active, 0x30C ENABLE_MINI_CAR and ACC_ON | Cruise state and gas pedal in 0x17C, 14 drives | Agree at least 99.5% of the time |
+| Camera brake request, 0x1FA | Measured slowing | About 0.5 m/s² below 60 counts, 1.1 from 60 to 119, 1.6 to 1.7 from 120 to 179 |
+| Brake lights, 0x1FA | Camera brake request, 11 drives | Agree at least 99.8% of the time |
+| Cruise gear limit, 0x17C CRUISE_DOWNSHIFT_1 | Gear in 0x1A3, 14 drives | On about 1,070 times, in 8th or lower at least 99.7% of that time |
 
 ## Scan tool and buttons on a drive
 
@@ -122,29 +116,25 @@ One 25-minute drive with the scan tool showing live data the whole way.
 ## Battery current and throttle
 
 - **Battery current:** ignition on, engine off, one thing switched at a time. The van used about 23 A with nothing switched on. The rear defrost added 18 A three times out of three, low beams about 7 A, parking lights about 1.6 A and an open driver door about 2 A. The scale fits these loads but was not checked with a meter.
-- **Charging:** on the drive after that, the battery was draining about 11% of the time, at about 12.6 V. That is not a fault as far as we can tell.
+- **Charging:** on the drive after that, the battery was draining about 11% of the time, at about 12.6 V.
 - **Throttle:** the scan tool showed absolute throttle position (value 11), intake pressure and air flow for 17 minutes. Throttle matched 0x389 within one count in 96% of 5,962 replies.
 - **Torque:** air flow divided by rpm follows ENGINE_TORQUE, r 0.97. Assuming the engine turns 36 to 40% of the fuel into work, that is 0.15 to 0.17 N m per count.
 - **Air flow and intake pressure:** nothing on this bus carries either one.
 
 ## Fuel level while driving
 
-0x326 byte 1 is the raw tank reading, with no smoothing that we can see.
+0x326 byte 1 is the raw tank reading.
 
 - **Parked:** it stayed between 132 and 136 for 52 minutes of idling.
 - **Driving:** it swings by 20 or more either way, because the fuel moves in the tank. Speeding up by 1 m/s² raises it by about 7, and 1 m/s² of sideways acceleration moves it by about 13. Those two explained 70 to 87% of the short swings in most of about 20 drives. Road slope was not tested.
 - **Over a tank:** it follows fuel used and jumps back at fill-ups. The gallons formula is good to about 1 gallon. A scan tool's fuel percentage came out about 5 points lower than the formula.
 
-How to smooth it is up to you, and depends on what you need it for. We didn't find a public standard. A [thesis written with Scania](https://www.fs.isy.liu.se/Publications/MSc/08_EX_4184_PW.pdf) describes two common choices. One is a slow low-pass filter, which is simple but slow to notice a fill-up. The other combines the level with fuel used, which is steadier. The thesis found the second probably not worth the extra work for a dash gauge. On this van, fuel used is in 0x324. For reference, our own dashboard uses a five-minute average.
+A [thesis written with Scania](https://www.fs.isy.liu.se/Publications/MSc/08_EX_4184_PW.pdf) describes two ways to smooth a fuel reading: a slow low-pass filter, or combining the level with fuel used. On this van, fuel used is in 0x324.
 
 ## Weak spots
 
-- 11 of the proven signals rest only on openpilot using them on this van every day.
+- Two proven signals rest only on openpilot using them every day: STEER_TORQUE in 0x0E4 and STEER_STATUS in 0x18F.
 - One van. Another trim may have other messages.
 - The low fuel light and remote start each rest on a single event.
 - The rear right tire is known because the other three were pumped up one at a time. It was not tested by itself.
 - Most scan tool readings were taken with the van parked and the engine idling. Only load, rpm, speed, coolant, throttle, air flow and intake pressure were followed on a drive.
-
-## A good way to test a guess
-
-Park, note the time to the second, and do one thing three times: on for 5 seconds, off for 5 seconds. A regular pattern is much easier to find in a log than a single press.

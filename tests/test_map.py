@@ -1,7 +1,6 @@
 """Run with:  python3 -m unittest discover tests"""
 import sys
 import unittest
-from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -15,19 +14,11 @@ import obd  # noqa: E402
 class TestMap(unittest.TestCase):
   def setUp(self):
     self.messages = {m["id"]: m for m in build.load("messages.csv")}
-    self.signals = defaultdict(list)
-    for s in build.load("signals.csv"):
-      self.signals[s["id"]].append(s)
+    self.signals = build.group(build.load("signals.csv"), "id")
 
   def test_generated_files_match_the_csv_files(self):
-    messages, values = list(self.messages.values()), build.load("values.csv")
-    for path, text in (("dbc/honda_odyssey_2018_powertrain.dbc", build.build_powertrain(messages, self.signals, values)),
-                       ("dbc/honda_odyssey_2018_powertrain_old_names.dbc", build.build_powertrain(messages, self.signals, values, old_names=True)),
-                       ("dbc/honda_odyssey_2018_radar.dbc", build.build_radar()),
-                       ("docs/messages.md", build.build_messages_md(messages, self.signals)),
-                       ("docs/obd.md", build.build_obd_md()),
-                       ("docs/honda-names.md", build.build_honda_names_md(self.signals))):
-      self.assertEqual((ROOT / path).read_text(), text, f"{path} is out of date: run python3 tools/build.py")
+    for path, text in build.generated().items():
+      self.assertEqual((ROOT / path).read_text(encoding="utf-8"), text, f"{path} is out of date: run python3 tools/build.py")
 
   def test_signals_fit_and_do_not_overlap(self):
     for ident, signals in self.signals.items():
@@ -42,23 +33,37 @@ class TestMap(unittest.TestCase):
           self.assertIsNone(taken, f'{ident} {s["signal"]} overlaps {taken}')
           used[s["page"], bit] = s["signal"]
 
-  def test_every_signal_has_a_status_and_evidence(self):
+  def test_every_message_and_signal_is_described(self):
+    for m in self.messages.values():
+      self.assertTrue(m["description"], m["id"])
+      best = min((s["status"] for s in self.signals[m["id"]]), key=["proven", "guess", "untested"].index, default="unknown")
+      self.assertEqual(m["best_status"], best, m["id"])
     for ident, signals in self.signals.items():
       for s in signals:
         self.assertIn(s["status"], ("proven", "guess", "untested"))
-        self.assertTrue(s["evidence"], f'{ident} {s["signal"]}')
+        self.assertTrue(s["description"] and s["evidence"], f'{ident} {s["signal"]}')
+
+  def test_values(self):
+    by_name = {(i, s["signal"]): s for i, signals in self.signals.items() for s in signals}
+    values = build.group(build.load("values.csv"), "id", "signal")
+    for key, rows in values.items():
+      codes = [int(v["value"]) for v in rows]
+      self.assertEqual(len(codes), len(set(codes)), f"{key} lists a value twice")
+      self.assertLess(max(codes), 2 ** int(by_name[key]["length"]), f"{key} lists a value that does not fit")
+    for key, s in by_name.items():
+      if s["length"] == "1" and not s["description"].startswith("Meaning not known"):
+        self.assertEqual(len(values[key]), 2, f"{key} needs a meaning for 0 and 1")
 
   def test_names(self):
     honda = {(n["id"], n["signal"]) for n in build.load("honda_names.csv")}
     for ident, signals in self.signals.items():
-      names = [s["signal"] for s in signals if s["bus"] == "0"]
+      names = [s["signal"] for s in signals]
       self.assertEqual(len(names), len(set(names)), f"{ident} uses a name twice")
       for s in signals:
         self.assertRegex(s["signal"], r"^[A-Z][A-Z0-9_]{0,31}$")
         self.assertIn(s["name_source"], build.NAMED_BY)
-        self.assertEqual(bool(s["old_name"]), s["name_source"] == "Honda", f'{ident} {s["signal"]}')
         if s["name_source"] == "Honda":
-          self.assertEqual(s["status"], "proven")
+          self.assertEqual(s["status"], "proven", f'{ident} {s["signal"]}')
           self.assertIn((ident, s["signal"]), honda)
 
   def test_decoder(self):

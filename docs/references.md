@@ -2,7 +2,7 @@
 
 ## Copied into this repository
 
-Each folder in `data/third_party/` holds data from someone else, with its license beside it. Signal names from opendbc and Honda's names are in the main tables, credited below.
+Each folder in `data/third_party/` holds data from someone else, with its license beside it.
 
 | Source | What we took | License | Changes |
 |---|---|---|---|
@@ -19,7 +19,7 @@ As a check, we ran the answers OBDb recorded from 2018 and 2020 vans through `to
 
 The live value formulas in `data/obd/live_values.csv` are the standard ones. We compared them with what the scan tool showed.
 
-## Worth reading, not copied
+## Read, not copied
 
 | Source | What is in it |
 |---|---|

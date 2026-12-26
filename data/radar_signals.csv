@@ -1,0 +1,5 @@
+signal,description,start_bit,length,byte_order,signed,scale,offset,unit,status,evidence
+LONG_DIST,Distance ahead. 255 or more means the slot is empty.,7,12,big,0,0.0625,0,m,proven,"0.984 m of change per metre driven toward 2,788 still objects"
+NEW_TRACK,The slot now holds a different object.,11,1,big,0,1,0,,guess,Name from opendbc. Not checked by us
+LAT_DIST,"Distance to the side, positive is right.",9,10,big,1,0.0625,0,m,proven,openpilot reads it this way on this van every day
+REL_SPEED,"Speed of the object relative to the van, negative is closing.",31,12,big,1,0.03125,0,m/s,proven,openpilot reads it this way on this van every day

@@ -1,13 +1,14 @@
 # Changes
 
-## v2.0
+## 2026-12-26
 
-- 32 proven signals now use the names in Honda's own diagnostic software. The full list of old and new names is in [`docs/honda-names.md`](docs/honda-names.md).
-- `data/signals.csv` has two new columns: `name_source` (Honda, opendbc or ours) and `old_name`.
-- New file `dbc/honda_odyssey_2018_powertrain_old_names.dbc`: the same map with the v1.0 names.
-- `tools/decode.py --only` finds a signal by its new or old name.
-- No positions, scales or statuses changed.
+- 32 proven signals now use Honda's official names. See [`docs/honda-names.md`](docs/honda-names.md).
+- Every message and signal has a description. Codes and switches have a value list.
+- New JSON file with the whole map: `json/honda_odyssey_2018.json`.
+- 15 best guesses are now proven: wheel speeds in 0x255; front passenger belt, airbag and lamp in 0x305; FORWARD_DRIVING_MODE, ENABLE_MINI_CAR, ACC_ON, BRAKE_LIGHTS, THROTTLE_OPENING and CRUISE_DOWNSHIFT_1.
+- 3 best guesses are now not tested, because they change only at start-up or when openpilot sends them: BRAKE_SYSTEM_ICON, OUTPUT_DISABLED and CRUISE_STATES.
+- In `data/signals.csv`, the column `what` is now `description`, and `name_source` is new.
 
-## v1.0
+## 2026-12-25
 
-The first complete version, with the original names.
+- First public version.

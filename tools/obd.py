@@ -21,6 +21,7 @@ MODULES = {0x10: "engine", 0x1E: "transmission"}
 
 
 def rows(path):
+  """Rows of a CSV file, each a dict of strings."""
   with open(path, newline="", encoding="utf-8") as f:
     return list(csv.DictReader(f))
 
@@ -36,7 +37,10 @@ def number(data, first_bit, length, signed, scale, offset):
 
 
 def load_values():
-  """{(module or None, first bytes of the answer): [(name, first_bit, length, signed, scale, offset, unit)]}"""
+  """How to read each answer.
+
+  {(module or None, first bytes of the answer): [(name, first_bit, length, signed, scale, offset, unit)]}
+  """
   out = defaultdict(list)
   for r in rows(OBD / "live_values.csv"):
     out[None, bytes([0x41, int(r["pid"], 16)])].append(
@@ -58,6 +62,7 @@ def answers(lines):
     module, d = int(m[3], 16) & 0xFF, bytes.fromhex(m[4])
     if not d:
       continue
+    # ISO 15765-2: the top half of byte 0 is the frame kind. 0 single, 1 first of several, 2 one of the rest.
     kind = d[0] >> 4
     if kind == 0:
       yield float(m[1]), module, d[1:1 + d[0]]
