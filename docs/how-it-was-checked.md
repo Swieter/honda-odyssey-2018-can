@@ -91,8 +91,27 @@ A 19-minute recording later the same day, done the same way. Written times ran 0
 
 The steering wheel volume buttons and the three back row belts were tried too, and nothing on this bus followed them.
 
+## The second look
+
+A separate review went back over the whole map, looking for mistakes and for anything we had missed. Each finding was then checked again on the recordings before it went in.
+
+What was wrong and is now fixed:
+
+| Message | It said | It is |
+|---|---|---|
+| 0x405 bit 2.2 | IN_PARK | Front seat belt lamp. Drivers tend to unbuckle in Park, which is why it looked right. |
+| 0x454 countdown | Bytes 2-3, meaning unknown | Bytes 3-4, distance left in the oil life count |
+| 0x510 byte 5 | Counts up with distance | Outside temperature in Fahrenheit |
+| 0x1B0 bit 0.0 | CONTROLLED_STANDSTILL | Copy of COMPUTER_BRAKING |
+| 0x13C CAR_GAS | Throttle applied | Gas asked for. The throttle plate is a separate value. |
+| 0x371, 0x339 | One-byte values | 10-bit and 12-bit values |
+| 0x19B | Four wheels, order unknown | Front left, front right, rear left, rear right |
+
+It also found battery current, the gear engaged right now, throttle plate, engine load and the trip counter bits in 0x389. In [`leads.md`](leads.md) each one that still needs a test has one.
+
 ## Weak spots
 
+- 11 of the proven signals rest only on openpilot using them on this van every day.
 - One van. Another trim may have other messages.
 - The low fuel light and remote start each rest on a single event.
 - The rear right tire is known because the other three were pumped up one at a time. It was not tested by itself.

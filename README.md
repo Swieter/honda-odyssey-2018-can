@@ -17,6 +17,7 @@ Made by [Swieter](https://github.com/Swieter) and [Claude](https://claude.com), 
 | [`docs/messages.md`](docs/messages.md) | The same map to read: every message, every signal, and how we know. |
 | [`docs/obd.md`](docs/obd.md) | What the van answers over OBD: modules, live values, codes, and Honda's own requests. |
 | [`docs/how-it-was-checked.md`](docs/how-it-was-checked.md) | The tests behind the "proven" labels, and what is still open. |
+| [`docs/leads.md`](docs/leads.md) | What is still unexplained, our ideas, and tests to settle them. |
 | [`docs/references.md`](docs/references.md) | Other public sources, what we copied from them, and their licenses. |
 | [`data/`](data) | The source tables (CSV). The DBC files, `docs/messages.md` and `docs/obd.md` are built from these. |
 | [`data/example_broadcast.log.gz`](data/example_broadcast.log.gz) | One minute of everything on the main bus (can0) and radar bus (can1), parked and idling. Seven ids are left out: the VIN, the two odometer messages, three we can't fully read, and one from the radar that looks like a unit code. |
@@ -28,24 +29,15 @@ Made by [Swieter](https://github.com/Swieter) and [Claude](https://claude.com), 
 
 | Label | Meaning | Signals |
 |---|---|---|
-| Proven | Checked on this van against something independent: GPS, a gyro, the fuel pump, a scan tool, button presses at known times, the dash display. Also used where openpilot relies on the signal to drive this van every day. | 124 |
-| Best guess | It fits what we saw, but nobody has checked it properly. Includes signals from opendbc that change on this van and that we did not test ourselves. | 44 |
-| Not tested | Copied from opendbc. It never changed in our drives, so we cannot say whether it works on this van. | 34 |
+| Proven | Checked on this van against something independent: GPS, a gyro, the fuel pump, a scan tool, button presses at known times, the dash display. Also used where openpilot relies on the signal to drive this van every day; 11 of them rest on that alone. | 138 |
+| Best guess | It fits what we saw, but nobody has checked it properly. Includes signals from opendbc that change on this van and that we did not test ourselves. | 55 |
+| Not tested | Copied from opendbc. It never changed in our drives, or only in the start-up lamp check, so we cannot say whether it works on this van. | 35 |
 
-Of the 78 message ids on the main bus, 50 have at least one signal here and 28 are still unknown. 17 ids never changed at all apart from their counter and checksum.
+Of the 78 message ids on the main bus, 52 have at least one signal here and 26 are still unknown. 17 ids never changed at all apart from their counter and checksum.
 
-Counting bits instead of messages: about 1,260 data bits on the main bus changed at least once in the recordings. About 54% are proven, 13% are best guesses and 33% are unexplained.
+Counting bits instead of messages: about 1,265 data bits on the main bus changed at least once in the recordings. About 58% are proven, 18% are best guesses and 24% are unexplained. [`docs/leads.md`](docs/leads.md) lists the open ones, our best idea for each, and how to test it.
 
-The unknown messages with something to go on:
-
-| Message | What we know |
-|---|---|
-| 0x440, 0x64F | Several values sent in turn. |
-| 0x641 | From the camera unit. The same 40 pages in turn on every drive, so probably fixed identification data. |
-| 0x358 | One bit was set in Neutral, once. |
-| 0x3D7 | Alternates between two fixed pages. |
-
-Another 16 have never changed apart from their counter and checksum, so there is nothing in them to decode yet.
+Of the 26 unknown messages, 16 have never changed apart from their counter and checksum, so there is nothing in them to decode yet.
 
 ## The useful ones
 
@@ -53,10 +45,11 @@ Another 16 have never changed apart from their counter and checksum, so there is
 |---|---|---|---|
 | Speed | 0x158 | bytes 0-1, x 0.01 km/h | GPS reads 0.7% higher |
 | Engine rpm | 0x17C | bytes 2-3 | Not 0x158, see below |
-| Gear | 0x1A3 | byte 1, low 4 bits | 1 to 9, 10 is Reverse |
+| Gear | 0x1A3 | byte 1, low 4 bits | 1 to 9, 10 is Reverse. Byte 0 has the gear engaged right now. |
 | Shifter position | 0x1A3 | byte 4, low 4 bits | 1 P, 2 R, 3 N, 4 D, 10 S |
 | Gas pedal | 0x17C | byte 0 | Your foot |
-| Throttle applied | 0x13C | byte 4 | Foot or cruise |
+| Gas asked for | 0x13C | byte 4 | Foot or cruise |
+| Throttle plate | 0x389 | byte 2, x 0.392% | Best guess |
 | Engine torque | 0x13C | bytes 0-1, signed | Best guess, roughly 0.2 N m per count |
 | Brake pedal | 0x1A4 | bytes 0-1, x 0.015625 - 1.61 | |
 | Steering angle | 0x156 | bytes 0-1, signed, x -0.1 deg | Left is positive |
@@ -71,6 +64,9 @@ Another 16 have never changed apart from their counter and checksum, so there is
 | Tire pressures | 0x335 | bytes 0-3, x 2 kPa | Front right, front left, rear right, rear left |
 | Outside temperature | 0x374 | byte 0, minus 40 C | Reads high when parked with a warm engine |
 | Oil life | 0x454 | byte 0, percent | |
+| Battery voltage | 0x367 | bytes 3-4, low byte first, x 0.001 V | Low 14 bits |
+| Battery current | 0x367 | bytes 0-2, low byte first, x 0.001 - 2000 A | Best guess |
+| Wheel turning, each wheel | 0x19B | bytes 0-3 | Front left, front right, rear left, rear right |
 | Set speed | 0x324 | byte 4, km/h | |
 | Following distance, car ahead | 0x30C | byte 5, top 4 bits | |
 
@@ -86,6 +82,8 @@ The starting point was the Honda files in [opendbc](https://github.com/commaai/o
 | 0x1EA LAT_ACCEL | Sideways acceleration | Does not follow sideways acceleration at all |
 | 0x324, bytes 0-1 | Speed on the dash, km/h and mph | Coolant and intake air temperature, checked with a scan tool. They do not follow speed. |
 | 0x1A3 gear, Reverse | 13 | 10 |
+| 0x1B0 CONTROLLED_STANDSTILL | Held at a stop | A copy of COMPUTER_BRAKING in 0x1A4 |
+| 0x1A4 BRAKE_HOLD_ACTIVE | Brake hold working | On only for 2 seconds after start-up |
 
 ## Not found on this bus
 
@@ -123,7 +121,7 @@ This map is for reading. Several of these messages steer, brake or control engin
 ## How the bus works
 
 - Messages end with a 4-bit checksum in the low half of the last byte and a 2-bit counter just above it. The two exceptions are 0x255, which has neither, and 0x1D0, which has the checksum but no counter. `honda_checksum` in [`tools/decode.py`](tools/decode.py) shows the sum.
-- Values are big-endian (high byte first). Battery voltage in 0x367 is the one exception.
+- Values are big-endian (high byte first). 0x367, with battery voltage and current, is the one exception.
 - We tapped the bus at the front camera with comma's harness. A scan tool plugged into the OBD port shows up here too: its requests are 0x18DB33F1, 0x18DA10F1 and 0x18DA1EF1, and the engine and transmission answer on 0x18DAF110 and 0x18DAF11E. We did not check whether the everyday messages are visible at the OBD port.
 - The camera unit sends 0x0E4, 0x1FA, 0x30C, 0x33D, 0x35E, 0x39F, 0x640 and 0x641. We know this because they disappear from the car side when comma's relay disconnects the camera. The other senders in the tables are guesses.
 

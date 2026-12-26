@@ -33,6 +33,7 @@ BO_ 316 GAS_PEDAL: 8 XXX
  SG_ ENGINE_TORQUE : 7|16@0- (1,0) [-32768|32767] "raw" XXX
  SG_ ENGINE_TORQUE_REQUEST : 23|16@0- (1,0) [-32768|32767] "raw" XXX
  SG_ CAR_GAS : 39|8@0+ (1,0) [0|255] "" XXX
+ SG_ GAS_PRESSED_2 : 44|1@0+ (1,0) [0|1] "" XXX
  SG_ COUNTER : 61|2@0+ (1,0) [0|3] "" XXX
  SG_ CHECKSUM : 59|4@0+ (1,0) [0|15] "" XXX
 
@@ -57,6 +58,11 @@ BO_ 380 POWERTRAIN_DATA: 8 XXX
  SG_ ACC_STATUS : 38|1@0+ (1,0) [0|1] "" XXX
  SG_ BRAKE_SWITCH : 32|1@0+ (1,0) [0|1] "" XXX
  SG_ BRAKE_PRESSED : 53|1@0+ (1,0) [0|1] "" XXX
+ SG_ ACC_STATUS_2 : 35|1@0+ (1,0) [0|1] "" XXX
+ SG_ THROTTLE_OPENING : 14|7@0+ (1,0) [0|127] "" XXX
+ SG_ CRUISE_PAUSED : 33|1@0+ (1,0) [0|1] "" XXX
+ SG_ CRUISE_DOWNSHIFT_1 : 55|1@0+ (1,0) [0|1] "" XXX
+ SG_ CRUISE_DOWNSHIFT_2 : 54|1@0+ (1,0) [0|1] "" XXX
  SG_ COUNTER : 61|2@0+ (1,0) [0|3] "" XXX
  SG_ CHECKSUM : 59|4@0+ (1,0) [0|15] "" XXX
 
@@ -70,10 +76,10 @@ BO_ 399 STEER_STATUS: 7 XXX
  SG_ CHECKSUM : 51|4@0+ (1,0) [0|15] "" XXX
 
 BO_ 411 WHEEL_PULSES: 5 XXX
- SG_ WHEEL_PULSES_1 : 7|8@0+ (1,0) [0|255] "" XXX
- SG_ WHEEL_PULSES_2 : 15|8@0+ (1,0) [0|255] "" XXX
- SG_ WHEEL_PULSES_3 : 23|8@0+ (1,0) [0|255] "" XXX
- SG_ WHEEL_PULSES_4 : 31|8@0+ (1,0) [0|255] "" XXX
+ SG_ WHEEL_PULSES_FL : 7|8@0+ (1,0) [0|255] "" XXX
+ SG_ WHEEL_PULSES_FR : 15|8@0+ (1,0) [0|255] "" XXX
+ SG_ WHEEL_PULSES_RL : 23|8@0+ (1,0) [0|255] "" XXX
+ SG_ WHEEL_PULSES_RR : 31|8@0+ (1,0) [0|255] "" XXX
  SG_ COUNTER : 37|2@0+ (1,0) [0|3] "" XXX
  SG_ CHECKSUM : 35|4@0+ (1,0) [0|15] "" XXX
 
@@ -81,6 +87,8 @@ BO_ 419 GEARBOX_AUTO: 8 XXX
  SG_ TRANS_TARGET_GEAR : 11|4@0+ (1,0) [0|15] "" XXX
  SG_ FORWARD_DRIVING_MODE : 20|1@0+ (1,0) [0|1] "" XXX
  SG_ GEAR_SHIFTER : 35|4@0+ (1,0) [0|15] "" XXX
+ SG_ GEAR_ENGAGED : 7|4@0+ (1,0) [0|15] "" XXX
+ SG_ GEAR_SHIFT_STATE : 3|4@0+ (1,0) [0|15] "" XXX
  SG_ COUNTER : 61|2@0+ (1,0) [0|3] "" XXX
  SG_ CHECKSUM : 59|4@0+ (1,0) [0|15] "" XXX
 
@@ -91,6 +99,8 @@ BO_ 420 VSA_STATUS: 8 XXX
  SG_ BRAKE_HOLD_ACTIVE : 46|1@0+ (1,0) [0|1] "" XXX
  SG_ BRAKE_HOLD_ENABLED : 45|1@0+ (1,0) [0|1] "" XXX
  SG_ BRAKE_HOLD_RELATED : 52|1@0+ (1,0) [0|1] "" XXX
+ SG_ TRACTION_CONTROL_ACTIVE : 16|1@0+ (1,0) [0|1] "" XXX
+ SG_ VSA_LAMP : 29|1@0+ (1,0) [0|1] "" XXX
  SG_ COUNTER : 61|2@0+ (1,0) [0|3] "" XXX
  SG_ CHECKSUM : 59|4@0+ (1,0) [0|15] "" XXX
 
@@ -102,7 +112,7 @@ BO_ 427 STEER_MOTOR_TORQUE: 3 XXX
  SG_ CHECKSUM : 19|4@0+ (1,0) [0|15] "" XXX
 
 BO_ 432 STANDSTILL: 7 XXX
- SG_ CONTROLLED_STANDSTILL : 0|1@0+ (1,0) [0|1] "" XXX
+ SG_ COMPUTER_BRAKING_2 : 0|1@0+ (1,0) [0|1] "" XXX
  SG_ WHEELS_MOVING : 12|1@0+ (1,0) [0|1] "" XXX
  SG_ BRAKE_ERROR_1 : 11|1@0+ (1,0) [0|1] "" XXX
  SG_ BRAKE_ERROR_2 : 9|1@0+ (1,0) [0|1] "" XXX
@@ -186,6 +196,7 @@ BO_ 773 SEATBELT_STATUS: 7 XXX
  SG_ SEATBELT_DRIVER_UNLATCHED : 12|1@0+ (1,0) [0|1] "" XXX
  SG_ SEATBELT_PASS_LATCHED : 11|1@0+ (1,0) [0|1] "" XXX
  SG_ SEATBELT_PASS_UNLATCHED : 10|1@0+ (1,0) [0|1] "" XXX
+ SG_ SEATBELT_PASS_LAMP : 6|1@0+ (1,0) [0|1] "" XXX
  SG_ COUNTER : 53|2@0+ (1,0) [0|3] "" XXX
  SG_ CHECKSUM : 51|4@0+ (1,0) [0|15] "" XXX
 
@@ -236,6 +247,7 @@ BO_ 804 CRUISE: 8 XXX
  SG_ INTAKE_AIR_TEMP : 15|8@0+ (1,-40) [-40|215] "degC" XXX
  SG_ FUEL_CONSUMED : 23|16@0+ (0.0001,0) [0|6.5535] "L" XXX
  SG_ CRUISE_SPEED_PCM : 39|8@0+ (1,0) [0|255] "" XXX
+ SG_ ECO_FLAG : 55|1@0+ (1,0) [0|1] "" XXX
  SG_ COUNTER : 61|2@0+ (1,0) [0|3] "" XXX
  SG_ CHECKSUM : 59|4@0+ (1,0) [0|15] "" XXX
 
@@ -276,7 +288,7 @@ BO_ 821 TPMS_PRESSURES: 5 XXX
  SG_ CHECKSUM : 35|4@0+ (1,0) [0|15] "" XXX
 
 BO_ 825 AC_PRESSURE: 4 XXX
- SG_ AC_PRESSURE_RAW : 15|8@0+ (1,0) [0|255] "" XXX
+ SG_ AC_PRESSURE_RAW : 15|12@0+ (1,0) [0|4095] "" XXX
  SG_ COUNTER : 29|2@0+ (1,0) [0|3] "" XXX
  SG_ CHECKSUM : 27|4@0+ (1,0) [0|15] "" XXX
 
@@ -324,11 +336,12 @@ BO_ 862 CAMERA_MESSAGES: 8 XXX
 
 BO_ 871 ELECTRICAL: 8 XXX
  SG_ BATTERY_VOLTAGE : 24|14@1+ (0.001,0) [0|16.383] "V" XXX
+ SG_ BATTERY_CURRENT : 0|24@1+ (0.001,-2000) [-2000|14777.215] "A" XXX
  SG_ COUNTER : 61|2@0+ (1,0) [0|3] "" XXX
  SG_ CHECKSUM : 59|4@0+ (1,0) [0|15] "" XXX
 
 BO_ 881 AC_LOAD: 8 XXX
- SG_ AC_COMPRESSOR_LOAD : 55|8@0+ (1,0) [0|255] "" XXX
+ SG_ AC_COMPRESSOR_LOAD : 55|10@0+ (1,0) [0|1023] "" XXX
  SG_ COUNTER : 61|2@0+ (1,0) [0|3] "" XXX
  SG_ CHECKSUM : 59|4@0+ (1,0) [0|15] "" XXX
 
@@ -364,11 +377,18 @@ BO_ 891 STALK_STATUS_2: 8 XXX
 BO_ 892 CRUISE_PARAMS: 8 XXX
  SG_ CRUISE_SPEED_OFFSET : 31|8@0- (0.1,0) [-12.8|12.7] "kph" XXX
  SG_ ECON_ON_2 : 48|1@0+ (1,0) [0|1] "" XXX
+ SG_ GEAR_FROM_TOP : 47|8@0+ (1,0) [0|255] "" XXX
+ SG_ ACCEL_FROM_SPEED : 7|8@0- (1,0) [-128|127] "" XXX
+ SG_ ACCEL_FROM_SPEED_2 : 23|8@0- (1,0) [-128|127] "" XXX
  SG_ COUNTER : 61|2@0+ (1,0) [0|3] "" XXX
  SG_ CHECKSUM : 59|4@0+ (1,0) [0|15] "" XXX
 
 BO_ 905 POWERTRAIN_SLOW: 8 XXX
  SG_ COOLANT_TEMP : 14|7@0+ (1,-40) [-40|87] "degC" XXX
+ SG_ ENGINE_LOAD : 7|8@0+ (0.392157,0) [0|100.000035] "%" XXX
+ SG_ THROTTLE_PLATE : 22|7@0+ (0.392157,0) [0|49.803939] "%" XXX
+ SG_ TRIP_COUNTED : 54|1@0+ (1,0) [0|1] "" XXX
+ SG_ TRIP_COUNTED_2 : 50|1@0+ (1,0) [0|1] "" XXX
  SG_ COUNTER : 61|2@0+ (1,0) [0|3] "" XXX
  SG_ CHECKSUM : 59|4@0+ (1,0) [0|15] "" XXX
 
@@ -417,7 +437,7 @@ BO_ 985 UNKNOWN_3D9: 3 XXX
 
 BO_ 1029 DOORS_STATUS: 8 XXX
  SG_ LOW_FUEL_LIGHT : 2|1@0+ (1,0) [0|1] "" XXX
- SG_ IN_PARK : 18|1@0+ (1,0) [0|1] "" XXX
+ SG_ SEATBELT_LAMP : 18|1@0+ (1,0) [0|1] "" XXX
  SG_ DOOR_OPEN_RL : 39|1@0+ (1,0) [0|1] "" XXX
  SG_ DOOR_OPEN_FR : 38|1@0+ (1,0) [0|1] "" XXX
  SG_ DOOR_OPEN_FL : 37|1@0+ (1,0) [0|1] "" XXX
@@ -425,6 +445,9 @@ BO_ 1029 DOORS_STATUS: 8 XXX
  SG_ DOOR_OPEN_RR : 40|1@0+ (1,0) [0|1] "" XXX
  SG_ PARKING_BRAKE_SET : 21|1@0+ (1,0) [0|1] "" XXX
  SG_ VSA_OFF : 11|1@0+ (1,0) [0|1] "" XXX
+ SG_ TPMS_WARNING_2 : 13|1@0+ (1,0) [0|1] "" XXX
+ SG_ VSA_LAMP_2 : 10|1@0+ (1,0) [0|1] "" XXX
+ SG_ MASTER_WARNING : 9|1@0+ (1,0) [0|1] "" XXX
  SG_ COUNTER : 61|2@0+ (1,0) [0|3] "" XXX
  SG_ CHECKSUM : 59|4@0+ (1,0) [0|15] "" XXX
 
@@ -456,7 +479,7 @@ BO_ 1092 UNKNOWN_444: 1 XXX
 
 BO_ 1108 MAINTENANCE_MINDER: 8 XXX
  SG_ OIL_LIFE : 7|8@0+ (1,0) [0|255] "%" XXX
- SG_ SERVICE_COUNTDOWN : 23|16@0+ (1,0) [0|65535] "raw" XXX
+ SG_ OIL_LIFE_DISTANCE : 31|16@0+ (1,0) [0|65535] "km" XXX
  SG_ COUNTER : 61|2@0+ (1,0) [0|3] "" XXX
  SG_ CHECKSUM : 59|4@0+ (1,0) [0|15] "" XXX
 
@@ -464,12 +487,14 @@ BO_ 1110 UNKNOWN_456: 8 XXX
  SG_ COUNTER : 61|2@0+ (1,0) [0|3] "" XXX
  SG_ CHECKSUM : 59|4@0+ (1,0) [0|15] "" XXX
 
-BO_ 1125 UNKNOWN_465: 8 XXX
+BO_ 1125 ECO_STATUS: 8 XXX
+ SG_ ECO_LEVEL : 49|2@0+ (1,0) [0|3] "" XXX
  SG_ COUNTER : 61|2@0+ (1,0) [0|3] "" XXX
  SG_ CHECKSUM : 59|4@0+ (1,0) [0|15] "" XXX
 
 BO_ 1296 REAR_DEFROST_STATUS: 8 XXX
  SG_ REAR_DEFROST : 23|1@0+ (1,0) [0|1] "" XXX
+ SG_ OUTSIDE_TEMP_F : 47|8@0+ (1,-32) [-32|223] "degF" XXX
  SG_ COUNTER : 61|2@0+ (1,0) [0|3] "" XXX
  SG_ CHECKSUM : 59|4@0+ (1,0) [0|15] "" XXX
 
@@ -515,7 +540,8 @@ BO_ 1623 UNKNOWN_657: 5 XXX
  SG_ COUNTER : 37|2@0+ (1,0) [0|3] "" XXX
  SG_ CHECKSUM : 35|4@0+ (1,0) [0|15] "" XXX
 
-BO_ 1668 UNKNOWN_684: 5 XXX
+BO_ 1668 TPMS_COPY: 5 XXX
+ SG_ TPMS_WARNING_3 : 17|1@0+ (1,0) [0|1] "" XXX
  SG_ COUNTER : 37|2@0+ (1,0) [0|3] "" XXX
  SG_ CHECKSUM : 35|4@0+ (1,0) [0|15] "" XXX
 
@@ -526,7 +552,8 @@ CM_ SG_ 228 STEER_TORQUE "PROVEN. Steering torque the camera asks for. Positive 
 CM_ SG_ 228 STEER_TORQUE_REQUEST "PROVEN. 1 while the camera is asking for steering torque. openpilot reads or sends this on the van every day and the van behaves as expected.";
 CM_ SG_ 316 ENGINE_TORQUE "BEST GUESS. Engine torque, roughly 0.2 N m per count. Goes negative when coasting. Trails ENGINE_TORQUE_REQUEST by about 0.2 s. Torque times gear ratio predicts measured acceleration in gears 4 to 9, r 0.94 to 0.995, 4 drives. Scale is estimated from an assumed van weight.";
 CM_ SG_ 316 ENGINE_TORQUE_REQUEST "BEST GUESS. Torque being asked for. Same scale as ENGINE_TORQUE, and leads it. r 0.97 with ENGINE_TORQUE; same layout as opendbc GAS_PEDAL_2 on other Hondas.";
-CM_ SG_ 316 CAR_GAS "PROVEN. Throttle the engine computer is actually applying, whether from your foot or cruise. Tracks acceleration (r 0.76) and moves under cruise with no foot on the pedal.";
+CM_ SG_ 316 CAR_GAS "PROVEN. Gas being asked for, by your foot or by cruise. With cruise off it is the same as PEDAL_GAS. It is a request, not the throttle plate; for that see THROTTLE_PLATE in 0x389. Within 3 counts of PEDAL_GAS 99.8% of the time with cruise off, 105 one-minute samples. Moves under cruise with no foot on the pedal.";
+CM_ SG_ 316 GAS_PRESSED_2 "PROVEN. Copy of GAS_PRESSED in 0x17C. Same as GAS_PRESSED at least 99.9% of the time, 105 one-minute samples.";
 CM_ SG_ 342 STEER_ANGLE "PROVEN. Steering wheel angle. Positive is left. Follows measured yaw rate at low speed, r 0.998.";
 CM_ SG_ 342 STEER_ANGLE_RATE "PROVEN. How fast the wheel is turning. Matches the separate rate signal in 0x18F, r 0.99.";
 CM_ SG_ 344 XMISSION_SPEED "PROVEN. Vehicle speed from the transmission. GPS speed is 1.007 times this above 70 km/h (2 drives).";
@@ -539,28 +566,37 @@ CM_ SG_ 380 GAS_PRESSED "PROVEN. 1 while the driver is on the gas. Agrees with P
 CM_ SG_ 380 ACC_STATUS "PROVEN. 1 while cruise control is active. openpilot reads or sends this on the van every day and the van behaves as expected.";
 CM_ SG_ 380 BRAKE_SWITCH "PROVEN. Brake pedal switch. openpilot reads or sends this on the van every day and the van behaves as expected.";
 CM_ SG_ 380 BRAKE_PRESSED "PROVEN. 1 while the brake pedal is pressed. Agrees with BRAKE_SWITCH and USER_BRAKE, 5 drives.";
+CM_ SG_ 380 ACC_STATUS_2 "PROVEN. Copy of ACC_STATUS. Set only with ACC_STATUS, every time.";
+CM_ SG_ 380 THROTTLE_OPENING "BEST GUESS. Probably throttle opening above closed. 0 is closed. 1.22 times THROTTLE_PLATE in 0x389, minus 36: r 0.997 to 0.999.";
+CM_ SG_ 380 CRUISE_PAUSED "BEST GUESS. Probably cruise is paused with a speed stored, so RESUME would work. Seen with cruise main on and cruise not active. Active in only 0.5% of its samples.";
+CM_ SG_ 380 CRUISE_DOWNSHIFT_1 "BEST GUESS. Cruise asking for a lower gear, mostly 8th. Only ever set with cruise active.";
+CM_ SG_ 380 CRUISE_DOWNSHIFT_2 "BEST GUESS. Cruise asking for a still lower gear, 5th to 7th. Only ever set with cruise active.";
 CM_ SG_ 399 STEER_TORQUE_SENSOR "PROVEN. Torque the driver puts on the wheel. Unit unknown. openpilot reads or sends this on the van every day and the van behaves as expected.";
 CM_ SG_ 399 STEER_ANGLE_RATE "PROVEN. How fast the wheel is turning. Matches 0x156, r 0.99.";
 CM_ SG_ 399 STEER_STATUS "PROVEN. Power steering state: 0 is normal. openpilot reads or sends this on the van every day and the van behaves as expected.";
 CM_ SG_ 399 STEER_CONTROL_ACTIVE "PROVEN. 1 while the power steering is following the camera torque request. openpilot reads or sends this on the van every day and the van behaves as expected.";
 CM_ SG_ 399 STEER_CONFIG_INDEX "NOT TESTED. Never changed in our drives. Name and scale from opendbc.";
-CM_ SG_ 411 WHEEL_PULSES_1 "PROVEN. Counts up as one wheel turns, and wraps at 256. Values 1 and 3 are one side of the van, 2 and 4 the other. Which side and which axle are not settled. Counting rate against wheel speed in 0x1D0 from 0 to 125 km/h: r above 0.999.";
-CM_ SG_ 411 WHEEL_PULSES_2 "PROVEN. Counts up as one wheel turns, and wraps at 256. Values 1 and 3 are one side of the van, 2 and 4 the other. Which side and which axle are not settled. Counting rate against wheel speed in 0x1D0 from 0 to 125 km/h: r above 0.999.";
-CM_ SG_ 411 WHEEL_PULSES_3 "PROVEN. Counts up as one wheel turns, and wraps at 256. Values 1 and 3 are one side of the van, 2 and 4 the other. Which side and which axle are not settled. Counting rate against wheel speed in 0x1D0 from 0 to 125 km/h: r above 0.999.";
-CM_ SG_ 411 WHEEL_PULSES_4 "PROVEN. Counts up as one wheel turns, and wraps at 256. Values 1 and 3 are one side of the van, 2 and 4 the other. Which side and which axle are not settled. Counting rate against wheel speed in 0x1D0 from 0 to 125 km/h: r above 0.999.";
+CM_ SG_ 411 WHEEL_PULSES_FL "PROVEN. Front left wheel. Counts up as the wheel turns and wraps at 256. About 11.7 counts a second per km/h on the front wheels and 10.6 on the rear. Counting rate against wheel speed in 0x1D0 from 0 to 125 km/h: r above 0.999. Side: left minus right against 0x1D0 in turns, r 0.90 to 0.98. Axle: a front right wheel spin showed in this value and in 0x1D0 together.";
+CM_ SG_ 411 WHEEL_PULSES_FR "PROVEN. Front right wheel. Counts up as the wheel turns and wraps at 256. About 11.7 counts a second per km/h on the front wheels and 10.6 on the rear. Counting rate against wheel speed in 0x1D0 from 0 to 125 km/h: r above 0.999. Side: left minus right against 0x1D0 in turns, r 0.90 to 0.98. Axle: a front right wheel spin showed in this value and in 0x1D0 together.";
+CM_ SG_ 411 WHEEL_PULSES_RL "PROVEN. Rear left wheel. Counts up as the wheel turns and wraps at 256. About 11.7 counts a second per km/h on the front wheels and 10.6 on the rear. Counting rate against wheel speed in 0x1D0 from 0 to 125 km/h: r above 0.999. Side: left minus right against 0x1D0 in turns, r 0.90 to 0.98. Axle: a front right wheel spin showed in this value and in 0x1D0 together.";
+CM_ SG_ 411 WHEEL_PULSES_RR "PROVEN. Rear right wheel. Counts up as the wheel turns and wraps at 256. About 11.7 counts a second per km/h on the front wheels and 10.6 on the rear. Counting rate against wheel speed in 0x1D0 from 0 to 125 km/h: r above 0.999. Side: left minus right against 0x1D0 in turns, r 0.90 to 0.98. Axle: a front right wheel spin showed in this value and in 0x1D0 together.";
 CM_ SG_ 419 TRANS_TARGET_GEAR "PROVEN. Gear: 0 is Park or none, 1 to 9 are forward gears, 10 is Reverse on this van (opendbc lists 13). Shaft speed divided by road speed matches the 9-speed gear ratios in every forward gear; 10 seen only in Reverse.";
 CM_ SG_ 419 FORWARD_DRIVING_MODE "BEST GUESS. Changes on this van. Name and scale from opendbc, not checked by us.";
 CM_ SG_ 419 GEAR_SHIFTER "PROVEN. Selected position: 1 P, 2 R, 3 N, 4 D, 10 S (Sport). Parked test at noted times: P R N D S D N R P, two full passes.";
+CM_ SG_ 419 GEAR_ENGAGED "PROVEN. Gear engaged now. Same codes as TRANS_TARGET_GEAR, which changes first in a shift. Same as TRANS_TARGET_GEAR whenever no shift is under way.";
+CM_ SG_ 419 GEAR_SHIFT_STATE "PROVEN. Same as GEAR_ENGAGED when settled. 11 while a shift is under way. Same as GEAR_ENGAGED whenever no shift is under way.";
 CM_ SG_ 420 USER_BRAKE "PROVEN. How hard the driver is braking. Runs from about 0 to 5 in normal driving. Tracks measured deceleration, r 0.94.";
 CM_ SG_ 420 COMPUTER_BRAKING "PROVEN. 1 while the van is braking for cruise or collision avoidance. openpilot reads or sends this on the van every day and the van behaves as expected.";
 CM_ SG_ 420 ESP_DISABLED "PROVEN. Stability control (VSA) is switched off with its button. Second parked test at noted times: 6 of 6 changes.";
-CM_ SG_ 420 BRAKE_HOLD_ACTIVE "BEST GUESS. Changes on this van. Name and scale from opendbc, not checked by us.";
+CM_ SG_ 420 BRAKE_HOLD_ACTIVE "NOT TESTED. On only for the first 2 seconds after start-up, like a lamp check. It did not show in a brake hold test. Name from opendbc.";
 CM_ SG_ 420 BRAKE_HOLD_ENABLED "PROVEN. Brake hold is switched on with its button. Parked test at noted times: 6 of 6 changes.";
 CM_ SG_ 420 BRAKE_HOLD_RELATED "NOT TESTED. Never changed, including in a brake hold test. Name and scale from opendbc.";
+CM_ SG_ 420 TRACTION_CONTROL_ACTIVE "BEST GUESS. Traction or stability control is working. Two events in one drive, with the front right wheel turning much faster than the others.";
+CM_ SG_ 420 VSA_LAMP "BEST GUESS. Flashing stability control lamp. Two events in one drive, with the front right wheel turning much faster than the others.";
 CM_ SG_ 427 CONFIG_VALID "NOT TESTED. Never changed in our drives. Name and scale from opendbc.";
 CM_ SG_ 427 MOTOR_TORQUE "BEST GUESS. Changes on this van. Name and scale from opendbc, not checked by us.";
 CM_ SG_ 427 OUTPUT_DISABLED "BEST GUESS. Changes on this van. Name and scale from opendbc, not checked by us.";
-CM_ SG_ 432 CONTROLLED_STANDSTILL "BEST GUESS. Changes on this van. Name and scale from opendbc, not checked by us.";
+CM_ SG_ 432 COMPUTER_BRAKING_2 "PROVEN. Copy of COMPUTER_BRAKING in 0x1A4. opendbc calls it CONTROLLED_STANDSTILL. Same as 0x1A4 COMPUTER_BRAKING at least 99.9% of the time.";
 CM_ SG_ 432 WHEELS_MOVING "PROVEN. 1 while the van is rolling. Agrees with vehicle speed above zero 98% of the time or better, 5 drives.";
 CM_ SG_ 432 BRAKE_ERROR_1 "NOT TESTED. Never changed in our drives. Name and scale from opendbc.";
 CM_ SG_ 432 BRAKE_ERROR_2 "NOT TESTED. Never changed in our drives. Name and scale from opendbc.";
@@ -596,13 +632,14 @@ CM_ SG_ 597 WHEEL_SPEED_RL "BEST GUESS. Changes on this van. Name and scale from
 CM_ SG_ 597 WHEEL_SPEED_RR "BEST GUESS. Changes on this van. Name and scale from opendbc, not checked by us.";
 CM_ SG_ 662 CRUISE_BUTTONS "PROVEN. Cruise buttons: 1 main, 2 cancel, 3 set/decel, 4 resume/accel. openpilot reads or sends this on the van every day. The main button also matched 5 of 5 presses in a parked test.";
 CM_ SG_ 662 CRUISE_SETTING "PROVEN. 3 while the distance button is held; 1 is the LKAS button (not tested by us). 16 distance presses in one drive, each followed by a change in 0x30C HUD_DISTANCE.";
-CM_ SG_ 773 SEATBELT_DRIVER_LAMP "BEST GUESS. Changes on this van. Name and scale from opendbc, not checked by us.";
+CM_ SG_ 773 SEATBELT_DRIVER_LAMP "PROVEN. Driver belt warning lamp. openpilot relies on it on this van. 0x405 repeats it together with the passenger lamp, 14 drives.";
 CM_ SG_ 773 PASS_AIRBAG_ON "BEST GUESS. Changes on this van. Name and scale from opendbc, not checked by us.";
 CM_ SG_ 773 PASS_AIRBAG_OFF "BEST GUESS. Changes on this van. Name and scale from opendbc, not checked by us.";
 CM_ SG_ 773 SEATBELT_DRIVER_LATCHED "PROVEN. Driver belt is buckled. Parked test at noted times: 8 changes.";
 CM_ SG_ 773 SEATBELT_DRIVER_UNLATCHED "PROVEN. Driver belt is not buckled. Parked test at noted times: 8 changes.";
 CM_ SG_ 773 SEATBELT_PASS_LATCHED "BEST GUESS. Changes on this van. Name and scale from opendbc, not checked by us.";
 CM_ SG_ 773 SEATBELT_PASS_UNLATCHED "BEST GUESS. Changes on this van. Name and scale from opendbc, not checked by us.";
+CM_ SG_ 773 SEATBELT_PASS_LAMP "BEST GUESS. Front passenger belt warning lamp. On when that seat is taken and its belt is not buckled. Seen only with the passenger airbag on and the belt unbuckled. 0x405 repeats it.";
 CM_ SG_ 777 CAR_SPEED "PROVEN. Vehicle speed, slightly high like a speedometer. GPS speed is 0.993 times this above 70 km/h (2 drives).";
 CM_ SG_ 777 ROUGH_CAR_SPEED "PROVEN. Vehicle speed in whole mph. Matches the other speed signals.";
 CM_ SG_ 777 ROUGH_CAR_SPEED_2 "PROVEN. Second copy of speed in whole mph. Matches the other speed signals.";
@@ -633,6 +670,7 @@ CM_ SG_ 804 COOLANT_TEMP "PROVEN. Coolant temperature. opendbc calls it HUD_SPEE
 CM_ SG_ 804 INTAKE_AIR_TEMP "PROVEN. Intake air temperature. opendbc calls it HUD_SPEED_MPH, but it does not follow speed. Scan tool intake reading: the same in 25 of 27 replies, 1 degree C off in the other 2, all near 41 C. Cold starts support the low end.";
 CM_ SG_ 804 FUEL_CONSUMED "PROVEN. Fuel used, 0.1 mL per count, wraps at 65536. Add up the steps. 44.3 L over a full tank-to-tank leg against 46.3 L at the pump.";
 CM_ SG_ 804 CRUISE_SPEED_PCM "PROVEN. Set speed held by the engine computer, in km/h. 0 when none is stored. Steps one mph at a time with the buttons.";
+CM_ SG_ 804 ECO_FLAG "BEST GUESS. Possibly the green ECO light. Cylinder shut-off is the other candidate. Rises in light steady driving. Meaning inferred, not compared with the dash.";
 CM_ SG_ 806 FUEL_LEVEL_RAW "PROVEN. Fuel level, and higher means emptier. Full pins at 22, half is about 130, empty about 200. Sloshes by 20 either way, so take a one minute median. Gallons used is roughly 0.122 x (raw - 53). Two fill-ups at the pump and several gauge readings. Good to about 1 gallon. A scan tool said 43.5% full at raw 135.";
 CM_ SG_ 806 CMBS_BUTTON "PROVEN. 3 while the collision braking (CMBS) button is held. Hold about 2 s to switch it. Parked test at noted times: 7 presses.";
 CM_ SG_ 806 REVERSE_LIGHT "PROVEN. 1 in Reverse. Agrees with the shifter position 99.9% of the time, 5 drives.";
@@ -649,7 +687,7 @@ CM_ SG_ 821 TIRE_PRESSURE_FR "PROVEN. Front right (passenger side), 2 kPa per co
 CM_ SG_ 821 TIRE_PRESSURE_FL "PROVEN. Front left (driver side), 2 kPa per count. Rose from 30.5 to 35 psi while that tire was pumped up; pump and dash both read 30 before.";
 CM_ SG_ 821 TIRE_PRESSURE_RR "PROVEN. Rear right (passenger side), 2 kPa per count. The only one left after the other three were pumped up one at a time. OBDb lists the tire unit's own answers in the same order.";
 CM_ SG_ 821 TIRE_PRESSURE_RL "PROVEN. Rear left (driver side), 2 kPa per count. Rose from 31 to 34.5 psi while that tire was pumped up; pump and dash both read 31 before.";
-CM_ SG_ 825 AC_PRESSURE_RAW "BEST GUESS. Probably A/C refrigerant pressure. Units not known. Climbs after the A/C comes on and falls after it goes off, in both parked tests.";
+CM_ SG_ 825 AC_PRESSURE_RAW "BEST GUESS. Probably A/C refrigerant pressure. Units not known. Climbs after the A/C comes on and falls after it goes off, in both parked tests. The low 4 bits roll over in step with the high byte.";
 CM_ SG_ 829 CAM_TEMP_HIGH "NOT TESTED. Never changed in our drives. Name and scale from opendbc.";
 CM_ SG_ 829 LKAS_STATE_CHANGE "PROVEN. Set during every lane departure warning. 36 warnings in one drive.";
 CM_ SG_ 829 LKAS_READY "NOT TESTED. Never changed in our drives. Name and scale from opendbc.";
@@ -676,13 +714,14 @@ CM_ SG_ 862 SPEED_LIMIT_SIGN "NOT TESTED. Always 0 in 17 hours of messages read 
 CM_ SG_ 862 ROAD_SIGN "NOT TESTED. Always 0 in 17 hours of messages read straight from the camera. Other Hondas put speed limit and stop signs here.";
 CM_ SG_ 862 AUTO_HIGHBEAMS_ACTIVE "NOT TESTED. Never changed in our drives. Name and scale from opendbc.";
 CM_ SG_ 862 HIGHBEAMS_ON "NOT TESTED. Never changed in our drives. Name and scale from opendbc.";
-CM_ SG_ 871 BATTERY_VOLTAGE "BEST GUESS. Battery voltage. The only little-endian signal in this map. Reads 0.29 V above the comma device supply voltage and moves with it, r 0.87; dips to 10.7 V. A scan tool read 0.03 V lower (engine) and 0.12 V lower (transmission).";
-CM_ SG_ 881 AC_COMPRESSOR_LOAD "PROVEN. 0 when the A/C compressor is off, about 84 to 92 when it is running. Units not known. Parked tests at noted times: 14 of 14 changes, and engine load rises with it at idle.";
+CM_ SG_ 871 BATTERY_VOLTAGE "PROVEN. Battery voltage. This message is little-endian, unlike the rest. A scan tool read within 0.03 V (engine) and 0.12 V (transmission). Dips to between 9.75 and 10.95 V at each engine start.";
+CM_ SG_ 871 BATTERY_CURRENT "BEST GUESS. Battery current. Negative means the battery is being drained. Little-endian. Scale and zero point are inferred. About -245 to -297 while the starter turns, -12 to -33 with the engine off, 0 to 6 with it running.";
+CM_ SG_ 881 AC_COMPRESSOR_LOAD "PROVEN. 0 when the A/C compressor is off, about 340 to 370 when it is running. Units not known. Parked tests at noted times: 14 of 14 changes, and engine load rises with it at idle. The two extra low bits roll over in step with the high byte.";
 CM_ SG_ 882 LOW_SPEED "BEST GUESS. On at low speed. Typically turns on slowing through about 32 km/h and off again near 60 km/h. 21 changes over 2 drives.";
 CM_ SG_ 882 AC_REQUEST "PROVEN. A/C is asked for. The compressor itself shows in 0x371. The same bit is repeated in 0x1CF. Parked tests at noted times: climate system on and off, 9 of 9 changes; A/C button by itself, 5 of 5.";
 CM_ SG_ 882 HOOD_OPEN "PROVEN. Hood is open. Parked test at noted times: 3 openings and 3 closings.";
 CM_ SG_ 884 OUTSIDE_TEMP "PROVEN. Outside temperature from the sensor. Reads -40 for a moment at start-up. It reads high when parked with the engine warm, while the dash holds a steadier number. Two dash readings while driving, both within 1 degree F. Parked and idling it read 57 F with 50 F on the dash.";
-CM_ SG_ 884 DASHBOARD_ALERT "BEST GUESS. Code for the message on the dash. 189 is a lane departure warning, 222 is hood open. 139 showed when the parking brake was released without a foot on the brake. 113 and 187 were also seen, meaning unknown. 189 in the lane departure warnings checked; 222 in all 3 hood openings; 139 once.";
+CM_ SG_ 884 DASHBOARD_ALERT "BEST GUESS. Code for the message on the dash. 113 is low tire pressure, 189 is a lane departure warning, 222 is hood open, 7 is probably low fuel. 139 showed when the parking brake was released without a foot on the brake. 81, 185 and 187 were also seen, meaning unknown. 113 in all 7 tire warnings; 189 in the lane departure warnings checked; 222 in all 3 hood openings; 139 and 7 once each.";
 CM_ SG_ 884 HIGH_BEAM_HOLD "PROVEN. High beam lever pushed on. Parked test at noted times: 4 of 4 changes.";
 CM_ SG_ 884 AUTO_HEADLIGHTS "PROVEN. Light switch is at Auto. Parked test at noted times: every switch position.";
 CM_ SG_ 884 HIGH_BEAM_FLASH "PROVEN. High beam lever pulled to flash. Parked test at noted times: 3 of 3 flashes.";
@@ -697,7 +736,14 @@ CM_ SG_ 891 REAR_DEFROST "PROVEN. Rear defrost is on. The same bit is repeated i
 CM_ SG_ 891 DAYTIME_LIGHTS "BEST GUESS. Probably the daytime running lights. One parked test of the light switch.";
 CM_ SG_ 892 CRUISE_SPEED_OFFSET "BEST GUESS. Changes on this van. Name and scale from opendbc, not checked by us.";
 CM_ SG_ 892 ECON_ON_2 "BEST GUESS. Follows ECON in 0x221. 6 of 6 changes in a parked test, but the same bit also changed in drives with ECON off.";
+CM_ SG_ 892 GEAR_FROM_TOP "PROVEN. 9 minus the gear, for gears 2 to 9. 127 in 1st, Park and Reverse. Matches the gear in 0x1A3 at least 99.4% of the time.";
+CM_ SG_ 892 ACCEL_FROM_SPEED "BEST GUESS. Probably acceleration worked out from vehicle speed, about 55 counts per m/s2. Rises and falls with the rate of change of speed. Bytes 0 and 2 are the same 96% of the time or better.";
+CM_ SG_ 892 ACCEL_FROM_SPEED_2 "BEST GUESS. Probably acceleration worked out from vehicle speed, about 55 counts per m/s2. Rises and falls with the rate of change of speed. Bytes 0 and 2 are the same 96% of the time or better.";
 CM_ SG_ 905 COOLANT_TEMP "PROVEN. Second copy of coolant temperature. Matches 0x324, r 1.000, which matches a scan tool.";
+CM_ SG_ 905 ENGINE_LOAD "BEST GUESS. Probably calculated engine load, the scan tool value 04. Follows engine torque, r 0.93 to 0.98.";
+CM_ SG_ 905 THROTTLE_PLATE "BEST GUESS. Probably how far the throttle plate is open, the scan tool value 11. It never reads zero, since a closed plate sits near 14%. The idle value matches the scan tool with the van parked. Moves with THROTTLE_OPENING in 0x17C, r 0.997 or better.";
+CM_ SG_ 905 TRIP_COUNTED "PROVEN. This drive is now long enough to count in the emissions self-test records. Set at the later of 600 s of running and 300 s at 25 mph or more, 8 drives.";
+CM_ SG_ 905 TRIP_COUNTED_2 "PROVEN. Changes together with TRIP_COUNTED. Set at the later of 600 s of running and 300 s at 25 mph or more, 8 drives.";
 CM_ SG_ 923 REMOTE_START "BEST GUESS. Possibly remote start. On for the first 50 s of the one remote start recorded, never on in 17 other drives.";
 CM_ SG_ 927 APPLY_BRAKES_FOR_CANC "NOT TESTED. Never changed in our drives. Name and scale from opendbc.";
 CM_ SG_ 927 RESUME_INSTRUCTION "NOT TESTED. Never changed in our drives. Name and scale from opendbc.";
@@ -706,7 +752,7 @@ CM_ SG_ 927 LEAD_SPEED "NOT TESTED. Never changed in our drives. Name and scale 
 CM_ SG_ 927 LEAD_DISTANCE "NOT TESTED. Never changed in our drives. Name and scale from opendbc.";
 CM_ SG_ 929 WIPER_INTERVAL "PROVEN. Interval dial on the front wiper stalk. The steps read 64, 73, 85, 98, 112, 125 and 127. Which end is slowest is not known. Dial turned through its steps in both directions.";
 CM_ SG_ 1029 LOW_FUEL_LIGHT "BEST GUESS. Low fuel light. Came on in the same minute as the dash light and was off after the fill-up. One event.";
-CM_ SG_ 1029 IN_PARK "BEST GUESS. Mostly follows the shifter being in Park. r 0.91 with Park over 9 drives.";
+CM_ SG_ 1029 SEATBELT_LAMP "PROVEN. Front seat belt warning lamp, driver or passenger. An earlier version of this map called it IN_PARK, which was wrong. Same as SEATBELT_DRIVER_LAMP or SEATBELT_PASS_LAMP in 0x305 at least 99.5% of the time, 14 drives.";
 CM_ SG_ 1029 DOOR_OPEN_RL "PROVEN. Driver-side sliding door. Doors opened one at a time in a known order.";
 CM_ SG_ 1029 DOOR_OPEN_FR "PROVEN. Front passenger door. Doors opened one at a time in a known order.";
 CM_ SG_ 1029 DOOR_OPEN_FL "PROVEN. Driver door. Doors opened one at a time in a known order.";
@@ -714,13 +760,19 @@ CM_ SG_ 1029 TRUNK_OPEN "PROVEN. Tailgate. Doors opened one at a time in a known
 CM_ SG_ 1029 DOOR_OPEN_RR "PROVEN. Passenger-side sliding door. Doors opened one at a time in a known order.";
 CM_ SG_ 1029 PARKING_BRAKE_SET "PROVEN. Parking brake is set. Parked test at noted times: 4 sets and 4 releases.";
 CM_ SG_ 1029 VSA_OFF "PROVEN. Stability control (VSA) is switched off. Same as 0x1A4 ESP_DISABLED. Second parked test at noted times: 6 of 6 changes.";
+CM_ SG_ 1029 TPMS_WARNING_2 "PROVEN. Low tire pressure warning. Same as TPMS_WARNING in 0x333 at least 99.6% of the time.";
+CM_ SG_ 1029 VSA_LAMP_2 "BEST GUESS. Copy of VSA_LAMP in 0x1A4. Two events in one drive, with the front right wheel turning much faster than the others.";
+CM_ SG_ 1029 MASTER_WARNING "BEST GUESS. Probably the general warning light. On with a tire warning, an open door or low fuel. Fits those three cases in the drives.";
 CM_ SG_ 1036 VIN_PAGE "PROVEN. Page number. Pages 0x41, 0x42 and 0x43 spell out the VIN as text in bytes 1 to 7. See the privacy note in the README. The text passes the VIN check digit test.";
 CM_ SG_ 1064 ODOMETER_COUNTER "PROVEN. Distance counter, 1 km per count. Offset from the odometer. 485 counts over a drive measured at 484 km.";
 CM_ SG_ 1108 OIL_LIFE "PROVEN. Oil life percent from the Maintenance Minder. Jumped to 100 when the minder was reset after an oil change, then counted down.";
-CM_ SG_ 1108 SERVICE_COUNTDOWN "BEST GUESS. Counts down slowly and jumped up at the same minder reset. Meaning unknown. One reset.";
+CM_ SG_ 1108 OIL_LIFE_DISTANCE "BEST GUESS. Distance left in the oil life count. 100% is 16,093 km, which is 10,000 miles. Moves in steps of about 16 km. An earlier version of this map had the wrong bytes. Equals OIL_LIFE times 16,093 km within rounding, from 100% to 79% and at 10%.";
+CM_ SG_ 1125 ECO_LEVEL "BEST GUESS. Possibly how economical the driving is, for the green ECO light. Cylinder shut-off is the other candidate. Rises in light steady driving. Meaning inferred, not compared with the dash.";
 CM_ SG_ 1296 REAR_DEFROST "PROVEN. Rear defrost is on. The same bit is repeated in 0x37B. Parked test at noted times: 4 of 4 changes.";
+CM_ SG_ 1296 OUTSIDE_TEMP_F "PROVEN. Outside temperature in Fahrenheit. Within about 4 F of the sensor value in 0x374 over 14 drives.";
 CM_ SG_ 1302 ODOMETER "PROVEN. Odometer in km. Reads about 0.04% above the dash on this van. 485 counts over a drive measured at 484 km.";
 CM_ SG_ 1302 CMBS_OFF "PROVEN. Collision braking (CMBS) is switched off. Parked test at noted times: 6 of 6 changes.";
+CM_ SG_ 1668 TPMS_WARNING_3 "PROVEN. Low tire pressure warning. Three other bits in byte 0 switch with it. Same as TPMS_WARNING in 0x333 at least 99.6% of the time.";
 
 VAL_ 399 STEER_STATUS 0 "normal" 1 "driver_steering" 2 "no_torque_alert_1" 3 "low_speed_lockout" 4 "no_torque_alert_2" 5 "fault_1" 6 "tmp_fault" 7 "permanent_fault" ;
 VAL_ 419 GEAR_SHIFTER 1 "P" 2 "R" 3 "N" 4 "D" 10 "S" ;
@@ -737,8 +789,9 @@ VAL_ 780 HUD_DISTANCE 0 "4 bars" 1 "1 bar" 2 "2 bars (not confirmed)" 3 "3 bars 
 VAL_ 780 HUD_LEAD 0 "cruise not on" 1 "no car ahead" 2 "car ahead" ;
 VAL_ 806 CMBS_BUTTON 0 "released" 3 "pressed" ;
 VAL_ 829 BEEP 0 "no_beep" 1 "repeated_beep" 2 "triple_beep" 3 "single_beep" 4 "double_beep" 5 "solid_beep" ;
-VAL_ 884 DASHBOARD_ALERT 0 "none" 51 "acc_problem" 55 "cmbs_problem" 75 "key_not_detected" 79 "fasten_seatbelt" 111 "lkas_problem" 131 "brake_system_problem" 132 "brake_hold_problem" 161 "door_open" 189 "lane_departure" 139 "press brake to release parking brake (seen once)" 222 "hood_open" ;
+VAL_ 884 DASHBOARD_ALERT 0 "none" 51 "acc_problem" 55 "cmbs_problem" 75 "key_not_detected" 79 "fasten_seatbelt" 111 "lkas_problem" 131 "brake_system_problem" 132 "brake_hold_problem" 161 "door_open" 189 "lane_departure" 139 "press brake to release parking brake (seen once)" 222 "hood_open" 113 "low tire pressure" 7 "low fuel (seen once)" ;
 VAL_ 884 WIPER_SWITCH 0 "off" 1 "intermittent" 2 "low" 3 "high or mist" ;
 VAL_ 927 ACC_ALERTS 1 "no_vehicle_ahead" 2 "too_close" 3 "too_steep_uphill" 4 "too_steep_downhill" 5 "seatbelt" 6 "gear_no_d" 7 "p_brake_applied" 8 "speed_too_high" 9 "speed_too_low" 10 "b_pedal_applied" 29 "esp_active_acc_canceled" ;
 VAL_ 927 LEAD_DISTANCE 254 "no lead" ;
 VAL_ 927 LEAD_SPEED 510 "no lead" ;
+VAL_ 419 GEAR_SHIFT_STATE 11 "shifting" ;

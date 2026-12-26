@@ -83,6 +83,8 @@ id,signal,value,meaning
 0x374,DASHBOARD_ALERT,189,lane_departure
 0x374,DASHBOARD_ALERT,139,press brake to release parking brake (seen once)
 0x374,DASHBOARD_ALERT,222,hood_open
+0x374,DASHBOARD_ALERT,113,low tire pressure
+0x374,DASHBOARD_ALERT,7,low fuel (seen once)
 0x374,WIPER_SWITCH,0,off
 0x374,WIPER_SWITCH,1,intermittent
 0x374,WIPER_SWITCH,2,low
@@ -100,3 +102,4 @@ id,signal,value,meaning
 0x39F,ACC_ALERTS,29,esp_active_acc_canceled
 0x39F,LEAD_DISTANCE,254,no lead
 0x39F,LEAD_SPEED,510,no lead
+0x1A3,GEAR_SHIFT_STATE,11,shifting
