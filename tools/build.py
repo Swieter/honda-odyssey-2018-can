@@ -58,11 +58,11 @@ def quoted(text):
   return text.replace("\\", "/").replace('"', "'")
 
 
-def sg(name, start, length, order, signed, scale, offset, unit):
+def sg(name, start, length, order, signed, scale, offset, unit, page=""):
   top = 2 ** int(length)
   lo, hi = (-top // 2, top // 2 - 1) if signed == "1" else (0, top - 1)
   ends = sorted(v * float(scale) + float(offset) for v in (lo, hi))
-  return (f' SG_ {name} : {start}|{length}@{0 if order == "big" else 1}{"-" if signed == "1" else "+"} '
+  return (f' SG_ {name}{page and " " + page} : {start}|{length}@{0 if order == "big" else 1}{"-" if signed == "1" else "+"} '
           f'({scale},{offset}) [{ends[0]:.10g}|{ends[1]:.10g}] "{unit}" XXX')
 
 
@@ -73,8 +73,10 @@ def build_powertrain(messages, signals, values):
   for m in messages:
     num, size = int(m["id"], 16), int(m["bytes"])
     out.append(f'BO_ {num} {m["message"]}: {size} XXX')
+    paged = any(s["page"] for s in signals[m["id"]])
     for s in signals[m["id"]]:
-      out.append(sg(s["signal"], s["start_bit"], s["length"], s["byte_order"], s["signed"], s["scale"], s["offset"], s["unit"]))
+      page = f'm{int(s["page"], 16)}' if s["page"] else "M" if paged and s["signal"] == "PAGE" else ""
+      out.append(sg(s["signal"], s["start_bit"], s["length"], s["byte_order"], s["signed"], s["scale"], s["offset"], s["unit"], page))
       text = f'{LABEL[s["status"]].upper()}. {s["what"]} {s["evidence"]}.'.replace("  ", " ")
       comments.append(f'CM_ SG_ {num} {s["signal"]} "{quoted(text)}";')
     if m["counter"] == "yes":
@@ -119,7 +121,8 @@ def build_messages_md(messages, signals):
          "Everything here is broadcast: the van sends it all the time, and a device that only listens can read it. "
          "Values the van gives only when something asks are in [obd.md](obd.md).", "",
          f"{len(messages)} message ids. Bytes and bits count from 0; bit 7 is the highest bit in a byte. "
-         "\"Unlabeled bits\" are bits that changed in our drives and that nobody has explained yet.", "",
+         "\"Unlabeled bits\" are bits that changed in our drives and that nobody has explained yet. "
+         "\"Page\" means the signal is there only when byte 0 holds that number.", "",
          "## Overview", "",
          "| Id | Name | Bytes | Per second | Likely sender | Best signal in it | Unlabeled bits |", "|---|---|---|---|---|---|---|"]
   for m in messages:
@@ -143,7 +146,7 @@ def build_messages_md(messages, signals):
     for s in signals[m["id"]]:
       scale = "" if (s["scale"], s["offset"]) == ("1", "0") else f'x {s["scale"]}' + ("" if float(s["offset"]) == 0 else f' {"+" if float(s["offset"]) > 0 else "-"} {s["offset"].lstrip("-")}')
       scale = f'{scale} {s["unit"]}'.strip()
-      kind = " signed" if s["signed"] == "1" else ""
+      kind = (" signed" if s["signed"] == "1" else "") + (f', page {s["page"]}' if s["page"] else "")
       out.append(f'| {s["signal"]} | {where(s)}{kind} | {scale} | {LABEL[s["status"]]} | {s["what"]} | {s["evidence"]} |')
     out.append("")
   return "\n".join(out)

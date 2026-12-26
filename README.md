@@ -48,15 +48,15 @@ The labels and counts here cover broadcast data only.
 
 | Label | Meaning | Signals |
 |---|---|---|
-| Proven | Checked on this van against something independent: GPS, a gyro, the fuel pump, a scan tool, button presses at known times, the dash display. Also used where openpilot relies on the signal to drive this van every day; 11 of them rest on that alone. | 149 |
-| Best guess | It fits what we saw, but nobody has checked it properly. Includes signals from opendbc that change on this van and that we did not test ourselves. | 53 |
+| Proven | Checked on this van against something independent: GPS, a gyro, the fuel pump, a scan tool, button presses at known times, the dash display. Also used where openpilot relies on the signal to drive this van every day; 11 of them rest on that alone. | 155 |
+| Best guess | It fits what we saw, but nobody has checked it properly. Includes signals from opendbc that change on this van and that we did not test ourselves. | 59 |
 | Not tested | Copied from opendbc. It never changed in our drives, or only in the start-up lamp check, so we cannot say whether it works on this van. | 32 |
 
-Of the 78 message ids on the main bus, 52 have at least one signal here and 26 are still unknown. 17 ids never changed at all apart from their counter and checksum.
+Of the 78 message ids on the main bus, 53 have at least one signal here and 25 are still unknown. 17 ids never changed at all apart from their counter and checksum.
 
-Counting bits instead of messages: about 1,270 data bits on the main bus changed at least once in the recordings. About 62% are proven, 14% are best guesses and 24% are unexplained. [`docs/leads.md`](docs/leads.md) lists the open ones, our best idea for each, and how to test it.
+Counting bits instead of messages: about 1,270 data bits on the main bus changed at least once in the recordings. About 64% are proven, 16% are best guesses and 20% are unexplained. [`docs/leads.md`](docs/leads.md) lists the open ones, our best idea for each, and how to test it.
 
-Of the 26 unknown messages, 16 have never changed apart from their counter and checksum, so there is nothing in them to decode yet.
+Of the 25 unknown messages, 16 have never changed apart from their counter and checksum, so there is nothing in them to decode yet.
 
 ## The useful ones
 
@@ -89,6 +89,8 @@ Everything in this table is broadcast.
 | Oil life | 0x454 | byte 0, percent | |
 | Battery voltage | 0x367 | bytes 3-4, low byte first, x 0.001 V | Low 14 bits |
 | Battery current | 0x367 | bytes 0-2, low byte first, x 0.001 - 2000 A | Negative is draining |
+| Battery charge in and out | 0x440, page 0x32 | bytes 3-4 and 5-6, low byte first, / 1024 Ah | Running totals. Only when byte 0 is 0x32 |
+| Road slope | 0x324 | byte 5, signed, about 7 counts per 1% | Uphill is positive, 0 when stopped |
 | Wheel turning, each wheel | 0x19B | bytes 0-3 | Front left, front right, rear left, rear right |
 | Set speed | 0x324 | byte 4, km/h | |
 | Following distance, car ahead | 0x30C | byte 5, top 4 bits | |
@@ -146,8 +148,8 @@ This map is for reading. Several of these messages steer, brake or control engin
 
 ## How the bus works
 
-- Messages end with a 4-bit checksum in the low half of the last byte and a 2-bit counter just above it. The two exceptions are 0x255, which has neither, and 0x1D0, which has the checksum but no counter. `honda_checksum` in [`tools/decode.py`](tools/decode.py) shows the sum.
-- Values are big-endian (high byte first). 0x367, with battery voltage and current, is the one exception.
+- Messages end with a 4-bit checksum in the low half of the last byte and a 2-bit counter just above it. The two exceptions are 0x255, which has its own 8-bit counter in byte 6 and a last byte that makes all 8 bytes add up to a multiple of 256, and 0x1D0, which has the checksum but no counter. `honda_checksum` in [`tools/decode.py`](tools/decode.py) shows the sum.
+- Values are big-endian (high byte first). The exceptions are the two battery messages, 0x367 (voltage and current) and 0x440 (charge and temperature).
 - We tapped the bus at the front camera with comma's harness. A scan tool plugged into the OBD port shows up here too: its requests are 0x18DB33F1, 0x18DA10F1 and 0x18DA1EF1, and the engine and transmission answer on 0x18DAF110 and 0x18DAF11E. We did not check whether the everyday messages are visible at the OBD port.
 - The camera unit sends 0x0E4, 0x1FA, 0x30C, 0x33D, 0x35E, 0x39F, 0x640 and 0x641. We know this because they disappear from the car side when comma's relay disconnects the camera. The other senders in the tables are guesses.
 

@@ -83,6 +83,8 @@ def main():
     for s in signals[address]:
       if (args.status and s["status"] != args.status) or max(b for b, _ in s["bits"]) >= len(data):
         continue
+      if s["page"] and int(s["page"], 16) != data[0]:
+        continue
       value = decode(s, data)
       if args.only:
         if args.only.upper() in s["signal"]:

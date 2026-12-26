@@ -34,10 +34,11 @@ class TestMap(unittest.TestCase):
       reserved = {(last, b) for b in (range(6) if m["counter"] == "yes" else range(4) if m["checksum"] == "yes" else ())}
       for s in signals:
         for bit in build.signal_bits(s):
+          taken = used.get((s["page"], bit)) or used.get(("", bit))
           self.assertLess(bit[0], int(m["bytes"]), f'{ident} {s["signal"]}')
           self.assertNotIn(bit, reserved, f'{ident} {s["signal"]} overlaps the counter or checksum')
-          self.assertNotIn(bit, used, f'{ident} {s["signal"]} overlaps {used.get(bit)}')
-          used[bit] = s["signal"]
+          self.assertIsNone(taken, f'{ident} {s["signal"]} overlaps {taken}')
+          used[s["page"], bit] = s["signal"]
 
   def test_every_signal_has_a_status_and_evidence(self):
     for ident, signals in self.signals.items():
@@ -51,6 +52,7 @@ class TestMap(unittest.TestCase):
     self.assertAlmostEqual(decode.decode(by_name[0x94, "YAW_RATE"], d), 512 * 0.2437 - 124.6, places=4)
     self.assertEqual(decode.decode(by_name[0x17C, "ENGINE_RPM"], bytes.fromhex("000002CC00000000")), 716)
     self.assertEqual(decode.decode(by_name[0x13C, "ENGINE_TORQUE"], bytes.fromhex("FFFF000000000000")), -1)
+    self.assertEqual(decode.decode(by_name[0x440, "CHARGE_IN"], bytes.fromhex("3200000004000000")), 1)
     self.assertEqual(decode.decode(by_name[0x367, "BATTERY_VOLTAGE"], bytes.fromhex("000000D430000000")), 12.5)
 
   def test_checksum(self):
@@ -74,7 +76,9 @@ class TestMap(unittest.TestCase):
         m = decode.LINE.match(line)
         address, data = int(m[3], 16), bytes.fromhex(m[4])
         ids.add(address)
-        if m[2] == "can0" and address != 0x255:
+        if m[2] == "can0" and address == 0x255:
+          bad += sum(data) % 256 != 0
+        elif m[2] == "can0":
           bad += decode.honda_checksum(address, data) != data[-1] & 0xF
     self.assertEqual(bad, 0)
     self.assertFalse(ids & {0x40C, 0x516, 0x428}, "the example must not contain the VIN or odometer")

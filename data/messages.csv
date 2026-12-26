@@ -17,18 +17,18 @@ bus,id,message,bytes,hz,likely_sender,sender_status,counter,checksum,best_status
 0,0x1CF,AC_1,8,50,,,yes,yes,proven,yes,008000000000003f,0,
 0,0x1D0,WHEEL_SPEEDS,8,50,brake and stability unit,guess,no,yes,proven,yes,7ffefffdfffbffff,0,
 0,0x1DC,ENGINE_DATA_2,4,50,engine computer,guess,yes,yes,proven,yes,401fff3f,1,
-0,0x1EA,VEHICLE_DYNAMICS,8,50,brake and stability unit,guess,yes,yes,proven,yes,ffffffff0000003f,16,
+0,0x1EA,VEHICLE_DYNAMICS,8,50,brake and stability unit,guess,yes,yes,proven,yes,ffffffff0000003f,0,
 0,0x1FA,BRAKE_COMMAND,8,50,camera unit,proven,yes,yes,proven,yes,7fd1f1a083eb003f,4,
 0,0x21E,UNKNOWN_21E,7,25,,,yes,yes,unknown,yes,00000000020037,1,Changes only around start-up.
 0,0x221,ECON_STATUS,6,25,gauge cluster,guess,yes,yes,proven,yes,00fe80004037,7,
-0,0x255,ROUGH_WHEEL_SPEED,8,25,brake and stability unit,guess,no,no,guess,yes,ffffffff0000ffff,16,
+0,0x255,ROUGH_WHEEL_SPEED,8,25,brake and stability unit,guess,no,no,proven,yes,ffffffff0000ffff,0,Has its own 8-bit counter and checksum instead of the usual Honda ones.
 0,0x296,SCM_BUTTONS,4,25,gauge cluster,guess,yes,yes,proven,yes,ec00003f,0,
 0,0x305,SEATBELT_STATUS,7,10,body computer,guess,yes,yes,proven,yes,c0fc000000003f,0,
 0,0x309,CAR_SPEED,8,10,gauge cluster,guess,yes,yes,proven,yes,3fff7f7f3ffcc03f,0,
 0,0x30C,ACC_HUD,8,10,camera unit,proven,yes,yes,proven,yes,3ffffeff59f011ff,1,
 0,0x31B,BRAKE_HOLD,8,10,,,yes,yes,proven,yes,000000804000003f,0,
 0,0x320,UNKNOWN_320,8,10,engine computer,guess,yes,yes,unknown,no,0000000000000033,0,
-0,0x324,CRUISE,8,10,engine computer,guess,yes,yes,proven,yes,7f7fffffffff9abf,12,
+0,0x324,CRUISE,8,10,engine computer,guess,yes,yes,proven,yes,7f7fffffffff9abf,4,
 0,0x326,SCM_FEEDBACK,8,10,gauge cluster,guess,yes,yes,proven,yes,00ff6ebc0000003f,0,
 0,0x328,UNKNOWN_328,8,10,engine computer,guess,yes,yes,unknown,yes,0000000000c0403f,3,
 0,0x331,CLIMATE_1,4,10,gauge and switch group,guess,yes,yes,guess,yes,ff00003f,0,
@@ -59,7 +59,7 @@ bus,id,message,bytes,hz,likely_sender,sender_status,counter,checksum,best_status
 0,0x40C,VIN,8,3.3,engine computer,guess,yes,yes,proven,yes,3fffffffffffff3f,48,
 0,0x41C,UNKNOWN_41C,8,3.3,,,yes,yes,unknown,no,0000000000000033,0,
 0,0x428,ODOMETER_2,7,3.3,gauge cluster,guess,yes,yes,proven,yes,070000007fff3f,3,
-0,0x440,UNKNOWN_440,8,3.3,body computer,guess,yes,yes,unknown,yes,1fffffffffffff3f,53,"Several values sent in turn (paged). Page 0x3A byte 1 looks like a slow temperature, raw minus 40, maybe from the battery sensor."
+0,0x440,BATTERY_SENSOR,8,3.3,body computer,guess,yes,yes,proven,yes,1fffffffffffff3f,48,"Eight pages in turn, chosen by byte 0. The unlabeled count leaves out only the page number, since the other bit positions mean different things on each page."
 0,0x441,UNKNOWN_441,8,3.3,,,yes,yes,unknown,no,0000000000000037,0,
 0,0x444,UNKNOWN_444,1,3.3,,,yes,yes,unknown,no,37,0,
 0,0x454,MAINTENANCE_MINDER,8,3.3,engine computer,guess,yes,yes,proven,yes,7f1f403fff00a03f,8,

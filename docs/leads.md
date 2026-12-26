@@ -2,7 +2,7 @@
 
 What is still unexplained on the main bus, our best idea for each, and the test that would settle it. Everything here is a guess unless it says otherwise. If you have a similar van and can run one of these, please open an issue with the result.
 
-About 24% of the bits that change have no label. About a third of those are in 0x440 and 0x64F, which send pages of values in turn.
+About 20% of the bits that change have no label. About a third of those are in 0x440 and 0x64F, which send pages of values in turn.
 
 ## Signals in the map that need one good test
 
@@ -19,16 +19,16 @@ About 24% of the bits that change have no label. About a third of those are in 0
 | 0x37C ACCEL_FROM_SPEED | Rate of change of speed | Two steady speed-ups and slow-downs on a flat road. |
 | 0x339 AC_PRESSURE_RAW, 0x331 AC_CORE_TEMP_RAW | A/C pressure and cooling core temperature | A scan tool that shows A/C pressure, or gauges on the A/C service ports. |
 | 0x389 TRIP_COUNTED | Emissions self-test trip counter | Read the in-use counters (service 09, item 08) before and after a drive of 15 minutes or more. The general count should go up by one. |
+| 0x1EA YAW_ERROR | Turning compared with what the steering calls for | A steady circle in a wide, empty parking lot at low speed, both ways. |
+| 0x440 BATTERY_CHARGE_LEVEL, BATTERY_REST_VOLTAGE_RAW | Percent full, and voltage at rest | A meter on the battery after the van has been parked overnight. |
 
 ## Unlabeled parts
 
 | Where | What it does | Idea |
 |---|---|---|
-| 0x440 | Pages of values. Page 0x3A byte 1 moves slowly and fits a temperature with 40 subtracted. | Battery sensor details: temperature, charge state, health |
+| 0x440, the rest of its pages | Charge totals, charge level and temperature are in the map. Page 0x24 byte 4 falls as the battery warms. Page 0x26 moves with charging. Page 0x23 hardly changes. | A charging voltage target, and other battery health values |
 | 0x0E5 byte 1 | Counts up after start-up, then stops | A power-up timer |
-| 0x1EA bytes 0-1 | Moves all the time. Not sideways or forward acceleration, turn rate or steering. | Road slope or a vertical sensor |
-| 0x1B0 byte 5 | Changes on drives, no match found | Stability unit internals |
-| 0x324 byte 5 | Changes on drives, no match found | Something in the engine or cruise computer |
+| 0x1B0 byte 5 | Not zero on only one drive we checked, for a fraction of a second | Stability unit internals |
 | 0x454 byte 1 | Changes rarely | Next service code |
 | 0x3A1 byte 1, bits 7 and 6 | No match found | Light or wiper unit state |
 | 0x358 | One bit was set in Neutral, once | Shifter unit |
