@@ -14,7 +14,7 @@ id,signal,value,meaning,source
 0x17C,ACC_STATUS_2,0,cruise not active,this project
 0x17C,ACC_STATUS_2,1,cruise active,this project
 0x17C,CRUISE_PAUSED,0,not waiting,this project
-0x17C,CRUISE_PAUSED,1,probably waiting for RESUME,this project
+0x17C,CRUISE_PAUSED,1,waiting for RESUME,this project
 0x17C,CRUISE_DOWNSHIFT_1,0,no gear limit,this project
 0x17C,CRUISE_DOWNSHIFT_1,1,held at 8th or lower,this project
 0x17C,CRUISE_DOWNSHIFT_2,0,no gear limit,this project

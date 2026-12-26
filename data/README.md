@@ -52,9 +52,30 @@ What each raw value means, for signals that are codes or switches.
 | `meaning` | What it means |
 | `source` | `this project` if we worked it out on this van. `opendbc` if it comes from there; not every one has been seen here. |
 
+## radar_messages.csv
+
+One row for each of the 36 messages on the radar bus.
+
+| Column | Meaning |
+|---|---|
+| `id`, `message`, `description` | The message |
+| `bytes`, `hz` | Length, and times sent per second |
+| `layout` | Which rows of `radar_signals.csv` describe it. Empty if it has no signal yet. |
+| `counter`, `checksum` | `yes` for all of them |
+| `best_status` | Status of its best signal, or `unknown` |
+| `notes` | Anything else seen |
+
 ## radar_signals.csv
 
-The signals in each of the 16 radar messages, `0x430` to `0x439` and `0x440` to `0x445` on the radar bus. Same columns as `signals.csv`.
+The signals on the radar bus. Messages with the same `layout` share the same signals, so each layout is listed once. The other columns are the same as in `signals.csv`.
+
+| Layout | Messages |
+|---|---|
+| `track` | `0x430` to `0x439` and `0x440` to `0x445`, the 16 objects openpilot reads |
+| `second_list` | `0x410` to `0x417` |
+| `oncoming` | `0x420` to `0x424` |
+| `speed` | `0x300` and `0x4FF` |
+| `diagnostic` | `0x400` |
 
 ## honda_names.csv
 

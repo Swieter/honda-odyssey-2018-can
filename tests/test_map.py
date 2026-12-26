@@ -43,6 +43,23 @@ class TestMap(unittest.TestCase):
         self.assertIn(s["status"], ("proven", "guess", "untested"))
         self.assertTrue(s["description"] and s["evidence"], f'{ident} {s["signal"]}')
 
+  def test_radar_bus(self):
+    messages, layouts = build.load("radar_messages.csv"), build.group(build.load("radar_signals.csv"), "layout")
+    self.assertEqual(len({m["id"] for m in messages}), len(messages))
+    self.assertEqual({m["layout"] for m in messages} - {""}, set(layouts))
+    for m in messages:
+      signals, used = layouts[m["layout"]], set()
+      best = min((s["status"] for s in signals), key=["proven", "guess", "untested"].index, default="unknown")
+      self.assertTrue(m["description"], m["id"])
+      self.assertEqual(m["best_status"], best, m["id"])
+      for s in signals:
+        bits = set(build.signal_bits(s))
+        self.assertTrue(s["description"] and s["evidence"], f'{m["id"]} {s["signal"]}')
+        self.assertIn(s["name_source"], build.NAMED_BY)
+        self.assertLess(max(b for b, _ in bits), 7, f'{m["id"]} {s["signal"]} reaches the counter and checksum byte')
+        self.assertFalse(bits & used, f'{m["id"]} {s["signal"]} overlaps another signal')
+        used |= bits
+
   def test_values(self):
     by_name = {(i, s["signal"]): s for i, signals in self.signals.items() for s in signals}
     values = build.group(build.load("values.csv"), "id", "signal")

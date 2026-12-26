@@ -1,0 +1,37 @@
+id,message,description,bytes,hz,layout,counter,checksum,best_status,notes
+0x300,VEHICLE_STATE,"The van's speed, given to the radar.",8,20,speed,yes,yes,proven,Byte 0 is always 249. Bytes 3 to 5 change and are not decoded.
+0x301,VEHICLE_STATE2,Not decoded.,8,20,,yes,yes,unknown,Never changed in our drives.
+0x400,RADAR_DIAGNOSTIC,Radar state.,8,20,diagnostic,yes,yes,untested,Bytes 2 to 5 hold small numbers that change and are not decoded.
+0x410,OBJECT_0,One object seen by the radar. Most also appear in a 0x430 track.,8,20,second_list,yes,yes,guess,Bytes 4 to 6 hold more bits that are not decoded.
+0x411,OBJECT_1,One object seen by the radar. Most also appear in a 0x430 track.,8,20,second_list,yes,yes,guess,Bytes 4 to 6 hold more bits that are not decoded.
+0x412,OBJECT_2,One object seen by the radar. Most also appear in a 0x430 track.,8,20,second_list,yes,yes,guess,Bytes 4 to 6 hold more bits that are not decoded.
+0x413,OBJECT_3,One object seen by the radar. Most also appear in a 0x430 track.,8,20,second_list,yes,yes,guess,Bytes 4 to 6 hold more bits that are not decoded.
+0x414,OBJECT_4,One object seen by the radar. Most also appear in a 0x430 track.,8,20,second_list,yes,yes,guess,Bytes 4 to 6 hold more bits that are not decoded.
+0x415,OBJECT_5,One object seen by the radar. Most also appear in a 0x430 track.,8,20,second_list,yes,yes,guess,Bytes 4 to 6 hold more bits that are not decoded.
+0x416,OBJECT_6,One object seen by the radar. Most also appear in a 0x430 track.,8,20,second_list,yes,yes,guess,Bytes 4 to 6 hold more bits that are not decoded.
+0x417,OBJECT_7,One object seen by the radar. Most also appear in a 0x430 track.,8,20,second_list,yes,yes,guess,Bytes 4 to 6 hold more bits that are not decoded.
+0x420,ONCOMING_0,"One object moving toward the van, such as oncoming traffic.",8,20,oncoming,yes,yes,guess,"Slot 0 held an object 4 to 11% of the time on two drives; the others less."
+0x421,ONCOMING_1,"One object moving toward the van, such as oncoming traffic.",8,20,oncoming,yes,yes,guess,"Slot 0 held an object 4 to 11% of the time on two drives; the others less."
+0x422,ONCOMING_2,"One object moving toward the van, such as oncoming traffic.",8,20,oncoming,yes,yes,guess,"Slot 0 held an object 4 to 11% of the time on two drives; the others less."
+0x423,ONCOMING_3,"One object moving toward the van, such as oncoming traffic.",8,20,oncoming,yes,yes,guess,"Slot 0 held an object 4 to 11% of the time on two drives; the others less."
+0x424,ONCOMING_4,"One object moving toward the van, such as oncoming traffic.",8,20,oncoming,yes,yes,guess,"Slot 0 held an object 4 to 11% of the time on two drives; the others less."
+0x430,TRACK_0,One object tracked by the front radar.,8,20,track,yes,yes,proven,openpilot reads these 16 messages.
+0x431,TRACK_1,One object tracked by the front radar.,8,20,track,yes,yes,proven,openpilot reads these 16 messages.
+0x432,TRACK_2,One object tracked by the front radar.,8,20,track,yes,yes,proven,openpilot reads these 16 messages.
+0x433,TRACK_3,One object tracked by the front radar.,8,20,track,yes,yes,proven,openpilot reads these 16 messages.
+0x434,TRACK_4,One object tracked by the front radar.,8,20,track,yes,yes,proven,openpilot reads these 16 messages.
+0x435,TRACK_5,One object tracked by the front radar.,8,20,track,yes,yes,proven,openpilot reads these 16 messages.
+0x436,TRACK_6,One object tracked by the front radar.,8,20,track,yes,yes,proven,openpilot reads these 16 messages.
+0x437,TRACK_7,One object tracked by the front radar.,8,20,track,yes,yes,proven,openpilot reads these 16 messages.
+0x438,TRACK_8,One object tracked by the front radar.,8,20,track,yes,yes,proven,openpilot reads these 16 messages.
+0x439,TRACK_9,One object tracked by the front radar.,8,20,track,yes,yes,proven,openpilot reads these 16 messages.
+0x440,TRACK_10,One object tracked by the front radar.,8,20,track,yes,yes,proven,openpilot reads these 16 messages.
+0x441,TRACK_11,One object tracked by the front radar.,8,20,track,yes,yes,proven,openpilot reads these 16 messages.
+0x442,TRACK_12,One object tracked by the front radar.,8,20,track,yes,yes,proven,openpilot reads these 16 messages.
+0x443,TRACK_13,One object tracked by the front radar.,8,20,track,yes,yes,proven,openpilot reads these 16 messages.
+0x444,TRACK_14,One object tracked by the front radar.,8,20,track,yes,yes,proven,openpilot reads these 16 messages.
+0x445,TRACK_15,One object tracked by the front radar.,8,20,track,yes,yes,proven,openpilot reads these 16 messages.
+0x4FF,VEHICLE_SPEED_2,The van's speed again.,8,20,speed,yes,yes,proven,"Same position and scale as 0x300, but the two differ slightly about half the time. Byte 0 changes and is not decoded."
+0x500,UNKNOWN_500,Not decoded.,8,20,,yes,yes,unknown,
+0x510,UNKNOWN_510,Not decoded.,8,20,,yes,yes,unknown,Never changed in our drives. Holds a code for the radar unit.
+0x511,UNKNOWN_511,Not decoded.,8,20,,yes,yes,unknown,Never changed in our drives.

@@ -1,5 +1,13 @@
-signal,description,start_bit,length,byte_order,signed,scale,offset,unit,status,evidence
-LONG_DIST,Distance ahead. 255 or more means the slot is empty.,7,12,big,0,0.0625,0,m,proven,"0.984 m of change per metre driven toward 2,788 still objects"
-NEW_TRACK,The slot now holds a different object.,11,1,big,0,1,0,,guess,Name from opendbc. Not checked by us
-LAT_DIST,"Distance to the side, positive is right.",9,10,big,1,0.0625,0,m,proven,openpilot reads it this way on this van every day
-REL_SPEED,"Speed of the object relative to the van, negative is closing.",31,12,big,1,0.03125,0,m/s,proven,openpilot reads it this way on this van every day
+layout,signal,description,start_bit,length,byte_order,signed,scale,offset,unit,status,evidence,name_source
+track,LONG_DIST,Distance ahead. 255 or more means the slot is empty.,7,12,big,0,0.0625,0,m,proven,"0.984 m of change per metre driven toward 2,788 still objects",opendbc
+track,NEW_TRACK,The slot now holds a different object.,11,1,big,0,1,0,,guess,Name from opendbc. Not checked by us,opendbc
+track,LAT_DIST,"Distance to the side, positive is right.",9,10,big,1,0.0625,0,m,proven,openpilot reads it this way on this van every day,opendbc
+track,REL_SPEED,"Speed of the object relative to the van, negative is closing.",31,12,big,1,0.03125,0,m/s,proven,openpilot reads it this way on this van every day,opendbc
+second_list,LONG_DIST,Distance ahead. 255 or more means the slot is empty.,7,12,big,0,0.0625,0,m,guess,"Same position and scale as the 0x430 tracks. On one drive, 98% of 925 samples from three of the messages matched a 0x430 track within 1 m in distance and to the side",ours
+second_list,LAT_DIST,"Distance to the side, positive is right.",9,10,big,1,0.0625,0,m,guess,Same position and scale as the 0x430 tracks. Checked together with LONG_DIST,ours
+second_list,REL_SPEED,"Speed of the object relative to the van, negative is closing.",31,12,big,1,0.03125,0,m/s,guess,Same position and scale as the 0x430 tracks. Gives the same mix of still and moving objects as the 0x430 tracks on two drives,ours
+oncoming,LONG_DIST,Distance ahead. 255 or more means the slot is empty.,7,12,big,0,0.0625,0,m,guess,"Same position and scale as the 0x430 tracks. The few filled samples checked matched a 0x430 track within 1 m (52 of 53, one drive)",ours
+oncoming,LAT_DIST,"Distance to the side, positive is right.",9,10,big,1,0.0625,0,m,guess,Same position and scale as the 0x430 tracks. Checked together with LONG_DIST,ours
+oncoming,REL_SPEED,"Speed of the object relative to the van, negative is closing.",31,12,big,1,0.03125,0,m/s,guess,Same position and scale as the 0x430 tracks. Adding the van's speed gives objects moving toward the van at 14 to 31 m/s on two drives,ours
+speed,VEHICLE_SPEED,The van's speed as given to the radar.,15,16,big,0,0.004,0,km/h,proven,"Follows the average of the four wheel speeds on three drives, up to 144 km/h: correlation 0.9997 or better, 99% of samples within 2.9 km/h. opendbc reads only the first byte, as whole km/h",opendbc
+diagnostic,RADAR_STATE,"Radar state, going by the opendbc name.",7,8,big,0,1,0,,untested,Always 121 in our drives,opendbc

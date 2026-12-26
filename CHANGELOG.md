@@ -8,6 +8,9 @@
 - 15 best guesses are now proven: wheel speeds in 0x255; front passenger belt, airbag and lamp in 0x305; FORWARD_DRIVING_MODE, ENABLE_MINI_CAR, ACC_ON, BRAKE_LIGHTS, THROTTLE_OPENING and CRUISE_DOWNSHIFT_1.
 - 3 best guesses are now not tested, because they change only at start-up or when openpilot sends them: BRAKE_SYSTEM_ICON, OUTPUT_DISABLED and CRUISE_STATES.
 - In `data/signals.csv`, the column `what` is now `description`, and `name_source` is new.
+- Radar bus: all 36 messages are listed in the new `data/radar_messages.csv`, up from 16. New signals: the van's speed in 0x300 and 0x4FF (proven), a second object list in 0x410 to 0x417 and oncoming objects in 0x420 to 0x424 (best guesses). `data/radar_signals.csv` has a new `layout` column.
+- CRUISE_PAUSED in 0x17C is proven. It is set by braking and by CANCEL on Honda's cruise, and stays 0 when openpilot cancels.
+- OIL_LIFE_DISTANCE in 0x454 stays a best guess. Its description now says what is known (it follows the oil life at about 161 per percent) and that the meaning is not confirmed.
 
 ## 2026-12-25
 

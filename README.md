@@ -4,7 +4,7 @@ CAN bus messages and signals for the 2018 Honda Odyssey, with a definition, valu
 
 - **Van:** US 2018 Odyssey EX-L, 3.5 L V6, 9-speed automatic. The 2019 and 2020 US models are probably close, because [openpilot](https://github.com/commaai/openpilot) treats all three years as one car. The 2021 update uses different electronics.
 - **Data:** 24 recordings, about 20 hours, including two parked tests. Made with a [comma four](https://comma.ai/shop/comma-four) connected at the front camera.
-- **Coverage:** 78 messages on the main bus. 55 have at least one signal, 258 signals in all. 23 are unknown.
+- **Coverage:** 78 messages on the main bus. 55 have at least one signal, 258 signals in all. 23 are unknown. The radar bus has 36 messages, and 32 have a signal.
 
 ## Terms
 
@@ -30,7 +30,7 @@ For programs:
 | File | Contents |
 |---|---|
 | [`dbc/honda_odyssey_2018_powertrain.dbc`](dbc/honda_odyssey_2018_powertrain.dbc) | Main bus. Opens in cantools, SavvyCAN, Cabana and other CAN tools. |
-| [`dbc/honda_odyssey_2018_radar.dbc`](dbc/honda_odyssey_2018_radar.dbc) | Radar bus: the 16 objects the radar tracks. |
+| [`dbc/honda_odyssey_2018_radar.dbc`](dbc/honda_odyssey_2018_radar.dbc) | Radar bus: 36 messages. The tracked objects and the van's speed are decoded. |
 | [`json/honda_odyssey_2018.json`](json/honda_odyssey_2018.json) | Both buses with everything we know about each signal. |
 | [`data/`](data) | The source tables (CSV). [`data/README.md`](data/README.md) explains every column. |
 
@@ -61,8 +61,8 @@ Tools and samples:
 
 | Status | Meaning | Signals |
 |---|---|---|
-| Proven | Checked on this van against something independent, such as GPS, a scan tool, the dash, or buttons pressed at known times. Two signals rest only on openpilot using them every day: STEER_TORQUE in 0x0E4 and STEER_STATUS in 0x18F. | 179 |
-| Best guess | Fits what we saw, but is not checked well enough. | 44 |
+| Proven | Checked on this van against something independent, such as GPS, a scan tool, the dash, or buttons pressed at known times. Two signals rest only on openpilot using them every day: STEER_TORQUE in 0x0E4 and STEER_STATUS in 0x18F. | 180 |
+| Best guess | Fits what we saw, but is not checked well enough. | 43 |
 | Not tested | Comes from opendbc. It never changed on this van, or only at start-up, so we can't say if it works here. | 35 |
 
 About 1,270 data bits on the main bus changed at least once. 70% of them are in proven signals, 12% in best guesses, and 17% are unexplained.
