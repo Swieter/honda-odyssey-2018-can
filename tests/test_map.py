@@ -24,7 +24,8 @@ class TestMap(unittest.TestCase):
     for path, text in (("dbc/honda_odyssey_2018_powertrain.dbc", build.build_powertrain(messages, self.signals, values)),
                        ("dbc/honda_odyssey_2018_radar.dbc", build.build_radar()),
                        ("docs/messages.md", build.build_messages_md(messages, self.signals)),
-                       ("docs/obd.md", build.build_obd_md())):
+                       ("docs/obd.md", build.build_obd_md()),
+                       ("docs/honda-names.md", build.build_honda_names_md(self.signals))):
       self.assertEqual((ROOT / path).read_text(), text, f"{path} is out of date: run python3 tools/build.py")
 
   def test_signals_fit_and_do_not_overlap(self):

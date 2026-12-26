@@ -2,7 +2,7 @@
 
 ## Copied into this repository
 
-Each folder in `data/third_party/` holds data from someone else, with its license beside it.
+Each folder in `data/third_party/` holds data from someone else, with its license beside it. Signal names from opendbc and Honda's names are in the main tables, credited below.
 
 | Source | What we took | License | Changes |
 |---|---|---|---|
@@ -11,6 +11,7 @@ Each folder in `data/third_party/` holds data from someone else, with its licens
 | [OBDex](https://github.com/foerbsnavi/OBDex), commit `9ba1ffa` | 9,533 generic trouble codes with their titles and 132 standard live and vehicle values with formulas, in `data/third_party/obdex/` | CC0 1.0 | English titles only. Causes, symptoms and sources for each code are in the original. |
 | [dtc-database](https://github.com/Wal33D/dtc-database) by Waleed Judah, commit `57d1e94` | 95 Honda trouble codes, in `data/third_party/dtc-database/` | MIT | Turned into a table |
 | [uds-obd2-reference](https://github.com/typhoniks/uds-obd2-reference) by Taifun Mamedov, commit `17d7199` | Diagnostic services and refusal reasons, in `data/third_party/uds-obd2-reference/` | MIT | None |
+| [HondaDiagnosticSuite](https://github.com/huhwhatbruh/HondaDiagnosticSuite), commit `ba9e9bb` | Honda's names, units and request numbers for 42 values, in `data/honda_names.csv` | GPL-3.0 or later for the project. It says the database comes from Honda's diagnostic data and that its license does not cover Honda's rights. | Only names that match a signal here. We have not run the program or checked these on the van. |
 
 If you use the OBDb table, credit OBDb and keep the same license on it. OBDb also asks anyone putting its data in a product to contact them first.
 
@@ -25,7 +26,6 @@ The live value formulas in `data/obd/live_values.csv` are the standard ones. We 
 | [OBD-II PIDs on Wikipedia](https://en.wikipedia.org/wiki/OBD-II_PIDs) | Every standard live value with its formula |
 | [CSS Electronics: OBD2 explained](https://www.csselectronics.com/pages/obd2-explained-simple-intro) | How the questions and answers work on CAN |
 | [Honda Odyssey CAN findings](https://carloop.github.io/community/t/honda-odyssey-can-findings/410.html) | A 2014 Odyssey owner's notes, and the first mention we found of the VIN in 0x40C |
-| [HondaDiagnosticSuite](https://github.com/huhwhatbruh/HondaDiagnosticSuite) | A reader for Honda's own diagnostics. GPL-3.0, so nothing is copied from it. We have not tried it. |
 | [Honda's 2018 Odyssey feature guide](https://www.hondainfocenter.com/2018/odyssey/feature-guide/engine-chassis-features/intelligent-traction-management/) | What the buttons and modes do. This link opens the page on the SNOW button. |
 | [Civic gauge cluster project](https://github.com/George117/Civic_IC_Video_Serializer) by George117 | A 10th generation Civic gauge cluster running on a bench, with the ids it sends by itself |
 | [Insight ZE2 hybrid work](https://github.com/JacobsMess/Insight-ZE2-battery-swap-and-IMA-system-overhaul) by JacobsMess | Careful maps of both CAN buses on an Insight, and which computer sends what |

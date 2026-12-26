@@ -1,0 +1,43 @@
+id,signal,honda_name,honda_unit,module,request,checked_on_this_van
+0x094,YAW_RATE,YAW RATE SENSOR,deg/s,Brakes and stability,224005,no
+0x094,LAT_ACCEL,LATERAL ACCELERATION SENSOR,G,Brakes and stability,224005,no
+0x094,LONG_ACCEL,LONGITUDINAL ACCELERATION SENSOR,G,Brakes and stability,224005,no
+0x13C,ENGINE_TORQUE,Calculated Engine torque,N m,Transmission,223085 223095,no
+0x13C,ENGINE_TORQUE_REQUEST,Calculated Driver request engine torque,N m,Transmission,223085 223095,no
+0x158,TURBINE_SPEED,Torque Converter Turbine Speed,rpm,Engine,222694,no
+0x17C,ENGINE_RPM,Engine Speed,rpm,Engine,222610 222620 223014,no
+0x1A3,TRANS_TARGET_GEAR,Target gear Shifting,,Transmission,223086 223096,no
+0x1A3,GEAR_ENGAGED,Gear Shifting,,Transmission,223086 223096,no
+0x1A3,SELECTED_P,A/T P position switch,,Transmission,223085 223095,no
+0x1A3,SELECTED_R,A/T Reverse Position Switch,,Transmission,223085 223095,no
+0x1A3,SELECTED_N,A/T N Position Switch,,Transmission,223085 223095,no
+0x1A3,SELECTED_D,A/T D Position Switch,,Transmission,223085 223095,no
+0x1CF,AC_REQUEST,A/C Switch,,Engine,222610,no
+0x221,ECON_ON,ECON switch,,Gauge cluster,2270C0,no
+0x221,SNOW_ON,SNOW Switch,,Gauge cluster,2270C1,no
+0x324,COOLANT_TEMP,ECT Sensor 1,degC,Engine,222610 222620,no
+0x324,INTAKE_AIR_TEMP,IAT Sensor (1),degC,Engine,222610 222620,no
+0x324,ROAD_SLOPE,Grade Estimation,,Transmission,223086 223096,no
+0x326,FUEL_LEVEL_RAW,Fuel gauge sending unit input value,L,Gauge cluster,227029,no
+0x326,BRAKE_HOLD_BUTTON,BRAKE HOLD switch,,Gauge cluster,2270C1,no
+0x326,VSA_OFF_BUTTON,VSA OFF switch,,Gauge cluster,2270C0,no
+0x31B,VSA_OFF,VSA Off Indicator,,Gauge cluster,227020,no
+0x331,AC_CORE_TEMP_RAW,A/C Temperature Sensor,degC,Engine,222661,no
+0x333,TPMS_WARNING,TPMS Warning Light,,Tire pressure,226002,no
+0x335,TIRE_PRESSURE_FL,Left Front Tire Air Pressure,kPa,Tire pressure,226001,no
+0x335,TIRE_PRESSURE_FR,Right Front Tire Air Pressure,kPa,Tire pressure,226001,no
+0x335,TIRE_PRESSURE_RL,Left Rear Tire Air Pressure,kPa,Tire pressure,226001,no
+0x335,TIRE_PRESSURE_RR,Right Rear Tire Air Pressure,kPa,Tire pressure,226001,no
+0x339,AC_PRESSURE_RAW,A/C Pressure Sensor,kPa,Engine,222613,no
+0x367,BATTERY_VOLTAGE,Battery Voltage From Battery Sensor,V,Engine,222681,no
+0x367,BATTERY_CURRENT,Battery Current (Battery Sensor),A,Engine,222681,no
+0x374,OUTSIDE_TEMP,Ambient temperature input,,Gauge cluster,227028,no
+0x374,HEADLIGHTS_ON,Headlight Indicator,,Gauge cluster,227020,no
+0x405,LOW_FUEL_LIGHT,Low Fuel Warning Indicator,,Gauge cluster,227020,no
+0x405,SEATBELT_LAMP,Seatbelt indicator,,Gauge cluster,227020,no
+0x405,VSA_LAMP_2,VSA/TCS Active Indicator,,Gauge cluster,227020,no
+0x405,MASTER_WARNING,Master warning indicator,,Gauge cluster,227020,no
+0x440,BATTERY_TEMP,Estimated Battery Temperature,degC,Engine,222681,no
+0x440,BATTERY_CHARGE_LEVEL,SOC,%,Engine,222614 222624,no
+0x440,BATTERY_RESISTANCE_RAW,Estimated Battery Resistance (Battery Sensor),mohm,Engine,222681,no
+0x454,OIL_LIFE,Engine Oil Life,%,Engine,222660,no
