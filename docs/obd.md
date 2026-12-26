@@ -52,7 +52,7 @@ Value = raw x scale + offset. Byte 0 is the first byte after the value number.
 | 0C | Engine rpm | 0-1 | x 0.25 rpm | yes | yes | 0x17C ENGINE_RPM | Matches 0x17C within 1 rpm on a drive |
 | 0D | Vehicle speed | 0 | x 1 km/h | yes | yes | 0x158, 0x309 | Matches 0x158 within 0.2 km/h on a drive |
 | 0E | Ignition timing advance, cylinder 1 | 0 | x 0.5 - 64 deg | yes |  |  |  |
-| 11 | Throttle position | 0 | x 0.392157 % | yes | yes | 0x389 THROTTLE_PLATE (guess) |  |
+| 11 | Absolute throttle position | 0 | x 0.392157 % | yes | yes | 0x389 THROTTLE_PLATE | Scan tools may call it absolute throttle position, or TP |
 | 15 | Oxygen sensor voltage, bank 1 sensor 2 | 0 | x 0.005 V | yes |  |  |  |
 | 15 | Fuel trim from that sensor | 1 | x 0.78125 - 100 % | yes |  |  | Raw 255 means the sensor is not used for trim |
 | 19 | Oxygen sensor voltage, bank 2 sensor 2 | 0 | x 0.005 V | yes |  |  |  |
@@ -78,7 +78,7 @@ Value = raw x scale + offset. Byte 0 is the first byte after the value number.
 | 43 | Absolute load | 0-1 | x 0.392157 % | yes |  |  |  |
 | 44 | Commanded air-fuel ratio (lambda) | 0-1 | x 3.05176e-05 | yes |  |  |  |
 | 45 | Relative throttle position | 0 | x 0.392157 % |  | yes |  |  |
-| 47 | Throttle position B | 0 | x 0.392157 % | yes | yes |  |  |
+| 47 | Absolute throttle position B | 0 | x 0.392157 % | yes | yes |  |  |
 | 49 | Gas pedal position D | 0 | x 0.392157 % | yes | yes |  | Rests near 19%. Not matched with 0x17C yet, since the pedal was not touched |
 | 4A | Gas pedal position E | 0 | x 0.392157 % | yes | yes |  | Rests near 9% |
 | 55 | Short term rear oxygen sensor trim, bank 1 | 0 | x 0.78125 - 100 % | yes |  |  |  |

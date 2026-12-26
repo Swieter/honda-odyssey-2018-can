@@ -119,13 +119,21 @@ One 25-minute drive with the scan tool showing live data the whole way.
 - **Distance button:** 8 presses, 8 steps in the same order. That settled the 2 and 3 bar codes.
 - **Shift paddles:** the picked gear shows in 0x1A3 while driving. Nothing on this bus moves when they are pressed in Park.
 
+## Battery current and throttle
+
+- **Battery current:** ignition on, engine off, one thing switched at a time. The van used about 23 A with nothing switched on. The rear defrost added 18 A three times out of three, low beams about 7 A, parking lights about 1.6 A and an open driver door about 2 A. The scale fits these loads but was not checked with a meter.
+- **Charging:** on the drive after that, the battery was draining about 11% of the time, at about 12.6 V. That is not a fault as far as we can tell.
+- **Throttle:** the scan tool showed absolute throttle position (value 11), intake pressure and air flow for 17 minutes. Throttle matched 0x389 within one count in 96% of 5,962 replies.
+- **Torque:** air flow divided by rpm follows ENGINE_TORQUE, r 0.97. Assuming the engine turns 36 to 40% of the fuel into work, that is 0.15 to 0.17 N m per count.
+- **Air flow and intake pressure:** nothing on this bus carries either one.
+
 ## Weak spots
 
 - 11 of the proven signals rest only on openpilot using them on this van every day.
 - One van. Another trim may have other messages.
 - The low fuel light and remote start each rest on a single event.
 - The rear right tire is known because the other three were pumped up one at a time. It was not tested by itself.
-- Most scan tool readings were taken with the van parked and the engine idling. Only load, rpm, speed and coolant were followed on a drive.
+- Most scan tool readings were taken with the van parked and the engine idling. Only load, rpm, speed, coolant, throttle, air flow and intake pressure were followed on a drive.
 
 ## A good way to test a guess
 

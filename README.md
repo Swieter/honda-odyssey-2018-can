@@ -35,13 +35,13 @@ I like to "Build awesome things, with great people, have fun and make money". Mo
 
 | Label | Meaning | Signals |
 |---|---|---|
-| Proven | Checked on this van against something independent: GPS, a gyro, the fuel pump, a scan tool, button presses at known times, the dash display. Also used where openpilot relies on the signal to drive this van every day; 11 of them rest on that alone. | 147 |
-| Best guess | It fits what we saw, but nobody has checked it properly. Includes signals from opendbc that change on this van and that we did not test ourselves. | 55 |
+| Proven | Checked on this van against something independent: GPS, a gyro, the fuel pump, a scan tool, button presses at known times, the dash display. Also used where openpilot relies on the signal to drive this van every day; 11 of them rest on that alone. | 149 |
+| Best guess | It fits what we saw, but nobody has checked it properly. Includes signals from opendbc that change on this van and that we did not test ourselves. | 53 |
 | Not tested | Copied from opendbc. It never changed in our drives, or only in the start-up lamp check, so we cannot say whether it works on this van. | 32 |
 
 Of the 78 message ids on the main bus, 52 have at least one signal here and 26 are still unknown. 17 ids never changed at all apart from their counter and checksum.
 
-Counting bits instead of messages: about 1,270 data bits on the main bus changed at least once in the recordings. About 59% are proven, 17% are best guesses and 24% are unexplained. [`docs/leads.md`](docs/leads.md) lists the open ones, our best idea for each, and how to test it.
+Counting bits instead of messages: about 1,270 data bits on the main bus changed at least once in the recordings. About 62% are proven, 14% are best guesses and 24% are unexplained. [`docs/leads.md`](docs/leads.md) lists the open ones, our best idea for each, and how to test it.
 
 Of the 26 unknown messages, 16 have never changed apart from their counter and checksum, so there is nothing in them to decode yet.
 
@@ -56,9 +56,9 @@ Of the 26 unknown messages, 16 have never changed apart from their counter and c
 | Shifter position | 0x1A3 | byte 4, low 4 bits | 1 P, 2 R, 3 N, 4 D, 10 S |
 | Gas pedal | 0x17C | byte 0 | Your foot |
 | Gas asked for | 0x13C | byte 4 | Foot or cruise |
-| Throttle plate | 0x389 | byte 2, x 0.392% | Best guess |
+| Throttle plate | 0x389 | byte 2, x 0.392% | Near 14% when closed |
 | Engine load | 0x389 | byte 0, x 0.392% | Same as scan tool value 04 |
-| Engine torque | 0x13C | bytes 0-1, signed | Best guess, roughly 0.2 N m per count |
+| Engine torque | 0x13C | bytes 0-1, signed | Best guess, roughly 0.15 to 0.2 N m per count |
 | Brake pedal | 0x1A4 | bytes 0-1, x 0.015625 - 1.61 | |
 | Steering angle | 0x156 | bytes 0-1, signed, x -0.1 deg | Left is positive |
 | Turn rate, sideways and forward g | 0x094 | three 10-bit values | Real sensors, see below |
@@ -73,7 +73,7 @@ Of the 26 unknown messages, 16 have never changed apart from their counter and c
 | Outside temperature | 0x374 | byte 0, minus 40 C | Reads high when parked with a warm engine |
 | Oil life | 0x454 | byte 0, percent | |
 | Battery voltage | 0x367 | bytes 3-4, low byte first, x 0.001 V | Low 14 bits |
-| Battery current | 0x367 | bytes 0-2, low byte first, x 0.001 - 2000 A | Best guess |
+| Battery current | 0x367 | bytes 0-2, low byte first, x 0.001 - 2000 A | Negative is draining |
 | Wheel turning, each wheel | 0x19B | bytes 0-3 | Front left, front right, rear left, rear right |
 | Set speed | 0x324 | byte 4, km/h | |
 | Following distance, car ahead | 0x30C | byte 5, top 4 bits | |
@@ -95,7 +95,7 @@ The starting point was the Honda files in [opendbc](https://github.com/commaai/o
 
 ## Not found on this bus
 
-Hazard flashers, horn, power windows, steering wheel volume, back row seat belts, seat memory, seat heaters, cabin temperature and fan settings, fog lights, rear wiper and washer, blind spot warning lights, trip meters, average mpg and range. We looked for each one. For the blind spot lights, we compared every bit with 236 passes seen by the front radar over about 15 hours of highway driving, and none followed them. Speed limit and stop signs are not there either: the camera message that carries them on some other Hondas (0x35E) was all zeros for 17 hours of driving. Many body functions on a Honda live on a separate, slower body bus that we did not have a connection to.
+Hazard flashers, horn, power windows, steering wheel volume, back row seat belts, seat memory, seat heaters, cabin temperature and fan settings, fog lights, rear wiper and washer, blind spot warning lights, trip meters, average mpg and range, air flow and intake pressure. We looked for each one. For the blind spot lights, we compared every bit with 236 passes seen by the front radar over about 15 hours of highway driving, and none followed them. Speed limit and stop signs are not there either: the camera message that carries them on some other Hondas (0x35E) was all zeros for 17 hours of driving. Many body functions on a Honda live on a separate, slower body bus that we did not have a connection to.
 
 The van does offer more when asked, such as tire temperatures, transmission fluid temperature and range. See [`docs/obd.md`](docs/obd.md).
 
