@@ -67,7 +67,7 @@ Of the 26 unknown messages, 16 have never changed apart from their counter and c
 | Parking brake | 0x326 | byte 3 bit 5 | |
 | Lights and wipers | 0x374, 0x37B | see the full map | Switch in the first, what is running in the second |
 | Coolant, intake air | 0x324 | bytes 0 and 1, minus 40 C | |
-| Fuel level | 0x326 | byte 1 | Higher means emptier |
+| Fuel level | 0x326 | byte 1 | Higher means emptier. Swings while driving, see [fuel level](docs/how-it-was-checked.md#fuel-level-while-driving) |
 | Fuel used | 0x324 | bytes 2-3, x 0.1 mL | Wraps, so add up the steps |
 | Tire pressures | 0x335 | bytes 0-3, x 2 kPa | Front right, front left, rear right, rear left |
 | Outside temperature | 0x374 | byte 0, minus 40 C | Reads high when parked with a warm engine |

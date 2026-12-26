@@ -127,6 +127,16 @@ One 25-minute drive with the scan tool showing live data the whole way.
 - **Torque:** air flow divided by rpm follows ENGINE_TORQUE, r 0.97. Assuming the engine turns 36 to 40% of the fuel into work, that is 0.15 to 0.17 N m per count.
 - **Air flow and intake pressure:** nothing on this bus carries either one.
 
+## Fuel level while driving
+
+0x326 byte 1 is the raw tank reading, with no smoothing that we can see.
+
+- **Parked:** it stayed between 132 and 136 for 52 minutes of idling.
+- **Driving:** it swings by 20 or more either way, because the fuel moves in the tank. Speeding up by 1 m/s² raises it by about 7, and 1 m/s² of sideways acceleration moves it by about 13. Those two explained 70 to 87% of the short swings in most of about 20 drives. Road slope was not tested.
+- **Over a tank:** it follows fuel used and jumps back at fill-ups. The gallons formula is good to about 1 gallon. A scan tool's fuel percentage came out about 5 points lower than the formula.
+
+How to smooth it is up to you, and depends on what you need it for. We didn't find a public standard. A [thesis written with Scania](https://www.fs.isy.liu.se/Publications/MSc/08_EX_4184_PW.pdf) describes two common choices. One is a slow low-pass filter, which is simple but slow to notice a fill-up. The other combines the level with fuel used, which is steadier. The thesis found the second probably not worth the extra work for a dash gauge. On this van, fuel used is in 0x324. For reference, our own dashboard uses a five-minute average.
+
 ## Weak spots
 
 - 11 of the proven signals rest only on openpilot using them on this van every day.

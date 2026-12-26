@@ -31,6 +31,7 @@ The live value formulas in `data/obd/live_values.csv` are the standard ones. We 
 | [Insight ZE2 hybrid work](https://github.com/JacobsMess/Insight-ZE2-battery-swap-and-IMA-system-overhaul) by JacobsMess | Careful maps of both CAN buses on an Insight, and which computer sends what |
 | [2014 Civic parser](https://github.com/helvio-i9hub/can-honda-parser) by helvio-i9hub | A 2014 Civic, in Portuguese. Its coolant, intake air, fuel used and VIN messages match ours. |
 | [Honda service bulletin A18-086 (PDF)](https://static.nhtsa.gov/odi/tsbs/2018/MC-10145029-9999.pdf) | Finding a bad CAN connection on the 2018 and 2019 Odyssey |
+| [Fuel Level Estimation for Heavy Vehicles Using a Kalman Filter (PDF)](https://www.fs.isy.liu.se/Publications/MSc/08_EX_4184_PW.pdf) by P. Wallebäck, 2008 | How a truck maker filters a sloshing fuel reading, and a steadier way using fuel used |
 | [Honda's owner site, 2018 Odyssey manuals](https://owners.honda.com/vehicles/information/2018/Odyssey/manuals) | The official page for the 2018 owner's manual. Honda's manuals are copyrighted, so we link to them and don't keep copies here. |
 | [Honda Canada's 2019 Odyssey owner's guide (PDF)](https://honda.ca/Content/ownermanuals/eBizPublication/A/OwnersManual/2018/5/10/03ec7a35982f26107a35982f261087de020a____EN_20180510131158.pdf) | A shorter guide to the dash lights and controls, one model year newer than this van |
 
