@@ -40,59 +40,61 @@ A generic scan tool gets answers from two modules only: ECU 1 is the engine comp
 
 Value = raw x scale + offset. Byte 0 is the first byte after the value number.
 
+"Also broadcast in" names the message that carries the same value without asking. "No" means we compared it on a drive and it is not on the main bus. "Not checked" means we have not compared it yet.
+
 | Value | What it is | Bytes | Scale | Engine | Transmission | Also broadcast in | Notes |
 |---|---|---|---|---|---|---|---|
 | 04 | Calculated engine load | 0 | x 0.392157 % | yes | yes | 0x389 ENGINE_LOAD |  |
 | 05 | Coolant temperature | 0 | x 1 - 40 degC |  | yes | 0x324 COOLANT_TEMP | The engine computer gives this in 67 instead |
-| 06 | Short term fuel trim, bank 1 | 0 | x 0.78125 - 100 % | yes |  |  |  |
-| 07 | Long term fuel trim, bank 1 | 0 | x 0.78125 - 100 % | yes |  |  |  |
-| 08 | Short term fuel trim, bank 2 | 0 | x 0.78125 - 100 % | yes |  |  |  |
-| 09 | Long term fuel trim, bank 2 | 0 | x 0.78125 - 100 % | yes |  |  |  |
-| 0B | Intake manifold pressure | 0 | x 1 kPa | yes |  |  |  |
+| 06 | Short term fuel trim, bank 1 | 0 | x 0.78125 - 100 % | yes |  | not checked |  |
+| 07 | Long term fuel trim, bank 1 | 0 | x 0.78125 - 100 % | yes |  | not checked |  |
+| 08 | Short term fuel trim, bank 2 | 0 | x 0.78125 - 100 % | yes |  | not checked |  |
+| 09 | Long term fuel trim, bank 2 | 0 | x 0.78125 - 100 % | yes |  | not checked |  |
+| 0B | Intake manifold pressure | 0 | x 1 kPa | yes |  | no |  |
 | 0C | Engine rpm | 0-1 | x 0.25 rpm | yes | yes | 0x17C ENGINE_RPM | Matches 0x17C within 1 rpm on a drive |
 | 0D | Vehicle speed | 0 | x 1 km/h | yes | yes | 0x158, 0x309 | Matches 0x158 within 0.2 km/h on a drive |
-| 0E | Ignition timing advance, cylinder 1 | 0 | x 0.5 - 64 deg | yes |  |  |  |
+| 0E | Ignition timing advance, cylinder 1 | 0 | x 0.5 - 64 deg | yes |  | not checked |  |
 | 11 | Absolute throttle position | 0 | x 0.392157 % | yes | yes | 0x389 THROTTLE_PLATE | Scan tools may call it absolute throttle position, or TP |
-| 15 | Oxygen sensor voltage, bank 1 sensor 2 | 0 | x 0.005 V | yes |  |  |  |
-| 15 | Fuel trim from that sensor | 1 | x 0.78125 - 100 % | yes |  |  | Raw 255 means the sensor is not used for trim |
-| 19 | Oxygen sensor voltage, bank 2 sensor 2 | 0 | x 0.005 V | yes |  |  |  |
-| 19 | Fuel trim from that sensor | 1 | x 0.78125 - 100 % | yes |  |  | Raw 255 means the sensor is not used for trim |
-| 1F | Time since engine start | 0-1 | x 1 s | yes | yes |  |  |
-| 21 | Distance driven with the check engine light on | 0-1 | x 1 km | yes | yes |  |  |
-| 23 | Fuel rail pressure | 0-1 | x 10 kPa | yes |  |  |  |
-| 24 | Air-fuel ratio (lambda), bank 1 sensor 1 | 0-1 | x 3.05176e-05 | yes |  |  | 1.0 is the ideal mixture |
-| 24 | Oxygen sensor voltage, bank 1 sensor 1 | 2-3 | x 0.00012207 V | yes |  |  |  |
-| 28 | Air-fuel ratio (lambda), bank 2 sensor 1 | 0-1 | x 3.05176e-05 | yes |  |  | 1.0 is the ideal mixture |
-| 28 | Oxygen sensor voltage, bank 2 sensor 1 | 2-3 | x 0.00012207 V | yes |  |  |  |
-| 2C | Commanded EGR | 0 | x 0.392157 % | yes |  |  |  |
-| 2D | EGR error | 0 | x 0.78125 - 100 % | yes |  |  | Reads 99.2% while EGR is commanded off, which means nothing |
-| 2E | Commanded evaporative purge | 0 | x 0.392157 % | yes |  |  |  |
+| 15 | Oxygen sensor voltage, bank 1 sensor 2 | 0 | x 0.005 V | yes |  | not checked |  |
+| 15 | Fuel trim from that sensor | 1 | x 0.78125 - 100 % | yes |  | not checked | Raw 255 means the sensor is not used for trim |
+| 19 | Oxygen sensor voltage, bank 2 sensor 2 | 0 | x 0.005 V | yes |  | not checked |  |
+| 19 | Fuel trim from that sensor | 1 | x 0.78125 - 100 % | yes |  | not checked | Raw 255 means the sensor is not used for trim |
+| 1F | Time since engine start | 0-1 | x 1 s | yes | yes | not checked |  |
+| 21 | Distance driven with the check engine light on | 0-1 | x 1 km | yes | yes | not checked |  |
+| 23 | Fuel rail pressure | 0-1 | x 10 kPa | yes |  | not checked |  |
+| 24 | Air-fuel ratio (lambda), bank 1 sensor 1 | 0-1 | x 3.05176e-05 | yes |  | not checked | 1.0 is the ideal mixture |
+| 24 | Oxygen sensor voltage, bank 1 sensor 1 | 2-3 | x 0.00012207 V | yes |  | not checked |  |
+| 28 | Air-fuel ratio (lambda), bank 2 sensor 1 | 0-1 | x 3.05176e-05 | yes |  | not checked | 1.0 is the ideal mixture |
+| 28 | Oxygen sensor voltage, bank 2 sensor 1 | 2-3 | x 0.00012207 V | yes |  | not checked |  |
+| 2C | Commanded EGR | 0 | x 0.392157 % | yes |  | not checked |  |
+| 2D | EGR error | 0 | x 0.78125 - 100 % | yes |  | not checked | Reads 99.2% while EGR is commanded off, which means nothing |
+| 2E | Commanded evaporative purge | 0 | x 0.392157 % | yes |  | not checked |  |
 | 2F | Fuel level | 0 | x 0.392157 % | yes |  | 0x326 FUEL_LEVEL_RAW | 43.5% while 0x326 read 135 to 136 |
-| 30 | Warm-ups since codes were cleared | 0 | x 1 | yes | yes |  | Stops counting at 255 |
-| 31 | Distance since codes were cleared | 0-1 | x 1 km | yes | yes |  | Left out of the example session |
-| 32 | Evaporative system vapor pressure | 0-1 signed | x 0.25 Pa | yes |  |  | Signed. Some lists use an offset of 8192 instead; the signed form matches the scan tool here |
-| 33 | Barometric pressure | 0 | x 1 kPa | yes | yes |  |  |
-| 3C | Catalyst temperature, bank 1 sensor 1 | 0-1 | x 0.1 - 40 degC | yes |  |  | Did not move in two minutes of idling |
-| 3D | Catalyst temperature, bank 2 sensor 1 | 0-1 | x 0.1 - 40 degC | yes |  |  | Did not move in two minutes of idling |
+| 30 | Warm-ups since codes were cleared | 0 | x 1 | yes | yes | not checked | Stops counting at 255 |
+| 31 | Distance since codes were cleared | 0-1 | x 1 km | yes | yes | not checked | Left out of the example session |
+| 32 | Evaporative system vapor pressure | 0-1 signed | x 0.25 Pa | yes |  | not checked | Signed. Some lists use an offset of 8192 instead; the signed form matches the scan tool here |
+| 33 | Barometric pressure | 0 | x 1 kPa | yes | yes | not checked |  |
+| 3C | Catalyst temperature, bank 1 sensor 1 | 0-1 | x 0.1 - 40 degC | yes |  | not checked | Did not move in two minutes of idling |
+| 3D | Catalyst temperature, bank 2 sensor 1 | 0-1 | x 0.1 - 40 degC | yes |  | not checked | Did not move in two minutes of idling |
 | 42 | Control module voltage | 0-1 | x 0.001 V | yes | yes | 0x367 BATTERY_VOLTAGE |  |
-| 43 | Absolute load | 0-1 | x 0.392157 % | yes |  |  |  |
-| 44 | Commanded air-fuel ratio (lambda) | 0-1 | x 3.05176e-05 | yes |  |  |  |
-| 45 | Relative throttle position | 0 | x 0.392157 % |  | yes |  |  |
-| 47 | Absolute throttle position B | 0 | x 0.392157 % | yes | yes |  |  |
-| 49 | Gas pedal position D | 0 | x 0.392157 % | yes | yes |  | Rests near 19%. Not matched with 0x17C yet, since the pedal was not touched |
-| 4A | Gas pedal position E | 0 | x 0.392157 % | yes | yes |  | Rests near 9% |
-| 55 | Short term rear oxygen sensor trim, bank 1 | 0 | x 0.78125 - 100 % | yes |  |  |  |
-| 56 | Long term rear oxygen sensor trim, bank 1 | 0 | x 0.78125 - 100 % | yes |  |  |  |
-| 57 | Short term rear oxygen sensor trim, bank 2 | 0 | x 0.78125 - 100 % | yes |  |  |  |
-| 58 | Long term rear oxygen sensor trim, bank 2 | 0 | x 0.78125 - 100 % | yes |  |  |  |
-| 66 | Mass air flow, sensor A | 1-2 | x 0.03125 g/s | yes |  |  | First byte says which sensors exist: only A |
+| 43 | Absolute load | 0-1 | x 0.392157 % | yes |  | not checked |  |
+| 44 | Commanded air-fuel ratio (lambda) | 0-1 | x 3.05176e-05 | yes |  | not checked |  |
+| 45 | Relative throttle position | 0 | x 0.392157 % |  | yes | not checked |  |
+| 47 | Absolute throttle position B | 0 | x 0.392157 % | yes | yes | not checked |  |
+| 49 | Gas pedal position D | 0 | x 0.392157 % | yes | yes | not checked | Rests near 19%. Not matched with 0x17C yet, since the pedal was not touched |
+| 4A | Gas pedal position E | 0 | x 0.392157 % | yes | yes | not checked | Rests near 9% |
+| 55 | Short term rear oxygen sensor trim, bank 1 | 0 | x 0.78125 - 100 % | yes |  | not checked |  |
+| 56 | Long term rear oxygen sensor trim, bank 1 | 0 | x 0.78125 - 100 % | yes |  | not checked |  |
+| 57 | Short term rear oxygen sensor trim, bank 2 | 0 | x 0.78125 - 100 % | yes |  | not checked |  |
+| 58 | Long term rear oxygen sensor trim, bank 2 | 0 | x 0.78125 - 100 % | yes |  | not checked |  |
+| 66 | Mass air flow, sensor A | 1-2 | x 0.03125 g/s | yes |  | no | First byte says which sensors exist: only A |
 | 67 | Coolant temperature 1 | 1 | x 1 - 40 degC | yes |  | 0x324 COOLANT_TEMP | First byte says which sensors exist: both |
-| 67 | Coolant temperature 2 | 2 | x 1 - 40 degC | yes |  |  | Reads lower than the first, so probably measured nearer the radiator (a guess) |
+| 67 | Coolant temperature 2 | 2 | x 1 - 40 degC | yes |  | not checked | Reads lower than the first, so probably measured nearer the radiator (a guess) |
 | 68 | Intake air temperature, bank 1 sensor 1 | 1 | x 1 - 40 degC | yes |  | 0x324 INTAKE_AIR_TEMP | First byte says which sensors exist: only this one |
-| 6C | Commanded throttle, actuator A | 1 | x 0.392157 % | yes |  |  | First byte says which values exist: only A |
-| 6C | Relative throttle, A | 2 | x 0.392157 % | yes |  |  |  |
-| 9F | Fuel system A use, bank 1 | 1 | x 0.392157 % | yes |  |  | First byte says which values exist. Read as 100% for both banks |
-| 9F | Fuel system A use, bank 2 | 3 | x 0.392157 % | yes |  |  |  |
+| 6C | Commanded throttle, actuator A | 1 | x 0.392157 % | yes |  | not checked | First byte says which values exist: only A |
+| 6C | Relative throttle, A | 2 | x 0.392157 % | yes |  | not checked |  |
+| 9F | Fuel system A use, bank 1 | 1 | x 0.392157 % | yes |  | not checked | First byte says which values exist. Read as 100% for both banks |
+| 9F | Fuel system A use, bank 2 | 3 | x 0.392157 % | yes |  | not checked |  |
 
 Not offered by either module: ambient temperature, oil temperature, fuel rate and engine torque. Every standard value, including the ones this van does not offer, is in [`standard_values.csv`](../data/third_party/obdex/standard_values.csv).
 

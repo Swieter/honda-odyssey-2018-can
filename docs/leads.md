@@ -2,7 +2,7 @@
 
 What is still unexplained on the main bus, our best idea for each, and the test that would settle it. Everything here is a guess unless it says otherwise. If you have a similar van and can run one of these, please open an issue with the result.
 
-About 24% of the bits that change have no label. Most of them sit in 0x440 and 0x64F, which send pages of values in turn.
+About 24% of the bits that change have no label. About a third of those are in 0x440 and 0x64F, which send pages of values in turn.
 
 ## Signals in the map that need one good test
 

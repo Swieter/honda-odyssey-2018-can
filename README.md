@@ -14,6 +14,17 @@ My van surged on the highway while openpilot was driving, and I needed to read i
 
 I like to "Build awesome things, with great people, have fun and make money". More at [www.swieter.net](https://www.swieter.net).
 
+## Broadcast or inquiry
+
+The van's data comes in two kinds, and this repo keeps them apart.
+
+| Kind | What it means | Where to look |
+|---|---|---|
+| Broadcast | The van sends it all the time. A device that only listens can read it. | [`docs/messages.md`](docs/messages.md) and the DBC files |
+| Inquiry | A module sends it only when something asks, such as a scan tool. It is not in a normal recording. | [`docs/obd.md`](docs/obd.md) |
+
+A few values come both ways, such as engine rpm and coolant temperature. The live values table in `docs/obd.md` shows which ones we have matched.
+
 ## What is here
 
 | File | What it is |
@@ -33,6 +44,8 @@ I like to "Build awesome things, with great people, have fun and make money". Mo
 
 ## What the labels mean
 
+The labels and counts here cover broadcast data only.
+
 | Label | Meaning | Signals |
 |---|---|---|
 | Proven | Checked on this van against something independent: GPS, a gyro, the fuel pump, a scan tool, button presses at known times, the dash display. Also used where openpilot relies on the signal to drive this van every day; 11 of them rest on that alone. | 149 |
@@ -46,6 +59,8 @@ Counting bits instead of messages: about 1,270 data bits on the main bus changed
 Of the 26 unknown messages, 16 have never changed apart from their counter and checksum, so there is nothing in them to decode yet.
 
 ## The useful ones
+
+Everything in this table is broadcast.
 
 | You want | Message | Where | Notes |
 |---|---|---|---|
@@ -95,9 +110,14 @@ The starting point was the Honda files in [opendbc](https://github.com/commaai/o
 
 ## Not found on this bus
 
-Hazard flashers, horn, power windows, steering wheel volume, back row seat belts, seat memory, seat heaters, cabin temperature and fan settings, fog lights, rear wiper and washer, blind spot warning lights, trip meters, average mpg and range, air flow and intake pressure. We looked for each one. For the blind spot lights, we compared every bit with 236 passes seen by the front radar over about 15 hours of highway driving, and none followed them. Speed limit and stop signs are not there either: the camera message that carries them on some other Hondas (0x35E) was all zeros for 17 hours of driving. Many body functions on a Honda live on a separate, slower body bus that we did not have a connection to.
+Hazard flashers, horn, power windows, steering wheel volume, back row seat belts, seat memory, seat heaters, cabin temperature and fan settings, fog lights, rear wiper and washer, blind spot warning lights, trip meters, average mpg and range, air flow and intake pressure. We looked for each one in the broadcast data. For the blind spot lights, we compared every bit with 236 passes seen by the front radar over about 15 hours of highway driving, and none followed them. Speed limit and stop signs are not there either: the camera message that carries them on some other Hondas (0x35E) was all zeros for 17 hours of driving. Many body functions on a Honda live on a separate, slower body bus that we did not have a connection to.
 
-The van does offer more when asked, such as tire temperatures, transmission fluid temperature and range. See [`docs/obd.md`](docs/obd.md).
+Three of these can be had by asking. See [`docs/obd.md`](docs/obd.md).
+
+- Air flow and intake pressure: this van answered a normal scan tool with both.
+- Range: [OBDb](https://github.com/OBDb/Honda-Odyssey) has a Honda-specific request for it, with answers recorded from a 2018 Odyssey. We have not asked this van.
+
+OBDb also has requests for tire temperatures and transmission fluid temperature, which we have not found in the broadcast data. We have not tried those on this van either. We have not found a request for the rest of the list.
 
 ## Try it
 
