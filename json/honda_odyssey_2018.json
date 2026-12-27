@@ -4035,7 +4035,7 @@
      "signals": [
       {
        "name": "FUEL_GAUGE_SENDING_UNIT_INPUT",
-       "description": "Fuel level, and higher means emptier. Full pins at 22, half is about 130, empty about 200. Gallons used is roughly 0.122 x (raw - 53). This is the raw reading: steady when parked, but it swings by 20 or more either way on the road as the fuel sloshes. See docs/how-it-was-checked.md. A scan tool's fuel level percent is about 118.1 minus 0.555 times this.",
+       "description": "Fuel level, and higher means emptier. A full tank is about 53, half is about 130, empty about 200. Right after a fill it reads 22, which means above the sender's range, and stays there for the first gallon or so. Gallons used is roughly 0.12 x (raw - 53). This is the raw reading: steady when parked, but it swings by 20 or more either way on the road as the fuel sloshes. See docs/how-it-was-checked.md. A scan tool's fuel level percent is about 118.1 minus 0.555 times this.",
        "start_bit": 15,
        "length": 8,
        "byte_order": "big",
@@ -4044,7 +4044,7 @@
        "offset": 0,
        "unit": "raw",
        "status": "proven",
-       "evidence": "Two fill-ups at the pump and several gauge readings. Good to about 1 gallon. Scan tool on two drives: fuel level percent = 118.1 - 0.555 x raw, within 1 point in 95% of 3,515 replies, from 10% to 46%. Speeding up and turning explain most of the short swings in most of about 20 drives",
+       "evidence": "A fill to the pump's click, recorded with the engine running: 15.038 gallons took it from 179 to about 53 in a straight line, then it jumped to 22. That is 0.119 gallons per count. Two earlier fill-ups and several gauge readings agree within about 1 gallon. Scan tool on two drives: fuel level percent = 118.1 - 0.555 x raw, within 1 point in 95% of 3,515 replies, from 10% to 46%. Speeding up and turning explain most of the short swings in most of about 20 drives",
        "source": "this project",
        "name_source": "Honda",
        "honda": {

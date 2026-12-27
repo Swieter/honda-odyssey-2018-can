@@ -15,7 +15,7 @@ The data is 24 recordings, about 20 hours, including two parked tests of 52 and 
 | Steering angle, 0x156 | Yaw rate divided by speed, 3 to 10 m/s | r 0.998 |
 | Brake pedal, 0x1A4 | Measured deceleration | r 0.94 |
 | Fuel used, 0x324 | A tank-to-tank leg | 44.3 L counted, 46.3 L at the pump |
-| Fuel level, 0x326 | Two fill-ups and several gauge readings | Within about 1 gallon |
+| Fuel level, 0x326 | A 15.038 gallon fill recorded with the engine running, two earlier fill-ups and several gauge readings | 0.119 gallons per count on the recorded fill; the others within about 1 gallon |
 | Tire pressure, 0x335 | Dash display and a pump gauge | 38 psi on all four; later 30 and 31 psi on the two left tires |
 | Coolant, 0x324 | Scan tool, 79 replies near 74 C | Same in 77, 1 degree C off in 2 |
 | Intake air, 0x324 | Scan tool, 27 replies near 41 C | Same in 25, 1 degree C off in 2 |
@@ -139,6 +139,7 @@ The whole live data list was paged through while driving, 36 and 47 minutes. The
 
 - **Parked:** it stayed between 132 and 136 for 52 minutes of idling.
 - **Driving:** it swings by 20 or more either way, because the fuel moves in the tank. Speeding up by 1 m/s² raises it by about 7, and 1 m/s² of sideways acceleration moves it by about 13. Those two explained 70 to 87% of the short swings in most of about 20 drives. Road slope was not tested.
+- **A fill-up, recorded:** stopped at the pump it read a steady 179. While 15.038 gallons went in, it fell in a straight line for about 90 seconds to about 53, then jumped to 22 when the pump clicked off. It still read 22 after 35 minutes of driving. So 22 means the fuel is above the sender's range, and a full tank starts at about 53. The straight line suggests the sender is even from about a quarter tank to full, if the pump flowed steadily.
 - **Over a tank:** it follows fuel used and jumps back at fill-ups. The gallons formula is good to about 1 gallon. A scan tool's fuel percent follows the raw value closely, see the scan tool drives above.
 
 A [thesis written with Scania](https://www.fs.isy.liu.se/Publications/MSc/08_EX_4184_PW.pdf) describes two ways to smooth a fuel reading: a slow low-pass filter, or combining the level with fuel used. On this van, fuel used is in 0x324.

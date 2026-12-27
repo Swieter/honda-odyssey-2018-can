@@ -1,5 +1,9 @@
 # Changes
 
+## 2026-12-27
+
+- Fuel level in 0x326: a recorded 15.038 gallon fill gives 0.119 gallons per count. A full tank is about raw 53, and 22 is the reading above the sender's range.
+
 ## 2026-12-26
 
 - Scan tool on two drives, about 90,000 answers. PEDAL_GAS in 0x17C matches the scan tool's pedal positions, and the raw fuel level in 0x326 now has a formula for the scan tool's percent. `data/obd/live_values.csv` says for each value whether a broadcast signal matches it. Values with no match, such as ignition timing and fuel rail pressure, now say `no`.
