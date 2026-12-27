@@ -110,6 +110,18 @@ One 25-minute drive with the scan tool showing live data the whole way.
 - **Scan tool:** engine load matched 0x389 in 98% of 9,435 replies. Rpm matched within 1 rpm and speed within 0.2 km/h. The tool only keeps asking for the lines on its screen, so throttle and air flow were read just once or twice.
 - **Both computers answer:** the tool sends each question to every module at once. The engine and transmission computers both reply, and the tool shows the one you picked.
 - **LKAS button:** 13 presses, 13 changes in 0x33D.
+
+## Scan tool on two more drives
+
+The whole live data list was paged through while driving, 36 and 47 minutes. The van answered all 90,583 questions, about 19 a second. The broadcast messages kept their normal rates and the bus logged no errors.
+
+- **Gas pedal:** with the pedal pressed, pedal position D is 0.253 x PEDAL_GAS + 21.6 (r 0.999, 437 replies) and E is 0.126 x PEDAL_GAS + 10.7 (r 0.996). With the foot off, D rests at 19.6% and PEDAL_GAS stays 0 until D is about 22%.
+- **Fuel level:** percent = 118.1 - 0.555 x the raw value in 0x326, within 1 point in 95% of 3,515 replies, from 10% to 46%.
+- **Load, rpm, speed, throttle:** matched again. Load was within 0.2% in 95% of 6,336 replies.
+- **Coolant and intake air** (values 67 and 68): within 1 °C of 0x324.
+- **Voltage:** moved too little to compare well. The engine computer read about 0.08 V below the battery sensor and the transmission about 0.25 V below.
+- **No match in the broadcast data:** ignition timing, fuel rail pressure, air-fuel ratio, oxygen sensors, fuel trims, catalyst temperature, purge, EGR, tank vapor pressure and the second coolant sensor. We compared each with every broadcast byte.
+- **Air flow and intake pressure** are not broadcast. Engine speed times load follows air flow (r 0.995), and load follows intake pressure (r 0.99).
 - **Distance button:** 8 presses, 8 steps in the same order. That settled the 2 and 3 bar codes.
 - **Shift paddles:** the picked gear shows in 0x1A3 while driving. Nothing on this bus moves when they are pressed in Park.
 
@@ -127,7 +139,7 @@ One 25-minute drive with the scan tool showing live data the whole way.
 
 - **Parked:** it stayed between 132 and 136 for 52 minutes of idling.
 - **Driving:** it swings by 20 or more either way, because the fuel moves in the tank. Speeding up by 1 m/s² raises it by about 7, and 1 m/s² of sideways acceleration moves it by about 13. Those two explained 70 to 87% of the short swings in most of about 20 drives. Road slope was not tested.
-- **Over a tank:** it follows fuel used and jumps back at fill-ups. The gallons formula is good to about 1 gallon. A scan tool's fuel percentage came out about 5 points lower than the formula.
+- **Over a tank:** it follows fuel used and jumps back at fill-ups. The gallons formula is good to about 1 gallon. A scan tool's fuel percent follows the raw value closely, see the scan tool drives above.
 
 A [thesis written with Scania](https://www.fs.isy.liu.se/Publications/MSc/08_EX_4184_PW.pdf) describes two ways to smooth a fuel reading: a slow low-pass filter, or combining the level with fuel used. On this van, fuel used is in 0x324.
 
@@ -137,4 +149,4 @@ A [thesis written with Scania](https://www.fs.isy.liu.se/Publications/MSc/08_EX_
 - One van. Another trim may have other messages.
 - The low fuel light and remote start each rest on a single event.
 - The rear right tire is known because the other three were pumped up one at a time. It was not tested by itself.
-- Most scan tool readings were taken with the van parked and the engine idling. Only load, rpm, speed, coolant, throttle, air flow and intake pressure were followed on a drive.
+- The scan tool values with no broadcast match were each on screen for only 1 to 7 minutes of driving.

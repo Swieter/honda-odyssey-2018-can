@@ -468,7 +468,7 @@
      "signals": [
       {
        "name": "PEDAL_GAS",
-       "description": "How far the driver is pressing the gas pedal.",
+       "description": "How far the driver is pressing the gas pedal. 0 until the pedal has moved a little. A scan tool's pedal position D is about 0.253 times this plus 21.6%.",
        "start_bit": 7,
        "length": 8,
        "byte_order": "big",
@@ -476,7 +476,7 @@
        "scale": 1,
        "offset": 0,
        "status": "proven",
-       "evidence": "openpilot reads it every day. With cruise off, the throttle plate in 0x389 follows it, r 0.83 to 0.93 on 19 drives",
+       "evidence": "openpilot reads it every day. With cruise off, the throttle plate in 0x389 follows it, r 0.83 to 0.93 on 19 drives. Scan tool on a drive, pedal pressed: r 0.999 with pedal position D (437 replies) and 0.996 with E (436)",
        "source": "opendbc",
        "name_source": "opendbc"
       },
@@ -4035,7 +4035,7 @@
      "signals": [
       {
        "name": "FUEL_GAUGE_SENDING_UNIT_INPUT",
-       "description": "Fuel level, and higher means emptier. Full pins at 22, half is about 130, empty about 200. Gallons used is roughly 0.122 x (raw - 53). This is the raw reading: steady when parked, but it swings by 20 or more either way on the road as the fuel sloshes. See docs/how-it-was-checked.md.",
+       "description": "Fuel level, and higher means emptier. Full pins at 22, half is about 130, empty about 200. Gallons used is roughly 0.122 x (raw - 53). This is the raw reading: steady when parked, but it swings by 20 or more either way on the road as the fuel sloshes. See docs/how-it-was-checked.md. A scan tool's fuel level percent is about 118.1 minus 0.555 times this.",
        "start_bit": 15,
        "length": 8,
        "byte_order": "big",
@@ -4044,7 +4044,7 @@
        "offset": 0,
        "unit": "raw",
        "status": "proven",
-       "evidence": "Two fill-ups at the pump and several gauge readings. Good to about 1 gallon. A scan tool said 43.5% full at raw 135. Speeding up and turning explain most of the short swings in most of about 20 drives",
+       "evidence": "Two fill-ups at the pump and several gauge readings. Good to about 1 gallon. Scan tool on two drives: fuel level percent = 118.1 - 0.555 x raw, within 1 point in 95% of 3,515 replies, from 10% to 46%. Speeding up and turning explain most of the short swings in most of about 20 drives",
        "source": "this project",
        "name_source": "Honda",
        "honda": {

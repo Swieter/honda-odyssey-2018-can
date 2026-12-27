@@ -182,7 +182,7 @@ Gas and brake pedals, engine speed, cruise state.
 
 | Signal | Description | Where | Scale | Values | Status | Evidence | Name from |
 |---|---|---|---|---|---|---|---|
-| PEDAL_GAS | How far the driver is pressing the gas pedal. | byte 0 |  |  | Proven | openpilot reads it every day. With cruise off, the throttle plate in 0x389 follows it, r 0.83 to 0.93 on 19 drives | opendbc |
+| PEDAL_GAS | How far the driver is pressing the gas pedal. 0 until the pedal has moved a little. A scan tool's pedal position D is about 0.253 times this plus 21.6%. | byte 0 |  |  | Proven | openpilot reads it every day. With cruise off, the throttle plate in 0x389 follows it, r 0.83 to 0.93 on 19 drives. Scan tool on a drive, pedal pressed: r 0.999 with pedal position D (437 replies) and 0.996 with E (436) | opendbc |
 | ENGINE_SPEED | Engine speed. This is the one to use for a tachometer. | bytes 2-3 | rpm |  | Proven | Idles near 716 stopped in both Park and Drive; matches the copy in 0x1DC within 1 rpm (median) | Honda |
 | GAS_PRESSED | 1 while the driver is on the gas. | byte 4 bit 7 |  | 0 = gas pedal released; 1 = gas pedal pressed | Proven | Agrees with PEDAL_GAS above zero 99.8% of the time or better, 5 drives | opendbc |
 | ACC_STATUS | 1 while cruise control is active. | byte 4 bit 6 |  | 0 = cruise not active; 1 = cruise active | Proven | openpilot reads it every day. Went off after 36 of 36 presses of CANCEL | opendbc |
@@ -452,7 +452,7 @@ Fuel level, turn signals and dash switches.
 
 | Signal | Description | Where | Scale | Values | Status | Evidence | Name from |
 |---|---|---|---|---|---|---|---|
-| FUEL_GAUGE_SENDING_UNIT_INPUT | Fuel level, and higher means emptier. Full pins at 22, half is about 130, empty about 200. Gallons used is roughly 0.122 x (raw - 53). This is the raw reading: steady when parked, but it swings by 20 or more either way on the road as the fuel sloshes. See docs/how-it-was-checked.md. | byte 1 | raw |  | Proven | Two fill-ups at the pump and several gauge readings. Good to about 1 gallon. A scan tool said 43.5% full at raw 135. Speeding up and turning explain most of the short swings in most of about 20 drives | Honda |
+| FUEL_GAUGE_SENDING_UNIT_INPUT | Fuel level, and higher means emptier. Full pins at 22, half is about 130, empty about 200. Gallons used is roughly 0.122 x (raw - 53). This is the raw reading: steady when parked, but it swings by 20 or more either way on the road as the fuel sloshes. See docs/how-it-was-checked.md. A scan tool's fuel level percent is about 118.1 minus 0.555 times this. | byte 1 | raw |  | Proven | Two fill-ups at the pump and several gauge readings. Good to about 1 gallon. Scan tool on two drives: fuel level percent = 118.1 - 0.555 x raw, within 1 point in 95% of 3,515 replies, from 10% to 46%. Speeding up and turning explain most of the short swings in most of about 20 drives | Honda |
 | CMBS_BUTTON | 3 while the collision braking (CMBS) button is held. Hold about 2 s to switch it. | byte 2 bits 6-5 |  | 0 = released; 3 = pressed | Proven | Parked test at noted times: 7 presses | opendbc |
 | REVERSE_LIGHT | 1 in Reverse. | byte 2 bit 2 |  | 0 = off; 1 = on | Proven | Agrees with the shifter position 99.9% of the time, 5 drives | opendbc |
 | DRIVERS_DOOR_OPEN | Driver door open. | byte 2 bit 1 |  | 0 = closed; 1 = open | Proven | Agrees with 0x405 DOOR_OPEN_FL 99.9% of the time, 5 drives | opendbc |

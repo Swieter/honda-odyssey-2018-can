@@ -2,6 +2,7 @@
 
 ## 2026-12-26
 
+- Scan tool on two drives, about 90,000 answers. PEDAL_GAS in 0x17C matches the scan tool's pedal positions, and the raw fuel level in 0x326 now has a formula for the scan tool's percent. `data/obd/live_values.csv` says for each value whether a broadcast signal matches it. Values with no match, such as ignition timing and fuel rail pressure, now say `no`.
 - 32 proven signals now use Honda's official names. See [`docs/honda-names.md`](docs/honda-names.md).
 - Every message and signal has a description. Codes and switches have a value list.
 - New JSON file with the whole map: `json/honda_odyssey_2018.json`.
