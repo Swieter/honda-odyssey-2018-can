@@ -1,5 +1,13 @@
 # Changes
 
+## 2026-12-29
+
+- THROTTLE_OPENING in 0x17C and THROTTLE_PLATE in 0x389 are 8 bits wide, not 7. The top bit only shows under heavy throttle.
+- Fuel level in 0x326: the scan tool percent formula now covers a full tank down to 17% (120.3 - 0.571 x raw). A second recorded fill gives 0.120 gallons per count.
+- ECON_ON_2 in 0x37C followed ECON on a drive too, 8 of 8 changes. Still a best guess until there are more.
+- BEEP in 0x33D moves from not tested to best guess: it read 1 once with a road departure warning.
+- Two unexplained bits noted in `docs/leads.md`: 0x405 byte 6 bit 0 (probably dash brightness) and 0x374 byte 5 bit 1.
+
 ## 2026-12-27
 
 - Fuel level in 0x326: a recorded 15.038 gallon fill gives 0.119 gallons per count. A full tank is about raw 53, and 22 is the reading above the sender's range.

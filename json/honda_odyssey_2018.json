@@ -639,14 +639,14 @@
       {
        "name": "THROTTLE_OPENING",
        "description": "Throttle opening above closed. 0 is closed.",
-       "start_bit": 14,
-       "length": 7,
+       "start_bit": 15,
+       "length": 8,
        "byte_order": "big",
        "signed": false,
        "scale": 1,
        "offset": 0,
        "status": "proven",
-       "evidence": "About 1.22 times THROTTLE_PLATE in 0x389, minus 36: r 0.99 or better on 17 of 20 drives, and 0.92 to 0.98 on the other 3. Follows the scan tool throttle too, r 0.997",
+       "evidence": "About 1.22 times THROTTLE_PLATE in 0x389, minus 36: r 0.99 or better on 17 of 20 drives, and 0.92 to 0.98 on the other 3. Follows the scan tool throttle too, r 0.997. The top bit was only seen set under heavy throttle on one long highway drive, which is why the field is 8 bits",
        "source": "this project",
        "name_source": "ours"
       },
@@ -2672,7 +2672,7 @@
        "scale": 1,
        "offset": 0,
        "status": "proven",
-       "evidence": "Parked test at noted times: 6 of 6 changes",
+       "evidence": "Parked test at noted times: 6 of 6 changes. On a later drive it came on and went off at the times written down",
        "source": "opendbc",
        "name_source": "Honda",
        "values": [
@@ -4035,7 +4035,7 @@
      "signals": [
       {
        "name": "FUEL_GAUGE_SENDING_UNIT_INPUT",
-       "description": "Fuel level, and higher means emptier. A full tank is about 53, half is about 130, empty about 200. Right after a fill it reads 22, which means above the sender's range, and stays there for the first gallon or so. Gallons used is roughly 0.12 x (raw - 53). This is the raw reading: steady when parked, but it swings by 20 or more either way on the road as the fuel sloshes. See docs/how-it-was-checked.md. A scan tool's fuel level percent is about 118.1 minus 0.555 times this.",
+       "description": "Fuel level, and higher means emptier. A full tank is about 53, half is about 130, empty about 200. Right after a fill it reads 22, which means above the sender's range, and stays there for the first gallon or so. Gallons used is roughly 0.12 x (raw - 53). This is the raw reading: steady when parked, but it swings by 20 or more either way on the road as the fuel sloshes. See docs/how-it-was-checked.md. A scan tool's fuel level percent is about 120.3 minus 0.571 times this, and the tool stops at 94.9% while this reads 22.",
        "start_bit": 15,
        "length": 8,
        "byte_order": "big",
@@ -4044,7 +4044,7 @@
        "offset": 0,
        "unit": "raw",
        "status": "proven",
-       "evidence": "A fill to the pump's click, recorded with the engine running: 15.038 gallons took it from 179 to about 53 in a straight line, then it jumped to 22. That is 0.119 gallons per count. Two earlier fill-ups and several gauge readings agree within about 1 gallon. Scan tool on two drives: fuel level percent = 118.1 - 0.555 x raw, within 1 point in 95% of 3,515 replies, from 10% to 46%. Speeding up and turning explain most of the short swings in most of about 20 drives",
+       "evidence": "A fill to the pump's click, recorded with the engine running: 15.038 gallons took it from 179 to about 53 in a straight line, then it jumped to 22. That is 0.119 gallons per count. A second recorded fill, 11.663 gallons from 150, gives 0.120. Two smaller fills with the engine off at the pump gave 0.127 and 0.142, so the top of the tank may hold more per count; their starting readings were taken while still rolling and are less sure. Scan tool on a five hour drive, from a full tank down to 17%: fuel level percent = 120.3 - 0.571 x raw on five-minute medians, spread 0.4 points. An earlier fit on two short drives, 118.1 - 0.555 x raw from 10% to 46%, is within about 0.7 points of it. Speeding up and turning explain most of the short swings in most of about 20 drives",
        "source": "this project",
        "name_source": "Honda",
        "honda": {
@@ -4954,8 +4954,8 @@
        "signed": false,
        "scale": 1,
        "offset": 0,
-       "status": "untested",
-       "evidence": "Never changed in our drives",
+       "status": "guess",
+       "evidence": "Read 1 once, for about a second, together with a road departure warning. 0 in every other drive",
        "source": "opendbc",
        "name_source": "opendbc",
        "values": [
@@ -5567,7 +5567,8 @@
      "counter": true,
      "checksum": true,
      "status": "proven",
-     "unlabeled_changing_bits": 1,
+     "unlabeled_changing_bits": 2,
+     "notes": "Byte 5 bit 1 was on once for 7 seconds while parking, cause not known.",
      "signals": [
       {
        "name": "AMBIENT_TEMPERATURE_INPUT",
@@ -6196,7 +6197,7 @@
        "scale": 1,
        "offset": 0,
        "status": "guess",
-       "evidence": "6 of 6 changes in a parked test, but the same bit also changed in drives with ECON off",
+       "evidence": "Followed ECON_SWITCH in 0x221 within 0.1 s on all 8 changes seen: 6 in a parked test and one on, one off on a highway drive. It was 0 the rest of the time. Four changes each way is short of the five we ask for",
        "source": "this project",
        "name_source": "ours",
        "values": [
@@ -6350,15 +6351,15 @@
       {
        "name": "THROTTLE_PLATE",
        "description": "How far the throttle plate is open, the same number a scan tool shows as absolute throttle position (value 11). It never reads zero, since a closed plate sits near 14%.",
-       "start_bit": 22,
-       "length": 7,
+       "start_bit": 23,
+       "length": 8,
        "byte_order": "big",
        "signed": false,
        "scale": 0.392157,
        "offset": 0,
        "unit": "%",
        "status": "proven",
-       "evidence": "Scan tool on a drive: 5,962 replies from 14% to 34%, within one count in 96% of them",
+       "evidence": "Scan tool on a drive: 5,962 replies from 14% to 34%, within one count in 96% of them. On a long highway drive it went above 127 under heavy throttle, up to 141 (55%), so the field is 8 bits",
        "source": "this project",
        "name_source": "ours"
       },
@@ -6804,7 +6805,8 @@
      "counter": true,
      "checksum": true,
      "status": "proven",
-     "unlabeled_changing_bits": 9,
+     "unlabeled_changing_bits": 10,
+     "notes": "Byte 6 bit 0 came on once during a drive and stayed on through the next start. Probably the dash brightness being turned down from full; not tested.",
      "signals": [
       {
        "name": "LOW_FUEL_LIGHT",

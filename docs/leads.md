@@ -29,6 +29,8 @@ About 17% of the bits that change have no label. About 40% of those are in 0x440
 | Where | What it does | Idea |
 |---|---|---|
 | 0x440, the rest of its pages | Charge totals, charge level and temperature are in the map. Page 0x24 byte 4 falls as the battery warms. Page 0x26 moves with charging. Page 0x23 hardly changes. | A charging voltage target, and other battery health values |
+| 0x405 byte 6 bit 0 | Came on once during a drive and stayed on through the next start. The dash brightness was turned down from full at some point on that drive. | Dash brightness below full. Turn it up and down while parked to check. |
+| 0x374 byte 5 bit 1 | On once for 7 seconds while parking | Not known |
 | 0x0E5 byte 1 | Counts up after start-up, then stops | A power-up timer |
 | 0x1B0 byte 5, 0x1A4 byte 2 bit 1 | Came on together once, for 0.14 seconds, while single wheels jumped in speed | Traction control or anti-lock brakes acting on a bump |
 | 0x372 byte 0, bits 7 to 5 | All three switch together. Usually set with the A/C off, but sometimes with it on too | A climate setting |

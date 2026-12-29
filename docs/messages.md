@@ -56,7 +56,7 @@ The [README](../README.md#terms) explains message, signal and the other terms. B
 | [0x367](#0x367-electrical) | ELECTRICAL | Battery voltage and current. | 8 | 10 | gauge and switch group (guess) | Proven | 0 |
 | [0x371](#0x371-ac_load) | AC_LOAD | A/C compressor load. | 8 | 10 | gauge cluster (guess) | Proven | 0 |
 | [0x372](#0x372-gauge_flags) | GAUGE_FLAGS | A/C request, hood and low speed. | 4 | 10 | gauge cluster (guess) | Proven | 4 |
-| [0x374](#0x374-stalk_status) | STALK_STATUS | Light and wiper switches, dash messages, outside temperature and light. | 8 | 10 | gauge cluster (guess) | Proven | 1 |
+| [0x374](#0x374-stalk_status) | STALK_STATUS | Light and wiper switches, dash messages, outside temperature and light. | 8 | 10 | gauge cluster (guess) | Proven | 2 |
 | [0x37B](#0x37b-stalk_status_2) | STALK_STATUS_2 | Lights, wipers and rear defrost that are running. | 8 | 10 | gauge cluster (guess) | Proven | 6 |
 | [0x37C](#0x37c-cruise_params) | CRUISE_PARAMS | Cruise values from the engine computer. | 8 | 10 | engine computer (guess) | Proven | 0 |
 | [0x389](#0x389-powertrain_slow) | POWERTRAIN_SLOW | Engine load and throttle. | 8 | 10 | engine computer (guess) | Proven | 2 |
@@ -69,7 +69,7 @@ The [README](../README.md#terms) explains message, signal and the other terms. B
 | 0x3C7 | UNKNOWN_3C7 | Not decoded. | 8 | 5 | body computer (guess) | Unknown, never changed | 0 |
 | 0x3D7 | UNKNOWN_3D7 | Not decoded. | 8 | 5 | body computer (guess) | Unknown | 5 |
 | [0x3D9](#0x3d9-traction_copy) | TRACTION_COPY | Second copy of traction control. | 3 | 5 |  | Best guess | 2 |
-| [0x405](#0x405-doors_status) | DOORS_STATUS | Doors, tailgate and warning lamps. | 8 | 3.3 | gauge cluster (guess) | Proven | 9 |
+| [0x405](#0x405-doors_status) | DOORS_STATUS | Doors, tailgate and warning lamps. | 8 | 3.3 | gauge cluster (guess) | Proven | 10 |
 | [0x40C](#0x40c-vin) | VIN | The VIN as text. Remove it before you share a log. | 8 | 3.3 | engine computer (guess) | Proven | 48 |
 | 0x41C | UNKNOWN_41C | Not decoded. | 8 | 3.3 |  | Unknown, never changed | 0 |
 | [0x428](#0x428-odometer_2) | ODOMETER_2 | Odometer, second copy. | 7 | 3.3 | gauge cluster (guess) | Proven | 3 |
@@ -189,7 +189,7 @@ Gas and brake pedals, engine speed, cruise state.
 | BRAKE_SWITCH | Brake pedal switch. | byte 4 bit 0 |  | 0 = brake pedal released; 1 = brake pedal pressed | Proven | openpilot reads it every day. Agrees with the brake pedal value in 0x1A4 96.7% of the time or better on 20 drives | opendbc |
 | BRAKE_PRESSED | 1 while the brake pedal is pressed. | byte 6 bit 5 |  | 0 = brake pedal released; 1 = brake pedal pressed | Proven | Agrees with BRAKE_SWITCH and USER_BRAKE, 5 drives | opendbc |
 | ACC_STATUS_2 | Copy of ACC_STATUS. | byte 4 bit 3 |  | 0 = cruise not active; 1 = cruise active | Proven | Set only with ACC_STATUS, every time | ours |
-| THROTTLE_OPENING | Throttle opening above closed. 0 is closed. | byte 1 bits 6-0 |  |  | Proven | About 1.22 times THROTTLE_PLATE in 0x389, minus 36: r 0.99 or better on 17 of 20 drives, and 0.92 to 0.98 on the other 3. Follows the scan tool throttle too, r 0.997 | ours |
+| THROTTLE_OPENING | Throttle opening above closed. 0 is closed. | byte 1 |  |  | Proven | About 1.22 times THROTTLE_PLATE in 0x389, minus 36: r 0.99 or better on 17 of 20 drives, and 0.92 to 0.98 on the other 3. Follows the scan tool throttle too, r 0.997. The top bit was only seen set under heavy throttle on one long highway drive, which is why the field is 8 bits | ours |
 | CRUISE_PAUSED | Cruise was stopped and is waiting for RESUME. Set by braking, and by CANCEL on Honda's own cruise. With openpilot active, CANCEL leaves it 0. | byte 4 bit 1 |  | 0 = not waiting; 1 = waiting for RESUME | Proven | 1 after 21 of 21 stops with the brake. After CANCEL: 1 in 11 of 11 on Honda cruise (5 drives), 0 in 15 of 15 with openpilot active (7 drives). Goes to 0 when cruise is set or resumed | ours |
 | CRUISE_DOWNSHIFT_1 | Cruise is holding the gear at 8th or lower. | byte 6 bit 7 |  | 0 = no gear limit; 1 = held at 8th or lower | Proven | About 1,070 times on 14 drives, always with cruise active, and in 8th or lower at least 99.7% of that time | ours |
 | CRUISE_DOWNSHIFT_2 | Cruise is holding the gear at 7th or lower. | byte 6 bit 6 |  | 0 = no gear limit; 1 = held at 7th or lower | Best guess | About 100 times on 12 drives, always with cruise active. In 7th or lower all of that time on most drives, but only 91% on one | ours |
@@ -346,7 +346,7 @@ ECON and SNOW modes.
 
 | Signal | Description | Where | Scale | Values | Status | Evidence | Name from |
 |---|---|---|---|---|---|---|---|
-| ECON_SWITCH | ECON is on. Stays 1 while the mode is on, not only during a press. | byte 2 bit 7 |  | 0 = ECON off; 1 = ECON on | Proven | Parked test at noted times: 6 of 6 changes | Honda |
+| ECON_SWITCH | ECON is on. Stays 1 while the mode is on, not only during a press. | byte 2 bit 7 |  | 0 = ECON off; 1 = ECON on | Proven | Parked test at noted times: 6 of 6 changes. On a later drive it came on and went off at the times written down | Honda |
 | SNOW_SWITCH | SNOW mode is on. Stays 1 while the mode is on, not only during a press. | byte 4 bit 6 |  | 0 = SNOW off; 1 = SNOW on | Proven | Second parked test at noted times: 4 of 4 changes | Honda |
 
 ### 0x255 ROUGH_WHEEL_SPEED
@@ -452,7 +452,7 @@ Fuel level, turn signals and dash switches.
 
 | Signal | Description | Where | Scale | Values | Status | Evidence | Name from |
 |---|---|---|---|---|---|---|---|
-| FUEL_GAUGE_SENDING_UNIT_INPUT | Fuel level, and higher means emptier. A full tank is about 53, half is about 130, empty about 200. Right after a fill it reads 22, which means above the sender's range, and stays there for the first gallon or so. Gallons used is roughly 0.12 x (raw - 53). This is the raw reading: steady when parked, but it swings by 20 or more either way on the road as the fuel sloshes. See docs/how-it-was-checked.md. A scan tool's fuel level percent is about 118.1 minus 0.555 times this. | byte 1 | raw |  | Proven | A fill to the pump's click, recorded with the engine running: 15.038 gallons took it from 179 to about 53 in a straight line, then it jumped to 22. That is 0.119 gallons per count. Two earlier fill-ups and several gauge readings agree within about 1 gallon. Scan tool on two drives: fuel level percent = 118.1 - 0.555 x raw, within 1 point in 95% of 3,515 replies, from 10% to 46%. Speeding up and turning explain most of the short swings in most of about 20 drives | Honda |
+| FUEL_GAUGE_SENDING_UNIT_INPUT | Fuel level, and higher means emptier. A full tank is about 53, half is about 130, empty about 200. Right after a fill it reads 22, which means above the sender's range, and stays there for the first gallon or so. Gallons used is roughly 0.12 x (raw - 53). This is the raw reading: steady when parked, but it swings by 20 or more either way on the road as the fuel sloshes. See docs/how-it-was-checked.md. A scan tool's fuel level percent is about 120.3 minus 0.571 times this, and the tool stops at 94.9% while this reads 22. | byte 1 | raw |  | Proven | A fill to the pump's click, recorded with the engine running: 15.038 gallons took it from 179 to about 53 in a straight line, then it jumped to 22. That is 0.119 gallons per count. A second recorded fill, 11.663 gallons from 150, gives 0.120. Two smaller fills with the engine off at the pump gave 0.127 and 0.142, so the top of the tank may hold more per count; their starting readings were taken while still rolling and are less sure. Scan tool on a five hour drive, from a full tank down to 17%: fuel level percent = 120.3 - 0.571 x raw on five-minute medians, spread 0.4 points. An earlier fit on two short drives, 118.1 - 0.555 x raw from 10% to 46%, is within about 0.7 points of it. Speeding up and turning explain most of the short swings in most of about 20 drives | Honda |
 | CMBS_BUTTON | 3 while the collision braking (CMBS) button is held. Hold about 2 s to switch it. | byte 2 bits 6-5 |  | 0 = released; 3 = pressed | Proven | Parked test at noted times: 7 presses | opendbc |
 | REVERSE_LIGHT | 1 in Reverse. | byte 2 bit 2 |  | 0 = off; 1 = on | Proven | Agrees with the shifter position 99.9% of the time, 5 drives | opendbc |
 | DRIVERS_DOOR_OPEN | Driver door open. | byte 2 bit 1 |  | 0 = closed; 1 = open | Proven | Agrees with 0x405 DOOR_OPEN_FL 99.9% of the time, 5 drives | opendbc |
@@ -518,7 +518,7 @@ Lane keeping and lane departure display.
 | RDM_HUD_2 | Side of a lane departure warning: 1 is left, 0 is right. | byte 2 bit 7 |  | 0 = right side; 1 = left side | Proven | Agrees with the direction of the wheel shake in all 35 warnings that had one, and with notes written at the time | opendbc |
 | RDM_PROBLEM | Road departure mitigation problem message, going by the opendbc name. | byte 2 bit 5 |  | 0 = no fault; 1 = fault (from opendbc) | Not tested | Never changed in our drives | opendbc |
 | RDM_ON | Road departure mitigation is on. | byte 2 bit 4 |  | 0 = off; 1 = on | Proven | Parked test at noted times: 8 toggles, seen on the camera side of the bus | opendbc |
-| BEEP | Lane keeping sound, going by the opendbc name. | byte 2 bits 1-0 |  | 0 = none; 1 = repeating; 2 = triple; 3 = single (from opendbc) | Not tested | Never changed in our drives | opendbc |
+| BEEP | Lane keeping sound, going by the opendbc name. | byte 2 bits 1-0 |  | 0 = none; 1 = repeating; 2 = triple; 3 = single (from opendbc) | Best guess | Read 1 once, for about a second, together with a road departure warning. 0 in every other drive | opendbc |
 | LANE_ASSIST_BEEP_OFF | Lane keeping sound is switched off, going by the opendbc name. | byte 3 bit 6 |  | 0 = sound on; 1 = sound off (from opendbc) | Not tested | Never changed in our drives | opendbc |
 | RDM_ON_2 | Second copy of RDM_ON. | byte 3 bit 4 |  | 0 = off; 1 = on | Proven | Parked test at noted times: 8 toggles, seen on the camera side of the bus | opendbc |
 | RDM_OFF | Road departure mitigation is switched off. | byte 3 bit 3 |  | 0 = on; 1 = switched off | Proven | Parked test at noted times: 8 toggles, seen on the camera side of the bus | opendbc |
@@ -584,7 +584,7 @@ A/C request, hood and low speed.
 
 ### 0x374 STALK_STATUS
 
-Light and wiper switches, dash messages, outside temperature and light.
+Light and wiper switches, dash messages, outside temperature and light. Byte 5 bit 1 was on once for 7 seconds while parking, cause not known.
 
 | Signal | Description | Where | Scale | Values | Status | Evidence | Name from |
 |---|---|---|---|---|---|---|---|
@@ -621,7 +621,7 @@ Cruise values from the engine computer.
 | Signal | Description | Where | Scale | Values | Status | Evidence | Name from |
 |---|---|---|---|---|---|---|---|
 | CRUISE_SPEED_OFFSET | Meaning not known. The opendbc name does not seem to fit. | byte 3 signed | x 0.1 kph |  | Best guess | Not zero with cruise off, and a raw value of 14 when parked. Moves in small steps while driving | opendbc |
-| ECON_ON_2 | Follows ECON in 0x221. | byte 6 bit 0 |  | 0 = ECON off; 1 = probably ECON on | Best guess | 6 of 6 changes in a parked test, but the same bit also changed in drives with ECON off | ours |
+| ECON_ON_2 | Follows ECON in 0x221. | byte 6 bit 0 |  | 0 = ECON off; 1 = probably ECON on | Best guess | Followed ECON_SWITCH in 0x221 within 0.1 s on all 8 changes seen: 6 in a parked test and one on, one off on a highway drive. It was 0 the rest of the time. Four changes each way is short of the five we ask for | ours |
 | GEAR_FROM_TOP | 9 minus the gear, for gears 2 to 9. 127 in 1st, Park and Reverse. | byte 5 |  | 0 = 9th; 1 = 8th; 2 = 7th; 3 = 6th; 4 = 5th; 5 = 4th; 6 = 3rd; 7 = 2nd; 127 = 1st, Park or Reverse | Proven | Matches the gear in 0x1A3 at least 99.4% of the time | ours |
 | ACCEL_FROM_SPEED | Probably acceleration worked out from vehicle speed, about 55 counts per m/s2. | byte 0 signed |  |  | Best guess | Rises and falls with the rate of change of speed. Bytes 0 and 2 are the same 96% of the time or better | ours |
 | ACCEL_FROM_SPEED_2 | Probably acceleration worked out from vehicle speed, about 55 counts per m/s2. | byte 2 signed |  |  | Best guess | Rises and falls with the rate of change of speed. Bytes 0 and 2 are the same 96% of the time or better | ours |
@@ -634,7 +634,7 @@ Engine load and throttle.
 |---|---|---|---|---|---|---|---|
 | COOLANT_TEMP | Second copy of coolant temperature. | byte 1 bits 6-0 | x 1 - 40 degC |  | Proven | Matches 0x324, r 1.000, which matches a scan tool | ours |
 | ENGINE_LOAD | Calculated engine load, the same number a scan tool shows as value 04. | byte 0 | x 0.392157 % |  | Proven | Scan tool on a drive: 9,435 replies, r 0.999, within 1% of load in 98% of them. Also follows engine torque | ours |
-| THROTTLE_PLATE | How far the throttle plate is open, the same number a scan tool shows as absolute throttle position (value 11). It never reads zero, since a closed plate sits near 14%. | byte 2 bits 6-0 | x 0.392157 % |  | Proven | Scan tool on a drive: 5,962 replies from 14% to 34%, within one count in 96% of them | ours |
+| THROTTLE_PLATE | How far the throttle plate is open, the same number a scan tool shows as absolute throttle position (value 11). It never reads zero, since a closed plate sits near 14%. | byte 2 | x 0.392157 % |  | Proven | Scan tool on a drive: 5,962 replies from 14% to 34%, within one count in 96% of them. On a long highway drive it went above 127 under heavy throttle, up to 141 (55%), so the field is 8 bits | ours |
 | TRIP_COUNTED | This drive is now long enough to count in the emissions self-test records. | byte 6 bit 6 |  | 0 = not yet; 1 = drive counted | Proven | Set at the later of 600 s of running and 300 s at 25 mph or more, 8 drives | ours |
 | TRIP_COUNTED_2 | Changes together with TRIP_COUNTED. | byte 6 bit 2 |  | 0 = not yet; 1 = drive counted | Proven | Set at the later of 600 s of running and 300 s at 25 mph or more, 8 drives | ours |
 
@@ -677,7 +677,7 @@ Second copy of traction control. The unlabeled bits change only around start-up.
 
 ### 0x405 DOORS_STATUS
 
-Doors, tailgate and warning lamps.
+Doors, tailgate and warning lamps. Byte 6 bit 0 came on once during a drive and stayed on through the next start. Probably the dash brightness being turned down from full; not tested.
 
 | Signal | Description | Where | Scale | Values | Status | Evidence | Name from |
 |---|---|---|---|---|---|---|---|

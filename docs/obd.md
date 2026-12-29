@@ -69,7 +69,7 @@ Value = raw x scale + offset. Byte 0 is the first byte after the value number.
 | 2C | Commanded EGR | 0 | x 0.392157 % | yes |  | no |  |
 | 2D | EGR error | 0 | x 0.78125 - 100 % | yes |  | no | Reads 99.2% while EGR is commanded off, which means nothing |
 | 2E | Commanded evaporative purge | 0 | x 0.392157 % | yes |  | no |  |
-| 2F | Fuel level | 0 | x 0.392157 % | yes |  | 0x326 FUEL_GAUGE_SENDING_UNIT_INPUT | Percent = 118.1 - 0.555 x raw, within 1 point in 95% of 3,515 replies on two drives |
+| 2F | Fuel level | 0 | x 0.392157 % | yes |  | 0x326 FUEL_GAUGE_SENDING_UNIT_INPUT | Percent = 120.3 - 0.571 x raw on a five hour drive from a full tank to 17%. The tool stops at 94.9% while the raw value reads 22 |
 | 30 | Warm-ups since codes were cleared | 0 | x 1 | yes | yes | not checked | Stops counting at 255 |
 | 31 | Distance since codes were cleared | 0-1 | x 1 km | yes | yes | not checked | Left out of the example session |
 | 32 | Evaporative system vapor pressure | 0-1 signed | x 0.25 Pa | yes |  | no | Signed. Some lists use an offset of 8192 instead; the signed form matches the scan tool here |

@@ -61,7 +61,7 @@ BO_ 380 POWERTRAIN_DATA: 8 XXX
  SG_ BRAKE_SWITCH : 32|1@0+ (1,0) [0|1] "" XXX
  SG_ BRAKE_PRESSED : 53|1@0+ (1,0) [0|1] "" XXX
  SG_ ACC_STATUS_2 : 35|1@0+ (1,0) [0|1] "" XXX
- SG_ THROTTLE_OPENING : 14|7@0+ (1,0) [0|127] "" XXX
+ SG_ THROTTLE_OPENING : 15|8@0+ (1,0) [0|255] "" XXX
  SG_ CRUISE_PAUSED : 33|1@0+ (1,0) [0|1] "" XXX
  SG_ CRUISE_DOWNSHIFT_1 : 55|1@0+ (1,0) [0|1] "" XXX
  SG_ CRUISE_DOWNSHIFT_2 : 54|1@0+ (1,0) [0|1] "" XXX
@@ -407,7 +407,7 @@ BO_ 892 CRUISE_PARAMS: 8 XXX
 BO_ 905 POWERTRAIN_SLOW: 8 XXX
  SG_ COOLANT_TEMP : 14|7@0+ (1,-40) [-40|87] "degC" XXX
  SG_ ENGINE_LOAD : 7|8@0+ (0.392157,0) [0|100.000035] "%" XXX
- SG_ THROTTLE_PLATE : 22|7@0+ (0.392157,0) [0|49.803939] "%" XXX
+ SG_ THROTTLE_PLATE : 23|8@0+ (0.392157,0) [0|100.000035] "%" XXX
  SG_ TRIP_COUNTED : 54|1@0+ (1,0) [0|1] "" XXX
  SG_ TRIP_COUNTED_2 : 50|1@0+ (1,0) [0|1] "" XXX
  SG_ COUNTER : 61|2@0+ (1,0) [0|3] "" XXX
@@ -608,7 +608,7 @@ CM_ SG_ 380 ACC_STATUS "PROVEN. Name from opendbc. 1 while cruise control is act
 CM_ SG_ 380 BRAKE_SWITCH "PROVEN. Name from opendbc. Brake pedal switch. openpilot reads it every day. Agrees with the brake pedal value in 0x1A4 96.7% of the time or better on 20 drives.";
 CM_ SG_ 380 BRAKE_PRESSED "PROVEN. Name from opendbc. 1 while the brake pedal is pressed. Agrees with BRAKE_SWITCH and USER_BRAKE, 5 drives.";
 CM_ SG_ 380 ACC_STATUS_2 "PROVEN. Our name. Copy of ACC_STATUS. Set only with ACC_STATUS, every time.";
-CM_ SG_ 380 THROTTLE_OPENING "PROVEN. Our name. Throttle opening above closed. 0 is closed. About 1.22 times THROTTLE_PLATE in 0x389, minus 36: r 0.99 or better on 17 of 20 drives, and 0.92 to 0.98 on the other 3. Follows the scan tool throttle too, r 0.997.";
+CM_ SG_ 380 THROTTLE_OPENING "PROVEN. Our name. Throttle opening above closed. 0 is closed. About 1.22 times THROTTLE_PLATE in 0x389, minus 36: r 0.99 or better on 17 of 20 drives, and 0.92 to 0.98 on the other 3. Follows the scan tool throttle too, r 0.997. The top bit was only seen set under heavy throttle on one long highway drive, which is why the field is 8 bits.";
 CM_ SG_ 380 CRUISE_PAUSED "PROVEN. Our name. Cruise was stopped and is waiting for RESUME. Set by braking, and by CANCEL on Honda's own cruise. With openpilot active, CANCEL leaves it 0. 1 after 21 of 21 stops with the brake. After CANCEL: 1 in 11 of 11 on Honda cruise (5 drives), 0 in 15 of 15 with openpilot active (7 drives). Goes to 0 when cruise is set or resumed.";
 CM_ SG_ 380 CRUISE_DOWNSHIFT_1 "PROVEN. Our name. Cruise is holding the gear at 8th or lower. About 1,070 times on 14 drives, always with cruise active, and in 8th or lower at least 99.7% of that time.";
 CM_ SG_ 380 CRUISE_DOWNSHIFT_2 "BEST GUESS. Our name. Cruise is holding the gear at 7th or lower. About 100 times on 12 drives, always with cruise active. In 7th or lower all of that time on most drives, but only 91% on one.";
@@ -688,7 +688,7 @@ CM_ SG_ 506 AEB_STATUS "BEST GUESS. Name from opendbc. Automatic braking state, 
 CM_ SG_ 506 CMBS_OFF "PROVEN. Our name. Collision braking (CMBS) is switched off. Parked test at noted times: 6 of 6 changes, seen on the camera side of the bus.";
 CM_ BO_ 542 "Not decoded.";
 CM_ BO_ 545 "ECON and SNOW modes.";
-CM_ SG_ 545 ECON_SWITCH "PROVEN. Honda's name. ECON is on. Stays 1 while the mode is on, not only during a press. Parked test at noted times: 6 of 6 changes.";
+CM_ SG_ 545 ECON_SWITCH "PROVEN. Honda's name. ECON is on. Stays 1 while the mode is on, not only during a press. Parked test at noted times: 6 of 6 changes. On a later drive it came on and went off at the times written down.";
 CM_ SG_ 545 SNOW_SWITCH "PROVEN. Honda's name. SNOW mode is on. Stays 1 while the mode is on, not only during a press. Second parked test at noted times: 4 of 4 changes.";
 CM_ BO_ 597 "Speed of each wheel, whole km/h.";
 CM_ SG_ 597 WHEEL_SPEED_FL "PROVEN. Name from opendbc. Front left wheel speed in whole km/h, rounded down. Within 0.5 km/h of the same wheel in 0x1D0, after allowing for the rounding, at least 99.9% of the time on 19 drives. The wheel order matches in turns.";
@@ -747,7 +747,7 @@ CM_ SG_ 804 CRUISE_SPEED_PCM "PROVEN. Name from opendbc. Set speed held by the e
 CM_ SG_ 804 ECO_FLAG "BEST GUESS. Our name. Possibly the green ECO light. Cylinder shut-off is the other candidate. Rises in light steady driving. Meaning inferred, not compared with the dash.";
 CM_ SG_ 804 GRADE_ESTIMATION "PROVEN. Honda's name. The van's own estimate of how steep the road is. Positive is uphill. Stops at 120 counts either way, and reads 0 while the van is stopped. Scale is approximate, about 7 counts for each 1% of grade. Follows the climb measured by GPS on 6 drives, r 0.71 to 0.93 over 15 seconds. Also follows the forward tilt seen by the sensor in 0x094 on 10 drives.";
 CM_ BO_ 806 "Fuel level, turn signals and dash switches.";
-CM_ SG_ 806 FUEL_GAUGE_SENDING_UNIT_INPUT "PROVEN. Honda's name. Fuel level, and higher means emptier. A full tank is about 53, half is about 130, empty about 200. Right after a fill it reads 22, which means above the sender's range, and stays there for the first gallon or so. Gallons used is roughly 0.12 x (raw - 53). This is the raw reading: steady when parked, but it swings by 20 or more either way on the road as the fuel sloshes. See docs/how-it-was-checked.md. A scan tool's fuel level percent is about 118.1 minus 0.555 times this. A fill to the pump's click, recorded with the engine running: 15.038 gallons took it from 179 to about 53 in a straight line, then it jumped to 22. That is 0.119 gallons per count. Two earlier fill-ups and several gauge readings agree within about 1 gallon. Scan tool on two drives: fuel level percent = 118.1 - 0.555 x raw, within 1 point in 95% of 3,515 replies, from 10% to 46%. Speeding up and turning explain most of the short swings in most of about 20 drives.";
+CM_ SG_ 806 FUEL_GAUGE_SENDING_UNIT_INPUT "PROVEN. Honda's name. Fuel level, and higher means emptier. A full tank is about 53, half is about 130, empty about 200. Right after a fill it reads 22, which means above the sender's range, and stays there for the first gallon or so. Gallons used is roughly 0.12 x (raw - 53). This is the raw reading: steady when parked, but it swings by 20 or more either way on the road as the fuel sloshes. See docs/how-it-was-checked.md. A scan tool's fuel level percent is about 120.3 minus 0.571 times this, and the tool stops at 94.9% while this reads 22. A fill to the pump's click, recorded with the engine running: 15.038 gallons took it from 179 to about 53 in a straight line, then it jumped to 22. That is 0.119 gallons per count. A second recorded fill, 11.663 gallons from 150, gives 0.120. Two smaller fills with the engine off at the pump gave 0.127 and 0.142, so the top of the tank may hold more per count; their starting readings were taken while still rolling and are less sure. Scan tool on a five hour drive, from a full tank down to 17%: fuel level percent = 120.3 - 0.571 x raw on five-minute medians, spread 0.4 points. An earlier fit on two short drives, 118.1 - 0.555 x raw from 10% to 46%, is within about 0.7 points of it. Speeding up and turning explain most of the short swings in most of about 20 drives.";
 CM_ SG_ 806 CMBS_BUTTON "PROVEN. Name from opendbc. 3 while the collision braking (CMBS) button is held. Hold about 2 s to switch it. Parked test at noted times: 7 presses.";
 CM_ SG_ 806 REVERSE_LIGHT "PROVEN. Name from opendbc. 1 in Reverse. Agrees with the shifter position 99.9% of the time, 5 drives.";
 CM_ SG_ 806 DRIVERS_DOOR_OPEN "PROVEN. Name from opendbc. Driver door open. Agrees with 0x405 DOOR_OPEN_FL 99.9% of the time, 5 drives.";
@@ -784,7 +784,7 @@ CM_ SG_ 829 STEERING_REQUIRED "BEST GUESS. Name from opendbc. Dash asks the driv
 CM_ SG_ 829 RDM_HUD_2 "PROVEN. Name from opendbc. Side of a lane departure warning: 1 is left, 0 is right. Agrees with the direction of the wheel shake in all 35 warnings that had one, and with notes written at the time.";
 CM_ SG_ 829 RDM_PROBLEM "NOT TESTED. Name from opendbc. Road departure mitigation problem message, going by the opendbc name. Never changed in our drives.";
 CM_ SG_ 829 RDM_ON "PROVEN. Name from opendbc. Road departure mitigation is on. Parked test at noted times: 8 toggles, seen on the camera side of the bus.";
-CM_ SG_ 829 BEEP "NOT TESTED. Name from opendbc. Lane keeping sound, going by the opendbc name. Never changed in our drives.";
+CM_ SG_ 829 BEEP "BEST GUESS. Name from opendbc. Lane keeping sound, going by the opendbc name. Read 1 once, for about a second, together with a road departure warning. 0 in every other drive.";
 CM_ SG_ 829 LANE_ASSIST_BEEP_OFF "NOT TESTED. Name from opendbc. Lane keeping sound is switched off, going by the opendbc name. Never changed in our drives.";
 CM_ SG_ 829 RDM_ON_2 "PROVEN. Name from opendbc. Second copy of RDM_ON. Parked test at noted times: 8 toggles, seen on the camera side of the bus.";
 CM_ SG_ 829 RDM_OFF "PROVEN. Name from opendbc. Road departure mitigation is switched off. Parked test at noted times: 8 toggles, seen on the camera side of the bus.";
@@ -833,14 +833,14 @@ CM_ SG_ 891 REAR_DEFROST "PROVEN. Our name. Rear defrost is on. The same bit is 
 CM_ SG_ 891 DAYTIME_LIGHTS "BEST GUESS. Our name. Probably the daytime running lights. One parked test of the light switch.";
 CM_ BO_ 892 "Cruise values from the engine computer.";
 CM_ SG_ 892 CRUISE_SPEED_OFFSET "BEST GUESS. Name from opendbc. Meaning not known. The opendbc name does not seem to fit. Not zero with cruise off, and a raw value of 14 when parked. Moves in small steps while driving.";
-CM_ SG_ 892 ECON_ON_2 "BEST GUESS. Our name. Follows ECON in 0x221. 6 of 6 changes in a parked test, but the same bit also changed in drives with ECON off.";
+CM_ SG_ 892 ECON_ON_2 "BEST GUESS. Our name. Follows ECON in 0x221. Followed ECON_SWITCH in 0x221 within 0.1 s on all 8 changes seen: 6 in a parked test and one on, one off on a highway drive. It was 0 the rest of the time. Four changes each way is short of the five we ask for.";
 CM_ SG_ 892 GEAR_FROM_TOP "PROVEN. Our name. 9 minus the gear, for gears 2 to 9. 127 in 1st, Park and Reverse. Matches the gear in 0x1A3 at least 99.4% of the time.";
 CM_ SG_ 892 ACCEL_FROM_SPEED "BEST GUESS. Our name. Probably acceleration worked out from vehicle speed, about 55 counts per m/s2. Rises and falls with the rate of change of speed. Bytes 0 and 2 are the same 96% of the time or better.";
 CM_ SG_ 892 ACCEL_FROM_SPEED_2 "BEST GUESS. Our name. Probably acceleration worked out from vehicle speed, about 55 counts per m/s2. Rises and falls with the rate of change of speed. Bytes 0 and 2 are the same 96% of the time or better.";
 CM_ BO_ 905 "Engine load and throttle.";
 CM_ SG_ 905 COOLANT_TEMP "PROVEN. Our name. Second copy of coolant temperature. Matches 0x324, r 1.000, which matches a scan tool.";
 CM_ SG_ 905 ENGINE_LOAD "PROVEN. Our name. Calculated engine load, the same number a scan tool shows as value 04. Scan tool on a drive: 9,435 replies, r 0.999, within 1% of load in 98% of them. Also follows engine torque.";
-CM_ SG_ 905 THROTTLE_PLATE "PROVEN. Our name. How far the throttle plate is open, the same number a scan tool shows as absolute throttle position (value 11). It never reads zero, since a closed plate sits near 14%. Scan tool on a drive: 5,962 replies from 14% to 34%, within one count in 96% of them.";
+CM_ SG_ 905 THROTTLE_PLATE "PROVEN. Our name. How far the throttle plate is open, the same number a scan tool shows as absolute throttle position (value 11). It never reads zero, since a closed plate sits near 14%. Scan tool on a drive: 5,962 replies from 14% to 34%, within one count in 96% of them. On a long highway drive it went above 127 under heavy throttle, up to 141 (55%), so the field is 8 bits.";
 CM_ SG_ 905 TRIP_COUNTED "PROVEN. Our name. This drive is now long enough to count in the emissions self-test records. Set at the later of 600 s of running and 300 s at 25 mph or more, 8 drives.";
 CM_ SG_ 905 TRIP_COUNTED_2 "PROVEN. Our name. Changes together with TRIP_COUNTED. Set at the later of 600 s of running and 300 s at 25 mph or more, 8 drives.";
 CM_ BO_ 923 "Probably remote start.";

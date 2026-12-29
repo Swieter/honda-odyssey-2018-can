@@ -62,8 +62,8 @@ Tools and samples:
 | Status | Meaning | Signals |
 |---|---|---|
 | Proven | Checked on this van against something independent, such as GPS, a scan tool, the dash, or buttons pressed at known times. Two signals rest only on openpilot using them every day: STEER_TORQUE in 0x0E4 and STEER_STATUS in 0x18F. | 181 |
-| Best guess | Fits what we saw, but is not checked well enough. | 43 |
-| Not tested | Comes from opendbc. It never changed on this van, or only at start-up, so we can't say if it works here. | 35 |
+| Best guess | Fits what we saw, but is not checked well enough. | 44 |
+| Not tested | Comes from opendbc. It never changed on this van, or only at start-up, so we can't say if it works here. | 34 |
 
 About 1,270 data bits on the main bus changed at least once. 70% of them are in proven signals, 12% in best guesses, and 17% are unexplained.
 

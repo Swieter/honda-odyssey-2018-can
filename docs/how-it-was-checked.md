@@ -125,6 +125,16 @@ The whole live data list was paged through while driving, 36 and 47 minutes. The
 - **Distance button:** 8 presses, 8 steps in the same order. That settled the 2 and 3 bar codes.
 - **Shift paddles:** the picked gear shows in 0x1A3 while driving. Nothing on this bus moves when they are pressed in Park.
 
+## Scan tool on a long highway drive
+
+The scan tool stayed on the fuel level page for five hours of a long highway drive. No new message ids showed up on any bus.
+
+- **Fuel level, whole range:** from a full tank down to 17%, percent = 120.3 - 0.571 x the raw value in 0x326, on five-minute medians, spread 0.4 points. The tool stops at 94.9% while the raw value reads 22.
+- **A second recorded fill:** 11.663 gallons took the raw value from 150 to full, with the tool going from 35.7% to 94.9%. That is 0.120 gallons per count, the same as the first one.
+- **Throttle fields are 8 bits:** under heavy throttle the top bit of THROTTLE_OPENING in 0x17C and of THROTTLE_PLATE in 0x389 came on. The plate reached 141, or 55%.
+- **ECON:** switched on once and off once at written times. ECON_SWITCH in 0x221 and ECON_ON_2 in 0x37C both followed within 0.1 seconds.
+- **BEEP in 0x33D** read 1 for about a second, once, together with a road departure warning.
+
 ## Battery current and throttle
 
 - **Battery current:** ignition on, engine off, one thing switched at a time. The van used about 23 A with nothing switched on. The rear defrost added 18 A three times out of three, low beams about 7 A, parking lights about 1.6 A and an open driver door about 2 A. The scale fits these loads but was not checked with a meter.
