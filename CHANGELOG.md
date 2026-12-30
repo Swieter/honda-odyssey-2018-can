@@ -6,6 +6,7 @@
 - Fuel level in 0x326: the scan tool percent formula now covers a full tank down to 17% (120.3 - 0.571 x raw). A second recorded fill gives 0.120 gallons per count.
 - ECON_ON_2 in 0x37C followed ECON on a drive too, 8 of 8 changes. Still a best guess until there are more.
 - BEEP in 0x33D moves from not tested to best guess: it read 1 once with a road departure warning.
+- Senders: 0x094 is now the airbag unit, 0x156 the steering angle sensor, 0x333 and 0x335 the body computer, 0x440 and 0x367 the gauge cluster. These come from Honda's service information and stay marked as guesses. The README has a note on the van's networks from the same source.
 - Two unexplained bits noted in `docs/leads.md`: 0x405 byte 6 bit 0 (probably dash brightness) and 0x374 byte 5 bit 1.
 
 ## 2026-12-27

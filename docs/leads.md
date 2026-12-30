@@ -29,7 +29,7 @@ About 17% of the bits that change have no label. About 40% of those are in 0x440
 | Where | What it does | Idea |
 |---|---|---|
 | 0x440, the rest of its pages | Charge totals, charge level and temperature are in the map. Page 0x24 byte 4 falls as the battery warms. Page 0x26 moves with charging. Page 0x23 hardly changes. | A charging voltage target, and other battery health values |
-| 0x405 byte 6 bit 0 | Came on once during a drive and stayed on through the next start. The dash brightness was turned down from full at some point on that drive. | Dash brightness below full. Turn it up and down while parked to check. |
+| 0x405 byte 6 bit 0 | Came on once during a drive and stayed on through the next start. The dash brightness was turned down from full at some point on that drive. | Dash brightness below full. Turn it up and down while parked to check. Honda's audio diagnostics list a flag for the brightness knob being above 90% with the parking lights on, so a flag like this exists. |
 | 0x374 byte 5 bit 1 | On once for 7 seconds while parking | Not known |
 | 0x0E5 byte 1 | Counts up after start-up, then stops | A power-up timer |
 | 0x1B0 byte 5, 0x1A4 byte 2 bit 1 | Came on together once, for 0.14 seconds, while single wheels jumped in speed | Traction control or anti-lock brakes acting on a bump |
@@ -40,6 +40,8 @@ About 17% of the bits that change have no label. About 40% of those are in 0x440
 | 0x039, 0x21E, 0x328, the rest of 0x3D9 | Change only around start-up | Self-check flags. 0x039 may be from the airbag unit. |
 
 At least 46 of the changing bits in messages we do have labels for only change in the first 8 seconds, when every warning light is tested. Examples are 0x221 byte 1, five bits in 0x1B0 and byte 0 of 0x37B. They are probably warning lamps for faults this van has never had. A log from a van with a fault light on would be useful.
+
+Honda's service information names twelve units that send on this bus (see the README). Two of them have no message assigned yet: the engine mount control unit and the CAN gateway. It also says the airbag unit sends a collision signal, the gauge module reports the state of the body bus to the engine computer, and the transmission computer reports its ignition supply. Those are candidates for the unknown ids, 0x039 among them.
 
 ## Looked for and not found
 

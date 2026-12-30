@@ -160,8 +160,14 @@ This map is for reading. Some of these messages steer, brake or control engine p
 
 - **Checksum and counter:** the last byte of most messages has a 4-bit checksum in its low half and a 2-bit counter above it. `honda_checksum` in [`tools/decode.py`](tools/decode.py) shows the sum. 0x1D0 has no counter. 0x255 has an 8-bit counter in byte 6, and a last byte that makes all 8 bytes add up to a multiple of 256.
 - **Byte order:** high byte first, except the two battery messages, 0x367 and 0x440.
-- **Senders:** the camera sends 0x0E4, 0x1FA, 0x30C, 0x33D, 0x35E, 0x39F, 0x640 and 0x641. They disappear when comma's relay disconnects the camera. Other senders in the tables are guesses.
+- **Senders:** the camera sends 0x0E4, 0x1FA, 0x30C, 0x33D, 0x35E, 0x39F, 0x640 and 0x641. They disappear when comma's relay disconnects the camera. Other senders in the tables are guesses. Some of them lean on Honda's service information, and the notes column says where.
 - **OBD port:** scan tool traffic shows up on this bus. We did not check whether the broadcast messages reach the OBD port.
+- **Networks, from Honda's service information, not checked on this van:**
+  - This map covers the bus Honda calls F-CAN A, 500 kbps. The units that send on it are the engine computer, transmission computer, brake and stability unit, power steering, steering angle sensor, airbag unit, shifter, gauge module, body control module, engine mount unit, camera and a CAN gateway.
+  - Vans with the camera have that gateway between F-CAN A and the OBD port. Pins 6 and 14 of the port go only to the gateway.
+  - A second bus, F-CAN B, links only the engine computer, transmission computer, brake unit and shifter. It is not at the camera or the OBD port, so nothing here shows it.
+  - The body bus, B-CAN, runs at 125 kbps. The gauge module, body control module and camera are on both it and F-CAN A. At the camera connector it is on pins 6 and 17.
+  - The radar has its own link to the camera and is not on F-CAN A.
 
 ## Differences from opendbc
 

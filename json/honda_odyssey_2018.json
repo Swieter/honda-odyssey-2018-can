@@ -26,10 +26,13 @@
      "description": "Turn rate and acceleration of the van.",
      "bytes": 8,
      "per_second": 100,
+     "sender": "airbag unit",
+     "sender_status": "guess",
      "counter": true,
      "checksum": true,
      "status": "proven",
      "unlabeled_changing_bits": 1,
+     "notes": "Honda's service information says the yaw rate sensor is inside the airbag (SRS) unit, which sends it on this bus (pages C008035, T006029).",
      "signals": [
       {
        "name": "YAW_RATE_SENSOR",
@@ -328,12 +331,13 @@
      "description": "Steering wheel angle.",
      "bytes": 6,
      "per_second": 100,
-     "sender": "power steering",
+     "sender": "steering angle sensor",
      "sender_status": "guess",
      "counter": true,
      "checksum": true,
      "status": "proven",
      "unlabeled_changing_bits": 0,
+     "notes": "Honda's service information lists the steering angle sensor as its own unit on this bus (page E004928).",
      "signals": [
       {
        "name": "STEER_ANGLE",
@@ -2661,6 +2665,7 @@
      "checksum": true,
      "status": "proven",
      "unlabeled_changing_bits": 7,
+     "notes": "Honda's service information shows the ECON and SNOW switches wired to the gauge module (pages C008785, C008786).",
      "signals": [
       {
        "name": "ECON_SWITCH",
@@ -2852,6 +2857,7 @@
      "checksum": true,
      "status": "proven",
      "unlabeled_changing_bits": 0,
+     "notes": "Honda's service information shows the cruise switches wired to the gauge module (page C008785).",
      "signals": [
       {
        "name": "CRUISE_BUTTONS",
@@ -4032,6 +4038,7 @@
      "checksum": true,
      "status": "proven",
      "unlabeled_changing_bits": 0,
+     "notes": "Honda's service information shows the fuel sender and the VSA OFF, CMBS OFF and brake hold switches wired to the gauge module (pages C008785, C008786).",
      "signals": [
       {
        "name": "FUEL_GAUGE_SENDING_UNIT_INPUT",
@@ -4372,12 +4379,13 @@
      "description": "Tire pressure warning.",
      "bytes": 7,
      "per_second": 10,
-     "sender": "tire pressure unit",
+     "sender": "body computer",
      "sender_status": "guess",
      "counter": true,
      "checksum": true,
      "status": "proven",
      "unlabeled_changing_bits": 0,
+     "notes": "Honda's service information treats tire pressure monitoring as part of the body control module (page T003975).",
      "signals": [
       {
        "name": "TPMS_WARNING_LIGHT",
@@ -4423,12 +4431,13 @@
      "description": "Pressure of each tire.",
      "bytes": 5,
      "per_second": 10,
-     "sender": "tire pressure unit",
+     "sender": "body computer",
      "sender_status": "guess",
      "counter": true,
      "checksum": true,
      "status": "proven",
      "unlabeled_changing_bits": 0,
+     "notes": "Honda's service information treats tire pressure monitoring as part of the body control module (page T003975).",
      "signals": [
       {
        "name": "RIGHT_FRONT_TIRE_AIR_PRESSURE",
@@ -5374,12 +5383,13 @@
      "description": "Battery voltage and current.",
      "bytes": 8,
      "per_second": 10,
-     "sender": "gauge and switch group",
+     "sender": "gauge cluster",
      "sender_status": "guess",
      "counter": true,
      "checksum": true,
      "status": "proven",
      "unlabeled_changing_bits": 0,
+     "notes": "Honda's service information says the battery sensor reports to the gauge module on a LIN line, and the gauge module passes it on.",
      "signals": [
       {
        "name": "BATTERY_VOLTAGE_BATTERY_SENSOR",
@@ -5568,7 +5578,7 @@
      "checksum": true,
      "status": "proven",
      "unlabeled_changing_bits": 2,
-     "notes": "Byte 5 bit 1 was on once for 7 seconds while parking, cause not known.",
+     "notes": "Byte 5 bit 1 was on once for 7 seconds while parking, cause not known. Honda's service information says the outside temperature comes from the climate unit over the body bus, and the gauge module repeats it (page C008786).",
      "signals": [
       {
        "name": "AMBIENT_TEMPERATURE_INPUT",
@@ -7256,13 +7266,13 @@
      "description": "Battery sensor, in pages chosen by byte 0.",
      "bytes": 8,
      "per_second": 3.3,
-     "sender": "body computer",
+     "sender": "gauge cluster",
      "sender_status": "guess",
      "counter": true,
      "checksum": true,
      "status": "proven",
      "unlabeled_changing_bits": 48,
-     "notes": "Eight pages in turn, chosen by byte 0. The unlabeled count leaves out only the page number, since the other bit positions mean different things on each page.",
+     "notes": "Eight pages in turn, chosen by byte 0. The unlabeled count leaves out only the page number, since the other bit positions mean different things on each page. Honda's service information says the battery sensor reports to the gauge module on a LIN line, and the gauge module passes it on.",
      "signals": [
       {
        "name": "PAGE",

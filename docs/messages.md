@@ -14,11 +14,11 @@ The [README](../README.md#terms) explains message, signal and the other terms. B
 | Id | Name | What it carries | Bytes | Per second | Sender | Status | Open bits |
 |---|---|---|---|---|---|---|---|
 | 0x039 | UNKNOWN_039 | Not decoded. | 3 | 25 |  | Unknown | 1 |
-| [0x094](#0x094-kinematics) | KINEMATICS | Turn rate and acceleration of the van. | 8 | 100 |  | Proven | 1 |
+| [0x094](#0x094-kinematics) | KINEMATICS | Turn rate and acceleration of the van. | 8 | 100 | airbag unit (guess) | Proven | 1 |
 | [0x0E4](#0x0e4-steering_control) | STEERING_CONTROL | Steering torque asked for by the camera (lane keeping). | 5 | 100 | camera unit | Proven | 3 |
 | 0x0E5 | UNKNOWN_0E5 | Not decoded. | 4 | 100 |  | Unknown | 8 |
 | [0x13C](#0x13c-gas_pedal) | GAS_PEDAL | Gas asked for, and probably engine torque. | 8 | 100 | engine computer (guess) | Proven | 3 |
-| [0x156](#0x156-steering_sensors) | STEERING_SENSORS | Steering wheel angle. | 6 | 100 | power steering (guess) | Proven | 0 |
+| [0x156](#0x156-steering_sensors) | STEERING_SENSORS | Steering wheel angle. | 6 | 100 | steering angle sensor (guess) | Proven | 0 |
 | [0x158](#0x158-engine_data) | ENGINE_DATA | Vehicle speed and transmission input speed. | 8 | 100 | engine computer (guess) | Proven | 0 |
 | [0x17C](#0x17c-powertrain_data) | POWERTRAIN_DATA | Gas and brake pedals, engine speed, cruise state. | 8 | 100 | engine computer (guess) | Proven | 1 |
 | [0x18F](#0x18f-steer_status) | STEER_STATUS | Driver steering torque and power steering state. | 7 | 100 | power steering (guess) | Proven | 0 |
@@ -46,14 +46,14 @@ The [README](../README.md#terms) explains message, signal and the other terms. B
 | [0x326](#0x326-scm_feedback) | SCM_FEEDBACK | Fuel level, turn signals and dash switches. | 8 | 10 | gauge cluster (guess) | Proven | 0 |
 | 0x328 | UNKNOWN_328 | Not decoded. | 8 | 10 | engine computer (guess) | Unknown | 3 |
 | [0x331](#0x331-climate_1) | CLIMATE_1 | A/C temperature. | 4 | 10 | gauge and switch group (guess) | Best guess | 0 |
-| [0x333](#0x333-tpms_status) | TPMS_STATUS | Tire pressure warning. | 7 | 10 | tire pressure unit (guess) | Proven | 0 |
-| [0x335](#0x335-tpms_pressures) | TPMS_PRESSURES | Pressure of each tire. | 5 | 10 | tire pressure unit (guess) | Proven | 0 |
+| [0x333](#0x333-tpms_status) | TPMS_STATUS | Tire pressure warning. | 7 | 10 | body computer (guess) | Proven | 0 |
+| [0x335](#0x335-tpms_pressures) | TPMS_PRESSURES | Pressure of each tire. | 5 | 10 | body computer (guess) | Proven | 0 |
 | [0x339](#0x339-ac_pressure) | AC_PRESSURE | A/C pressure and compressor limit. | 4 | 10 | engine computer (guess) | Proven | 0 |
 | [0x33D](#0x33d-lkas_hud) | LKAS_HUD | Lane keeping and lane departure display. | 5 | 10 | camera unit | Proven | 1 |
 | [0x345](#0x345-shifter_buttons) | SHIFTER_BUTTONS | Shifter buttons. | 5 | 10 |  | Proven | 1 |
 | [0x358](#0x358-shifter_status) | SHIFTER_STATUS | Neutral selected. | 7 | 10 |  | Proven | 1 |
 | [0x35E](#0x35e-camera_messages) | CAMERA_MESSAGES | Road signs and automatic high beams on other Hondas. Always 0 here. | 8 | 10 | camera unit | Not tested, never changed | 0 |
-| [0x367](#0x367-electrical) | ELECTRICAL | Battery voltage and current. | 8 | 10 | gauge and switch group (guess) | Proven | 0 |
+| [0x367](#0x367-electrical) | ELECTRICAL | Battery voltage and current. | 8 | 10 | gauge cluster (guess) | Proven | 0 |
 | [0x371](#0x371-ac_load) | AC_LOAD | A/C compressor load. | 8 | 10 | gauge cluster (guess) | Proven | 0 |
 | [0x372](#0x372-gauge_flags) | GAUGE_FLAGS | A/C request, hood and low speed. | 4 | 10 | gauge cluster (guess) | Proven | 4 |
 | [0x374](#0x374-stalk_status) | STALK_STATUS | Light and wiper switches, dash messages, outside temperature and light. | 8 | 10 | gauge cluster (guess) | Proven | 2 |
@@ -73,7 +73,7 @@ The [README](../README.md#terms) explains message, signal and the other terms. B
 | [0x40C](#0x40c-vin) | VIN | The VIN as text. Remove it before you share a log. | 8 | 3.3 | engine computer (guess) | Proven | 48 |
 | 0x41C | UNKNOWN_41C | Not decoded. | 8 | 3.3 |  | Unknown, never changed | 0 |
 | [0x428](#0x428-odometer_2) | ODOMETER_2 | Odometer, second copy. | 7 | 3.3 | gauge cluster (guess) | Proven | 3 |
-| [0x440](#0x440-battery_sensor) | BATTERY_SENSOR | Battery sensor, in pages chosen by byte 0. | 8 | 3.3 | body computer (guess) | Proven | 48 |
+| [0x440](#0x440-battery_sensor) | BATTERY_SENSOR | Battery sensor, in pages chosen by byte 0. | 8 | 3.3 | gauge cluster (guess) | Proven | 48 |
 | 0x441 | UNKNOWN_441 | Not decoded. | 8 | 3.3 |  | Unknown, never changed | 0 |
 | 0x444 | UNKNOWN_444 | Not decoded. | 1 | 3.3 |  | Unknown, never changed | 0 |
 | [0x454](#0x454-maintenance_minder) | MAINTENANCE_MINDER | Oil life. | 8 | 3.3 | engine computer (guess) | Proven | 8 |
@@ -126,7 +126,7 @@ The [README](../README.md#terms) explains message, signal and the other terms. B
 
 ### 0x094 KINEMATICS
 
-Turn rate and acceleration of the van.
+Turn rate and acceleration of the van. Honda's service information says the yaw rate sensor is inside the airbag (SRS) unit, which sends it on this bus (pages C008035, T006029).
 
 | Signal | Description | Where | Scale | Values | Status | Evidence | Name from |
 |---|---|---|---|---|---|---|---|
@@ -158,7 +158,7 @@ Gas asked for, and probably engine torque.
 
 ### 0x156 STEERING_SENSORS
 
-Steering wheel angle.
+Steering wheel angle. Honda's service information lists the steering angle sensor as its own unit on this bus (page E004928).
 
 | Signal | Description | Where | Scale | Values | Status | Evidence | Name from |
 |---|---|---|---|---|---|---|---|
@@ -342,7 +342,7 @@ Braking asked for by the camera (cruise and collision braking).
 
 ### 0x221 ECON_STATUS
 
-ECON and SNOW modes.
+ECON and SNOW modes. Honda's service information shows the ECON and SNOW switches wired to the gauge module (pages C008785, C008786).
 
 | Signal | Description | Where | Scale | Values | Status | Evidence | Name from |
 |---|---|---|---|---|---|---|---|
@@ -364,7 +364,7 @@ Speed of each wheel, whole km/h. Has its own 8-bit counter and checksum instead 
 
 ### 0x296 SCM_BUTTONS
 
-Cruise, LKAS and distance buttons on the steering wheel.
+Cruise, LKAS and distance buttons on the steering wheel. Honda's service information shows the cruise switches wired to the gauge module (page C008785).
 
 | Signal | Description | Where | Scale | Values | Status | Evidence | Name from |
 |---|---|---|---|---|---|---|---|
@@ -448,7 +448,7 @@ Coolant and intake air temperature, fuel used, set speed, road slope.
 
 ### 0x326 SCM_FEEDBACK
 
-Fuel level, turn signals and dash switches.
+Fuel level, turn signals and dash switches. Honda's service information shows the fuel sender and the VSA OFF, CMBS OFF and brake hold switches wired to the gauge module (pages C008785, C008786).
 
 | Signal | Description | Where | Scale | Values | Status | Evidence | Name from |
 |---|---|---|---|---|---|---|---|
@@ -473,7 +473,7 @@ A/C temperature.
 
 ### 0x333 TPMS_STATUS
 
-Tire pressure warning.
+Tire pressure warning. Honda's service information treats tire pressure monitoring as part of the body control module (page T003975).
 
 | Signal | Description | Where | Scale | Values | Status | Evidence | Name from |
 |---|---|---|---|---|---|---|---|
@@ -481,7 +481,7 @@ Tire pressure warning.
 
 ### 0x335 TPMS_PRESSURES
 
-Pressure of each tire.
+Pressure of each tire. Honda's service information treats tire pressure monitoring as part of the body control module (page T003975).
 
 | Signal | Description | Where | Scale | Values | Status | Evidence | Name from |
 |---|---|---|---|---|---|---|---|
@@ -557,7 +557,7 @@ Road signs and automatic high beams on other Hondas. Always 0 here.
 
 ### 0x367 ELECTRICAL
 
-Battery voltage and current.
+Battery voltage and current. Honda's service information says the battery sensor reports to the gauge module on a LIN line, and the gauge module passes it on.
 
 | Signal | Description | Where | Scale | Values | Status | Evidence | Name from |
 |---|---|---|---|---|---|---|---|
@@ -584,7 +584,7 @@ A/C request, hood and low speed.
 
 ### 0x374 STALK_STATUS
 
-Light and wiper switches, dash messages, outside temperature and light. Byte 5 bit 1 was on once for 7 seconds while parking, cause not known.
+Light and wiper switches, dash messages, outside temperature and light. Byte 5 bit 1 was on once for 7 seconds while parking, cause not known. Honda's service information says the outside temperature comes from the climate unit over the body bus, and the gauge module repeats it (page C008786).
 
 | Signal | Description | Where | Scale | Values | Status | Evidence | Name from |
 |---|---|---|---|---|---|---|---|
@@ -712,7 +712,7 @@ Odometer, second copy.
 
 ### 0x440 BATTERY_SENSOR
 
-Battery sensor, in pages chosen by byte 0. Eight pages in turn, chosen by byte 0. The unlabeled count leaves out only the page number, since the other bit positions mean different things on each page.
+Battery sensor, in pages chosen by byte 0. Eight pages in turn, chosen by byte 0. The unlabeled count leaves out only the page number, since the other bit positions mean different things on each page. Honda's service information says the battery sensor reports to the gauge module on a LIN line, and the gauge module passes it on.
 
 | Signal | Description | Where | Scale | Values | Status | Evidence | Name from |
 |---|---|---|---|---|---|---|---|
