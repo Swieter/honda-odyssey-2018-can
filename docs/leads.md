@@ -43,6 +43,18 @@ At least 46 of the changing bits in messages we do have labels for only change i
 
 Honda's service information names twelve units that send on this bus (see the README). Two of them have no message assigned yet: the engine mount control unit and the CAN gateway. It also says the airbag unit sends a collision signal, the gauge module reports the state of the body bus to the engine computer, and the transmission computer reports its ignition supply. Those are candidates for the unknown ids, 0x039 among them.
 
+## Radar bus clues from Honda's service information
+
+Honda's pages give no message layouts. They do say what the radar reports to the camera. None of this is checked on the van.
+
+| Clue | Where it may be |
+|---|---|
+| If horizontal aiming fails, the dash shows code 120, 122, 123 or 124 (page R005157). RADAR_STATE in 0x400 reads 121 on this van. | 121 is probably the "aimed and normal" value of the same code list |
+| The radar sends the camera a functional code that says which vehicle it is built for. A wrong one sets a fault (page T006019). | The fixed contents of 0x510 and 0x511 |
+| The radar reports dirt or low sensitivity, an aim that drifted while driving, and internal failure (pages T006021, T006025, T006026). | Bits in 0x400 or 0x301 that never change on a healthy van |
+| The radar looks for vehicles only, 15 degrees left and right and 2 degrees up and down (page C006090). Pedestrians and oncoming vehicles are judged with the camera (page C006092). | Fits the track lists. The oncoming group in 0x420 to 0x424 is the radar tracking, not deciding |
+| When cruise cancels itself the camera stores a reason: 83 radar detection unstable, 84 target too close, 85 rough or winding road, 87 stopped by VSA, and others from 80 to 99 (page T006044). | Not found on the bus yet. Worth comparing with DASHBOARD_ALERT in 0x374 and the cruise messages in 0x39F |
+
 ## Looked for and not found
 
 - **Torque converter lockup.** No single bit follows it. Subtract TORQUE_CONVERTER_TURBINE_SPEED in 0x158 from ENGINE_SPEED in 0x17C: near zero means it is locked.
