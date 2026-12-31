@@ -1,5 +1,9 @@
 # Changes
 
+## 2026-12-30
+
+- ECO_LEVEL in 0x465 has three steps that follow throttle, and probably drives the green and white light above the gauges. ECO_FLAG in 0x324 is a simpler form of it. Both stay best guesses until the light is watched.
+
 ## 2026-12-29
 
 - THROTTLE_OPENING in 0x17C and THROTTLE_PLATE in 0x389 are 8 bits wide, not 7. The top bit only shows under heavy throttle.

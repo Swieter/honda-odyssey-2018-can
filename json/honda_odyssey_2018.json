@@ -3974,7 +3974,7 @@
       },
       {
        "name": "ECO_FLAG",
-       "description": "Possibly the green ECO light. Cylinder shut-off is the other candidate.",
+       "description": "A simpler on/off form of ECO_LEVEL in 0x465: 1 in light or steady driving, 0 under heavier throttle.",
        "start_bit": 55,
        "length": 1,
        "byte_order": "big",
@@ -3982,18 +3982,18 @@
        "scale": 1,
        "offset": 0,
        "status": "guess",
-       "evidence": "Rises in light steady driving. Meaning inferred, not compared with the dash",
+       "evidence": "1 for 95% of the time ECO_LEVEL is 3, about 78% at level 2 and about 22% at level 1, on two long drives. Meaning inferred, not compared with the dash",
        "source": "this project",
        "name_source": "ours",
        "values": [
         {
          "value": 0,
-         "meaning": "off",
+         "meaning": "heavier throttle",
          "source": "this project"
         },
         {
          "value": 1,
-         "meaning": "on, meaning not known",
+         "meaning": "light or steady driving",
          "source": "this project"
         }
        ]
@@ -7568,7 +7568,7 @@
      "id": "0x465",
      "id_decimal": 1125,
      "name": "ECO_STATUS",
-     "description": "Possibly the ECO light.",
+     "description": "How economical the driving is, probably for the green and white light above the gauges.",
      "bytes": 8,
      "per_second": 3.3,
      "sender": "engine computer",
@@ -7580,7 +7580,7 @@
      "signals": [
       {
        "name": "ECO_LEVEL",
-       "description": "Possibly how economical the driving is, for the green ECO light. Cylinder shut-off is the other candidate.",
+       "description": "How economical the driving is, in three steps: 3 light throttle or coasting, 2 moderate, 1 heavy. Probably drives the light above the gauges that goes from green (low fuel use) to white (high), which Honda calls the ambient meter.",
        "start_bit": 49,
        "length": 2,
        "byte_order": "big",
@@ -7588,9 +7588,26 @@
        "scale": 1,
        "offset": 0,
        "status": "guess",
-       "evidence": "Rises in light steady driving. Meaning inferred, not compared with the dash",
+       "evidence": "On three drives the gas request had a median near 40 at level 3, 62 at level 2 and 78 at level 1, and the value almost always moved one step at a time. The driver reports the light is green when coasting or steady and white when accelerating. The light was not yet watched against the value",
        "source": "this project",
-       "name_source": "ours"
+       "name_source": "ours",
+       "values": [
+        {
+         "value": 1,
+         "meaning": "heavy throttle (light probably white)",
+         "source": "this project"
+        },
+        {
+         "value": 2,
+         "meaning": "moderate",
+         "source": "this project"
+        },
+        {
+         "value": 3,
+         "meaning": "light throttle or coasting (light probably green)",
+         "source": "this project"
+        }
+       ]
       }
      ]
     },

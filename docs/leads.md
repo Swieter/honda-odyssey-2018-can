@@ -10,7 +10,7 @@ About 17% of the bits that change have no label. About 40% of those are in 0x440
 |---|---|---|
 | 0x13C ENGINE_TORQUE | Real torque, about 0.15 to 0.2 N m per count | A dyno. Air flow from a scan tool already supports it. |
 | 0x33D SOLID_LANES, DASHED_LANES | The lane lines on the dash | Cruise main and LKAS on, note when the lines turn solid. |
-| 0x465 ECO_LEVEL, 0x324 ECO_FLAG | The green ECO light, or cylinder shut-off | A passenger notes when the ECO light turns on and off at a steady speed. |
+| 0x465 ECO_LEVEL, 0x324 ECO_FLAG | The light above the gauges that goes from green to white | Note the moments it turns white on a drive and compare. |
 | 0x17C CRUISE_PAUSED | Waiting for RESUME | Find out why it stays on after some CANCEL presses and not others. |
 | 0x17C CRUISE_DOWNSHIFT_2 | Cruise is holding the gear at 7th or lower | Cruise up a long hill and compare with the gear. |
 | 0x1FA CHIME, FCW, AEB_STATUS, AEB_REQ_1 | Collision warnings and sounds from the camera | Note the time and the dash message when a warning happens. Don't provoke one. |

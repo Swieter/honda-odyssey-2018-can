@@ -235,8 +235,8 @@ id,signal,value,meaning,source
 0x31B,BRAKE_HOLD_ENABLED,1,brake hold switched on,this project
 0x31B,VSA_OFF_INDICATOR,0,VSA on,this project
 0x31B,VSA_OFF_INDICATOR,1,VSA switched off,this project
-0x324,ECO_FLAG,0,off,this project
-0x324,ECO_FLAG,1,"on, meaning not known",this project
+0x324,ECO_FLAG,0,heavier throttle,this project
+0x324,ECO_FLAG,1,light or steady driving,this project
 0x326,CMBS_BUTTON,0,released,this project
 0x326,CMBS_BUTTON,3,pressed,this project
 0x326,REVERSE_LIGHT,0,off,this project
@@ -449,3 +449,6 @@ id,signal,value,meaning,source
 0x516,CMBS_OFF,1,CMBS switched off,this project
 0x684,TPMS_WARNING_3,0,no warning,this project
 0x684,TPMS_WARNING_3,1,low tire pressure,this project
+0x465,ECO_LEVEL,1,heavy throttle (light probably white),this project
+0x465,ECO_LEVEL,2,moderate,this project
+0x465,ECO_LEVEL,3,light throttle or coasting (light probably green),this project

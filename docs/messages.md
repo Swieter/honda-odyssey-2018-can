@@ -78,7 +78,7 @@ The [README](../README.md#terms) explains message, signal and the other terms. B
 | 0x444 | UNKNOWN_444 | Not decoded. | 1 | 3.3 |  | Unknown, never changed | 0 |
 | [0x454](#0x454-maintenance_minder) | MAINTENANCE_MINDER | Oil life. | 8 | 3.3 | engine computer (guess) | Proven | 8 |
 | 0x456 | UNKNOWN_456 | Not decoded. | 8 | 3.3 |  | Unknown, never changed | 0 |
-| [0x465](#0x465-eco_status) | ECO_STATUS | Possibly the ECO light. | 8 | 3.3 | engine computer (guess) | Best guess | 0 |
+| [0x465](#0x465-eco_status) | ECO_STATUS | How economical the driving is, probably for the green and white light above the gauges. | 8 | 3.3 | engine computer (guess) | Best guess | 0 |
 | [0x510](#0x510-rear_defrost_status) | REAR_DEFROST_STATUS | Rear defrost, and outside temperature in Fahrenheit. | 8 | 2 | gauge cluster (guess) | Proven | 0 |
 | [0x516](#0x516-odometer) | ODOMETER | Odometer and collision braking (CMBS) switch. | 8 | 2 | gauge cluster (guess) | Proven | 3 |
 | 0x640 | UNKNOWN_640 | Not decoded. | 5 | 1 | camera unit | Unknown, never changed | 0 |
@@ -443,7 +443,7 @@ Coolant and intake air temperature, fuel used, set speed, road slope.
 | IAT_SENSOR_1 | Intake air temperature. opendbc calls it HUD_SPEED_MPH, but it does not follow speed. | byte 1 | x 1 - 40 degC |  | Proven | Scan tool intake reading: the same in 25 of 27 replies, 1 degree C off in the other 2, all near 41 C. Cold starts support the low end | Honda |
 | FUEL_CONSUMED | Fuel used, 0.1 mL per count, wraps at 65536. Add up the steps. | bytes 2-3 | x 0.0001 L |  | Proven | 44.3 L over a full tank-to-tank leg against 46.3 L at the pump | ours |
 | CRUISE_SPEED_PCM | Set speed held by the engine computer, in km/h. 0 when none is stored. | byte 4 |  |  | Proven | Steps one mph at a time with the buttons | opendbc |
-| ECO_FLAG | Possibly the green ECO light. Cylinder shut-off is the other candidate. | byte 6 bit 7 |  | 0 = off; 1 = on, meaning not known | Best guess | Rises in light steady driving. Meaning inferred, not compared with the dash | ours |
+| ECO_FLAG | A simpler on/off form of ECO_LEVEL in 0x465: 1 in light or steady driving, 0 under heavier throttle. | byte 6 bit 7 |  | 0 = heavier throttle; 1 = light or steady driving | Best guess | 1 for 95% of the time ECO_LEVEL is 3, about 78% at level 2 and about 22% at level 1, on two long drives. Meaning inferred, not compared with the dash | ours |
 | GRADE_ESTIMATION | The van's own estimate of how steep the road is. Positive is uphill. Stops at 120 counts either way, and reads 0 while the van is stopped. Scale is approximate, about 7 counts for each 1% of grade. | byte 5 signed | x 0.14 % |  | Proven | Follows the climb measured by GPS on 6 drives, r 0.71 to 0.93 over 15 seconds. Also follows the forward tilt seen by the sensor in 0x094 on 10 drives | Honda |
 
 ### 0x326 SCM_FEEDBACK
@@ -736,11 +736,11 @@ Oil life.
 
 ### 0x465 ECO_STATUS
 
-Possibly the ECO light.
+How economical the driving is, probably for the green and white light above the gauges.
 
 | Signal | Description | Where | Scale | Values | Status | Evidence | Name from |
 |---|---|---|---|---|---|---|---|
-| ECO_LEVEL | Possibly how economical the driving is, for the green ECO light. Cylinder shut-off is the other candidate. | byte 6 bits 1-0 |  |  | Best guess | Rises in light steady driving. Meaning inferred, not compared with the dash | ours |
+| ECO_LEVEL | How economical the driving is, in three steps: 3 light throttle or coasting, 2 moderate, 1 heavy. Probably drives the light above the gauges that goes from green (low fuel use) to white (high), which Honda calls the ambient meter. | byte 6 bits 1-0 |  | 1 = heavy throttle (light probably white); 2 = moderate; 3 = light throttle or coasting (light probably green) | Best guess | On three drives the gas request had a median near 40 at level 3, 62 at level 2 and 78 at level 1, and the value almost always moved one step at a time. The driver reports the light is green when coasting or steady and white when accelerating. The light was not yet watched against the value | ours |
 
 ### 0x510 REAR_DEFROST_STATUS
 

@@ -64,7 +64,7 @@ bus,id,message,description,bytes,hz,likely_sender,sender_status,counter,checksum
 0,0x444,UNKNOWN_444,Not decoded.,1,3.3,,,yes,yes,unknown,no,37,0,
 0,0x454,MAINTENANCE_MINDER,Oil life.,8,3.3,engine computer,guess,yes,yes,proven,yes,7f1f403fff00a03f,8,
 0,0x456,UNKNOWN_456,Not decoded.,8,3.3,,,yes,yes,unknown,no,000000000000003f,0,
-0,0x465,ECO_STATUS,Possibly the ECO light.,8,3.3,engine computer,guess,yes,yes,guess,yes,000000000000033f,0,
+0,0x465,ECO_STATUS,"How economical the driving is, probably for the green and white light above the gauges.",8,3.3,engine computer,guess,yes,yes,guess,yes,000000000000033f,0,
 0,0x510,REAR_DEFROST_STATUS,"Rear defrost, and outside temperature in Fahrenheit.",8,2,gauge cluster,guess,yes,yes,proven,yes,0000800000ff003f,0,
 0,0x516,ODOMETER,Odometer and collision braking (CMBS) switch.,8,2,gauge cluster,guess,yes,yes,proven,yes,01ffffc02200003f,3,
 0,0x640,UNKNOWN_640,Not decoded.,5,1,camera unit,proven,yes,yes,unknown,no,000000003f,0,Sent by the camera unit.
